@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — KadKahwin.my</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6b1f2a;--maroon-dark:#4a141c;--gold:#c9a227;--muted:#6b5d50}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#faf7f2;color:#3a2a2a;line-height:1.6}
+button{font-family:inherit;cursor:pointer;border:none}
+a{text-decoration:none;color:inherit}
+.topbar{background:#fff;border-bottom:1px solid #eee;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.logo{font-family:'Great Vibes',cursive;font-size:26px;color:var(--maroon)}
+.logo span{color:var(--gold)}
+.user-chip{display:flex;align-items:center;gap:10px;background:#fdf6e3;padding:6px 14px 6px 6px;border-radius:30px}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--maroon);color:#fff;display:flex;justify-content:center;align-items:center;font-weight:700;font-size:13px}
+.user-name{font-size:14px;font-weight:600;color:var(--maroon-dark)}
+.logout-btn{background:none;color:var(--muted);font-size:13px;padding:8px 14px;border-radius:20px}
+.logout-btn:hover{background:#f5efe5}
+.container{max-width:900px;margin:0 auto;padding:32px 24px}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--maroon-dark);margin-bottom:6px}
+.page-sub{color:var(--muted);font-size:15px;margin-bottom:28px}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:20px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--maroon);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:11px 14px;border:1.5px solid #e0d0c0;border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold)}
+.field textarea{resize:vertical;min-height:80px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:#fff;padding:12px 26px;border-radius:10px;font-size:15px;font-weight:600;transition:all .2s}
+.btn:hover{background:var(--maroon-dark);transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,#d4af37,#b8901a)}
+.btn.ghost{background:#f5efe5;color:var(--maroon)}
+.slug-box{background:#fdf6e3;padding:14px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin-top:16px;flex-wrap:wrap}
+.slug-box code{font-family:monospace;color:var(--maroon);font-weight:600;font-size:13px;word-break:break-all}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--maroon);color:#fff;padding:14px 28px;border-radius:30px;font-size:14px;z-index:300;transition:transform .4s ease;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.field-row{grid-template-columns:1fr}.container{padding:20px 16px}.page-title{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="/" class="logo">Kad<span>Kahwin</span>.my</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <div class="user-chip">
+      <div class="user-avatar" id="user-avatar">U</div>
+      <div class="user-name" id="user-name">...</div>
+    </div>
+    <button class="logout-btn" onclick="logout()">Log Keluar</button>
+  </div>
+</div>
+
+<div class="container">
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-sub">Isi maklumat kad kahwin anda di sini.</p>
+
+  <div class="card">
+    <h3>Maklumat Kad</h3>
+    <div class="field-row">
+      <div class="field"><label>Nama Pengantin Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
+      <div class="field"><label>Nama Pengantin Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Tarikh & Masa Majlis</label><input type="datetime-local" id="c-date"></div>
+      <div class="field"><label>No. WhatsApp (tanpa +)</label><input type="text" id="c-wa" placeholder="60123456789"></div>
+    </div>
+    <div class="field"><label>Lokasi Majlis</label><input type="text" id="c-venue" placeholder="Dewan Serbaguna, Kuala Lumpur"></div>
+    <div class="field-row">
+      <div class="field"><label>No. Akaun Bank / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
+      <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
+    </div>
+    <div class="field"><label>Galeri Foto (URL, satu per baris)</label><textarea id="c-gallery" placeholder="https://...jpg&#10;https://...jpg"></textarea></div>
+    <div class="field"><label>URL Muzik (MP3, optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" onclick="saveCard()">💾 Simpan Kad</button>
+      <button class="btn gold" onclick="openCard()">🔗 Buka Kad Saya</button>
+    </div>
+    <div class="slug-box" id="slug-box" style="display:none">
+      <span>🔗 URL kad anda:</span>
+      <code id="slug-url"></code>
+      <button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="copyLink()">📋 Salin</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+let user = null, cardId = null, currentSlug = null;
+
+async function init(){
+  const { data: { session } } = await supabase.auth.getSession();
+  if(!session){ location.href = '/'; return; }
+  user = session.user;
+
+  const { data: profile } = await supabase.from('profiles').select('name').eq('id', user.id).single();
+  const name = profile?.name || user.email.split('@')[0];
+  document.getElementById('user-name').textContent = name;
+  document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
+
+  const { data: card } = await supabase.from('cards').select('*').eq('user_id', user.id).maybeSingle();
+  if(card){
+    cardId = card.id; currentSlug = card.slug;
+    document.getElementById('c-groom').value = card.groom || '';
+    document.getElementById('c-bride').value = card.bride || '';
+    document.getElementById('c-date').value = card.wedding_date ? new Date(card.wedding_date).toISOString().slice(0,16) : '';
+    document.getElementById('c-wa').value = card.whatsapp || '';
+    document.getElementById('c-venue').value = card.venue || '';
+    document.getElementById('c-acc').value = card.account_no || '';
+    document.getElementById('c-bank').value = card.bank_name || '';
+    document.getElementById('c-gallery').value = (card.gallery || []).join('\n');
+    document.getElementById('c-music').value = card.music_url || '';
+    showSlug(card.slug);
+  }
+}
+
+function showSlug(slug){
+  const box = document.getElementById('slug-box');
+  const url = location.origin + '/k/' + slug;
+  document.getElementById('slug-url').textContent = url;
+  box.style.display = 'flex';
+  box.dataset.url = url;
+}
+
+function copyLink(){
+  const url = document.getElementById('slug-box').dataset.url;
+  navigator.clipboard.writeText(url).then(()=>toast('Pautan disalin! 📋'));
+}
+
+function generateSlug(groom, bride){
+  const base = (groom + '-' + bride).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return base + '-' + Math.random().toString(36).slice(2,6);
+}
+
+async function saveCard(){
+  const groom = document.getElementById('c-groom').value.trim();
+  const bride = document.getElementById('c-bride').value.trim();
+  const date = document.getElementById('c-date').value;
+  if(!groom || !bride || !date){ toast('Sila isi nama pengantin & tarikh.'); return; }
+
+  const data = {
+    groom, bride,
+    wedding_date: new Date(date).toISOString(),
+    whatsapp: document.getElementById('c-wa').value.trim(),
+    venue: document.getElementById('c-venue').value.trim(),
+    account_no: document.getElementById('c-acc').value.trim(),
+    bank_name: document.getElementById('c-bank').value.trim(),
+    gallery: document.getElementById('c-gallery').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    music_url: document.getElementById('c-music').value.trim(),
+    is_published: true,
+    updated_at: new Date().toISOString()
+  };
+
+  if(cardId){
+    const { error } = await supabase.from('cards').update(data).eq('id', cardId);
+    if(error){ toast('Error: ' + error.message); return; }
+    toast('Kad dikemas kini! ✅');
+  } else {
+    const slug = generateSlug(groom, bride);
+    const { data: newCard, error } = await supabase.from('cards').insert({ user_id: user.id, slug, ...data }).select().single();
+    if(error){ toast('Error: ' + error.message); return; }
+    cardId = newCard.id; currentSlug = newCard.slug;
+    showSlug(newCard.slug);
+    toast('Kad dicipta! ✅');
+  }
+}
+
+function openCard(){
+  if(!currentSlug){ toast('Sila simpan kad dahulu.'); return; }
+  window.open('/k/' + currentSlug, '_blank');
+}
+
+async function logout(){
+  await supabase.auth.signOut();
+  location.href = '/';
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+init();
+</script>
+</body>
+</html>

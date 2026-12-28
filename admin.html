@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — KadKahwin.my</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6b1f2a;--gold:#c9a227;--muted:#6b5d50}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#faf7f2;color:#3a2a2a;line-height:1.6}
+.topbar{background:#fff;border-bottom:1px solid #eee;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Great Vibes',cursive;font-size:26px;color:var(--maroon)}
+.logo span{color:var(--gold)}
+.admin-badge{background:#fdf6e3;color:var(--maroon);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.container{max-width:1200px;margin:0 auto;padding:32px 24px}
+.page-title{font-size:30px;font-weight:700;color:var(--maroon);margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+.stat{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(107,31,42,.06)}
+.stat-label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.stat-num{font-size:34px;font-weight:700;color:var(--maroon)}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:24px}
+.card h3{font-size:20px;color:var(--maroon);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:12px;border-bottom:2px solid #f0e6d8;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+td{padding:12px;border-bottom:1px solid #f5efe5}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+@media(max-width:640px){table{font-size:12px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="/" class="logo">Kad<span>Kahwin</span>.my</a>
+  <div class="admin-badge">🔐 Panel Admin</div>
+</div>
+<div class="container">
+  <h1 class="page-title">Panel Admin</h1>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Pengguna</div><div class="stat-num" id="s-users">...</div></div>
+    <div class="stat"><div class="stat-label">Kad Dicipta</div><div class="stat-num" id="s-cards">...</div></div>
+    <div class="stat"><div class="stat-label">RSVP</div><div class="stat-num" id="s-rsvp">...</div></div>
+    <div class="stat"><div class="stat-label">Ucapan</div><div class="stat-num" id="s-wishes">...</div></div>
+  </div>
+  <div class="card"><h3>Semua Pengguna</h3><div id="users-table">...</div></div>
+  <div class="card"><h3>Semua Kad</h3><div id="cards-table">...</div></div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+async function init(){
+  const [{ count: usersCount }, { count: cardsCount }, { count: rsvpCount }, { count: wishesCount }] = await Promise.all([
+    supabase.from('profiles').select('*', { count: 'exact', head: true }),
+    supabase.from('cards').select('*', { count: 'exact', head: true }),
+    supabase.from('rsvps').select('*', { count: 'exact', head: true }),
+    supabase.from('wishes').select('*', { count: 'exact', head: true })
+  ]);
+  document.getElementById('s-users').textContent = usersCount || 0;
+  document.getElementById('s-cards').textContent = cardsCount || 0;
+  document.getElementById('s-rsvp').textContent = rsvpCount || 0;
+  document.getElementById('s-wishes').textContent = wishesCount || 0;
+
+  const { data: users } = await supabase.from('profiles').select('*');
+  if(users?.length){
+    document.getElementById('users-table').innerHTML = '<table><thead><tr><th>Nama</th><th>Email</th><th>ID</th></tr></thead><tbody>' + users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${u.id.slice(0,8)}</td></tr>`).join('') + '</tbody></table>';
+  } else {
+    document.getElementById('users-table').innerHTML = '<div class="empty">Belum ada pengguna.</div>';
+  }
+
+  const { data: cards } = await supabase.from('cards').select('*').order('created_at', { ascending: false });
+  if(cards?.length){
+    document.getElementById('cards-table').innerHTML = '<table><thead><tr><th>Pengantin</th><th>Slug</th><th>Tarikh</th><th>Status</th></tr></thead><tbody>' + cards.map(c=>`<tr><td>${esc(c.groom)} & ${esc(c.bride)}</td><td><a href="/k/${c.slug}" target="_blank" style="color:#c9a227">${c.slug}</a></td><td>${new Date(c.wedding_date).toLocaleDateString('ms-MY')}</td><td>${c.is_published?'✅ Aktif':'❌ Draf'}</td></tr>`).join('') + '</tbody></table>';
+  } else {
+    document.getElementById('cards-table').innerHTML = '<div class="empty">Belum ada kad.</div>';
+  }
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+init();
+</script>
+</body>
+</html>

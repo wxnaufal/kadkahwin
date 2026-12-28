@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KadKahwin.my — Kad Kahwin Digital Malaysia</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6b1f2a;--maroon-dark:#4a141c;--gold:#c9a227;--gold-light:#e8d48b;--muted:#6b5d50;--shadow:0 20px 60px rgba(107,31,42,.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#fff;color:#3a2a2a;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #eee;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Great Vibes',cursive;font-size:28px;color:var(--maroon)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted)}
+.nav-cta{background:var(--maroon);color:#fff;padding:10px 22px;border-radius:30px;font-size:14px;font-weight:600}
+.hero{padding:140px 24px 80px;text-align:center;background:linear-gradient(180deg,#fdf8f0,#fff)}
+.badge{display:inline-block;background:#fdf6e3;color:var(--maroon);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:20px;border:1px solid var(--gold-light)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.15;color:var(--maroon-dark);margin-bottom:20px}
+.hero h1 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--gold);font-size:1.15em}
+.hero p{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:600px;margin:0 auto 32px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--maroon);color:#fff;padding:15px 34px;border-radius:30px;font-size:16px;font-weight:600;box-shadow:0 8px 24px rgba(107,31,42,.3);transition:all .25s}
+.btn-primary:hover{background:var(--maroon-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--maroon);padding:15px 34px;border-radius:30px;font-size:16px;font-weight:600;border:2px solid var(--maroon)}
+.section{padding:90px 24px;max-width:1200px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:56px}
+.section-tag{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,44px);font-weight:700;color:var(--maroon-dark);margin-bottom:14px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.feature{background:#fff;border:1px solid #f0e6d8;border-radius:18px;padding:32px 26px;transition:all .3s}
+.feature:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.feature-icon{width:56px;height:56px;border-radius:14px;background:#fdf6e3;display:flex;justify-content:center;align-items:center;font-size:26px;margin-bottom:18px}
+.feature h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:8px}
+.feature p{font-size:15px;color:var(--muted)}
+.pricing{background:#fdf8f0;border-radius:24px;padding:60px 24px;margin:0 24px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.price-card{background:#fff;border-radius:20px;padding:36px 28px;border:2px solid #f0e6d8;position:relative;display:flex;flex-direction:column}
+.price-card.featured{border-color:var(--gold);box-shadow:0 20px 60px rgba(201,162,39,.2)}
+.price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;padding:5px 18px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase}
+.price-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--maroon-dark);margin-bottom:6px}
+.price-amount{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--maroon);line-height:1;margin:20px 0 6px}
+.price-period{font-size:13px;color:var(--muted);margin-bottom:24px}
+.price-features{list-style:none;margin-bottom:28px;flex:1}
+.price-features li{padding:9px 0;font-size:15px;border-bottom:1px solid #f5efe5;display:flex;gap:10px}
+.price-features li:last-child{border-bottom:none}
+.price-features li::before{content:'✓';color:var(--gold);font-weight:700}
+.price-features li.no{color:#bbb}
+.price-features li.no::before{content:'✕';color:#ccc}
+.price-btn{width:100%;padding:14px;border-radius:30px;font-size:15px;font-weight:600;background:var(--maroon);color:#fff;transition:all .25s}
+.price-btn:hover{background:var(--maroon-dark)}
+.price-card.featured .price-btn{background:linear-gradient(135deg,#d4af37,#b8901a)}
+.footer{background:var(--maroon-dark);color:#fff;padding:48px 24px;text-align:center;margin-top:80px}
+.footer .logo{color:var(--gold-light);margin-bottom:12px}
+.footer p{font-size:14px;opacity:.7}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(20,10,10,.7);backdrop-filter:blur(4px);display:none;justify-content:center;align-items:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:36px 32px;position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:absolute;top:16px;right:16px;background:#f5efe5;width:34px;height:34px;border-radius:50%;font-size:18px;color:var(--muted)}
+.modal-tabs{display:flex;gap:8px;margin-bottom:24px;background:#f5efe5;padding:5px;border-radius:30px}
+.modal-tab{flex:1;padding:10px;border-radius:26px;background:none;font-size:14px;font-weight:600;color:var(--muted)}
+.modal-tab.active{background:var(--maroon);color:#fff}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--maroon-dark);margin-bottom:6px;text-align:center}
+.modal-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--maroon);margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1.5px solid #e0d0c0;border-radius:10px;font-family:inherit;font-size:15px}
+.field input:focus{outline:none;border-color:var(--gold)}
+.modal-btn{width:100%;padding:14px;border-radius:10px;background:var(--maroon);color:#fff;font-size:15px;font-weight:600;margin-top:8px}
+.modal-msg{font-size:13px;text-align:center;margin-top:12px;min-height:18px}
+.modal-msg.error{color:#c0392b}
+.modal-msg.success{color:#27ae60}
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="logo">Kad<span>Kahwin</span>.my</a>
+  <div class="nav-links">
+    <a href="#ciri">Ciri</a>
+    <a href="#harga">Harga</a>
+    <button class="nav-cta" onclick="openAuth('login')">Log Masuk</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">✨ Platform #1 Kad Kahwin Digital Malaysia</div>
+  <h1>Cipta Kad Kahwin Digital <em>Yang Memukau</em></h1>
+  <p>RSVP automatik, buku ucapan, kiraan detik, QR DuitNow — semua dalam satu pautan yang boleh dikongsi.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="openAuth('register')">Mula Percuma →</button>
+    <a href="#harga" class="btn-outline">Lihat Pakej</a>
+  </div>
+</section>
+
+<section class="section" id="ciri">
+  <div class="section-head"><div class="section-tag">Ciri-ciri</div><h2 class="section-title">Semua Yang Anda Perlukan</h2></div>
+  <div class="features">
+    <div class="feature"><div class="feature-icon">💌</div><h3>Sampul Surat Seal</h3><p>Pengalaman pembukaan kad mewah dengan seal lilin.</p></div>
+    <div class="feature"><div class="feature-icon">🎵</div><h3>Muzik Latar</h3><p>Pemain vinil terapung dengan lagu pilihan.</p></div>
+    <div class="feature"><div class="feature-icon">⏳</div><h3>Kiraan Detik</h3><p>Countdown ke hari majlis dalam waktu Malaysia.</p></div>
+    <div class="feature"><div class="feature-icon">💬</div><h3>RSVP WhatsApp</h3><p>Tetamu maklum kehadiran ke WhatsApp anda.</p></div>
+    <div class="feature"><div class="feature-icon">✍️</div><h3>Buku Ucapan</h3><p>Tetamu tinggalkan doa & ucapan.</p></div>
+    <div class="feature"><div class="feature-icon">🎁</div><h3>QR DuitNow</h3><p>Terima hadiah digital dengan QR.</p></div>
+  </div>
+</section>
+
+<section class="pricing" id="harga">
+  <div class="section-head"><div class="section-tag">Pakej</div><h2 class="section-title">Pilih Pakej Anda</h2></div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Asas</div>
+      <div class="price-amount">RM49</div>
+      <div class="price-period">sekali bayar</div>
+      <ul class="price-features"><li>1 kad digital</li><li>Sampul surat seal</li><li>Kiraan detik</li><li>RSVP WhatsApp</li><li>Galeri 6 foto</li><li class="no">Buku ucapan</li><li class="no">QR DuitNow</li></ul>
+      <button class="price-btn" onclick="openAuth('register')">Pilih Asas</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Paling Popular</div>
+      <div class="price-name">Premium</div>
+      <div class="price-amount">RM99</div>
+      <div class="price-period">sekali bayar</div>
+      <ul class="price-features"><li>1 kad digital penuh</li><li>Semua ciri Asas</li><li>Buku ucapan</li><li>QR DuitNow</li><li>Muzik latar</li><li>Kalendar .ics</li><li>URL tetamu tersuai</li></ul>
+      <button class="price-btn" onclick="openAuth('register')">Pilih Premium</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Bisnes</div>
+      <div class="price-amount">RM299</div>
+      <div class="price-period">sekali bayar</div>
+      <ul class="price-features"><li>10 kad digital</li><li>Semua ciri Premium</li><li>Jenama tersuai</li><li>Sokongan keutamaan</li></ul>
+      <button class="price-btn" onclick="openAuth('register')">Pilih Bisnes</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="logo">KadKahwin.my</div>
+  <p>© 2026 KadKahwin.my — Dibuat dengan ❤️ di Malaysia</p>
+</footer>
+
+<div class="modal" id="auth-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuth()">×</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Log Masuk</button>
+      <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Daftar</button>
+    </div>
+    <h2 id="auth-title">Selamat Kembali</h2>
+    <p class="modal-sub" id="auth-sub">Log masuk ke dashboard anda</p>
+    <form id="auth-form">
+      <div class="field" id="name-field" style="display:none">
+        <label>Nama Penuh</label>
+        <input type="text" id="auth-name" placeholder="Nama anda">
+      </div>
+      <div class="field"><label>Email</label><input type="email" id="auth-email" required></div>
+      <div class="field"><label>Kata Laluan</label><input type="password" id="auth-password" required minlength="6"></div>
+      <button type="submit" class="modal-btn" id="auth-submit">Log Masuk</button>
+      <div class="modal-msg" id="auth-msg"></div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+supabase.auth.getSession().then(({data})=>{ if(data.session) location.href = '/dashboard'; });
+
+let authMode = 'login';
+window.openAuth = function(mode){ document.getElementById('auth-modal').classList.add('show'); switchTab(mode); };
+window.closeAuth = function(){ document.getElementById('auth-modal').classList.remove('show'); };
+window.switchTab = function(mode){
+  authMode = mode;
+  document.getElementById('tab-login').classList.toggle('active', mode==='login');
+  document.getElementById('tab-register').classList.toggle('active', mode==='register');
+  document.getElementById('name-field').style.display = mode==='register' ? 'block' : 'none';
+  document.getElementById('auth-title').textContent = mode==='login' ? 'Selamat Kembali' : 'Cipta Akaun';
+  document.getElementById('auth-sub').textContent = mode==='login' ? 'Log masuk ke dashboard anda' : 'Mula cipta kad kahwin anda';
+  document.getElementById('auth-submit').textContent = mode==='login' ? 'Log Masuk' : 'Daftar';
+  document.getElementById('auth-msg').textContent = '';
+};
+
+document.getElementById('auth-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const email = document.getElementById('auth-email').value.trim().toLowerCase();
+  const password = document.getElementById('auth-password').value;
+  const name = document.getElementById('auth-name').value.trim();
+  const msgEl = document.getElementById('auth-msg');
+  msgEl.textContent = 'Memproses...'; msgEl.className = 'modal-msg';
+
+  if(authMode === 'register'){
+    const { data, error } = await supabase.auth.signUp({
+      email, password, options: { data: { name: name || email.split('@')[0] } }
+    });
+    if(error){ msgEl.textContent = error.message; msgEl.className = 'modal-msg error'; return; }
+    if(data.user && !data.session){ msgEl.textContent = 'Sila semak email untuk pengesahan.'; msgEl.className = 'modal-msg success'; return; }
+    msgEl.textContent = 'Berjaya! Mengalih...'; msgEl.className = 'modal-msg success';
+    setTimeout(()=>location.href = '/dashboard', 800);
+  } else {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if(error){ msgEl.textContent = error.message; msgEl.className = 'modal-msg error'; return; }
+    msgEl.textContent = 'Berjaya! Mengalih...'; msgEl.className = 'modal-msg success';
+    setTimeout(()=>location.href = '/dashboard', 800);
+  }
+});
+
+document.getElementById('auth-modal').addEventListener('click', e=>{ if(e.target===this) closeAuth(); });
+</script>
+</body>
+</html>
