@@ -19,9 +19,21 @@ a{text-decoration:none;color:inherit}
 .user-name{font-size:14px;font-weight:600;color:var(--maroon-dark)}
 .logout-btn{background:none;color:var(--muted);font-size:13px;padding:8px 14px;border-radius:20px}
 .logout-btn:hover{background:#f5efe5}
-.container{max-width:900px;margin:0 auto;padding:32px 24px}
+.container{max-width:1000px;margin:0 auto;padding:32px 24px}
 .page-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--maroon-dark);margin-bottom:6px}
-.page-sub{color:var(--muted);font-size:15px;margin-bottom:28px}
+.page-sub{color:var(--muted);font-size:15px;margin-bottom:24px}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+.card-tile{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(107,31,42,.06);border:2px solid transparent;transition:all .2s;cursor:pointer}
+.card-tile:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card-tile.selected{border-color:var(--maroon);background:#fdf6f8}
+.card-tile h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:4px}
+.card-tile p{font-size:13px;color:var(--muted);margin-bottom:8px}
+.card-tile .slug-preview{font-family:monospace;font-size:12px;background:#fdf6e3;padding:4px 8px;border-radius:6px;display:inline-block;color:var(--maroon)}
+.card-tile .card-actions{display:flex;gap:6px;margin-top:10px}
+.card-tile .card-actions button{padding:6px 12px;font-size:12px;border-radius:8px;background:#f5efe5;color:var(--maroon);font-weight:600}
+.card-tile .card-actions button:hover{background:#ede0cc}
+.card-tile .card-actions button.open{background:var(--maroon);color:#fff}
 .card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:20px}
 .card h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:16px}
 .field{margin-bottom:16px}
@@ -34,11 +46,19 @@ a{text-decoration:none;color:inherit}
 .btn:hover{background:var(--maroon-dark);transform:translateY(-1px)}
 .btn.gold{background:linear-gradient(135deg,#d4af37,#b8901a)}
 .btn.ghost{background:#f5efe5;color:var(--maroon)}
+.btn.small{padding:8px 16px;font-size:13px}
 .slug-box{background:#fdf6e3;padding:14px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin-top:16px;flex-wrap:wrap}
 .slug-box code{font-family:monospace;color:var(--maroon);font-weight:600;font-size:13px;word-break:break-all}
+.schedule-row{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:10px;margin-bottom:10px;align-items:center}
+.schedule-row input{padding:9px 12px;font-size:14px}
+.event-block{background:#fdf8f0;border-radius:12px;padding:18px;margin-bottom:14px;border-left:3px solid var(--gold)}
+.event-block h4{font-size:15px;color:var(--maroon);margin-bottom:12px}
+.empty-state{text-align:center;padding:60px 20px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(107,31,42,.06)}
+.empty-state h3{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--maroon-dark);margin-bottom:8px}
+.empty-state p{color:var(--muted);margin-bottom:20px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--maroon);color:#fff;padding:14px 28px;border-radius:30px;font-size:14px;z-index:300;transition:transform .4s ease;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #toast.show{transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){.field-row{grid-template-columns:1fr}.container{padding:20px 16px}.page-title{font-size:28px}}
+@media(max-width:640px){.field-row{grid-template-columns:1fr}.schedule-row{grid-template-columns:1fr}.container{padding:20px 16px}.page-title{font-size:28px}}
 </style>
 </head>
 <body>
@@ -54,34 +74,76 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <div class="container">
-  <h1 class="page-title">Dashboard</h1>
-  <p class="page-sub">Isi maklumat kad kahwin anda di sini.</p>
+  <div class="header-row">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-sub">Urus kad kahwin digital anda.</p>
+    </div>
+    <button class="btn" id="new-card-btn">+ Tambah Kad Baru</button>
+  </div>
 
-  <div class="card">
-    <h3>Maklumat Kad</h3>
-    <div class="field-row">
-      <div class="field"><label>Nama Pengantin Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
-      <div class="field"><label>Nama Pengantin Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Tarikh & Masa Majlis</label><input type="datetime-local" id="c-date"></div>
-      <div class="field"><label>No. WhatsApp (tanpa +)</label><input type="text" id="c-wa" placeholder="60123456789"></div>
-    </div>
-    <div class="field"><label>Lokasi Majlis</label><input type="text" id="c-venue" placeholder="Dewan Serbaguna, Kuala Lumpur"></div>
-    <div class="field-row">
-      <div class="field"><label>No. Akaun Bank / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
-      <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
-    </div>
-    <div class="field"><label>Galeri Foto (URL, satu per baris)</label><textarea id="c-gallery" placeholder="https://...jpg&#10;https://...jpg"></textarea></div>
-    <div class="field"><label>URL Muzik (MP3, optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn" id="save-btn">💾 Simpan Kad</button>
-      <button class="btn gold" id="open-btn">🔗 Buka Kad Saya</button>
-    </div>
-    <div class="slug-box" id="slug-box" style="display:none">
-      <span>🔗 URL kad anda:</span>
-      <code id="slug-url"></code>
-      <button class="btn ghost" style="padding:6px 12px;font-size:13px" id="copy-btn">📋 Salin</button>
+  <div id="card-list" class="card-list"></div>
+
+  <div id="empty-state" class="empty-state" style="display:none">
+    <h3>Belum ada kad</h3>
+    <p>Cipta kad kahwin digital pertama anda.</p>
+    <button class="btn" id="first-card-btn">+ Cipta Kad Pertama</button>
+  </div>
+
+  <div id="editor" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h3 id="editor-title">Edit Kad</h3>
+        <button class="btn ghost small" id="close-editor-btn">✕ Tutup</button>
+      </div>
+
+      <h3 style="font-size:16px;margin-top:8px;margin-bottom:12px">👰🤵 Maklumat Pengantin</h3>
+      <div class="field-row">
+        <div class="field"><label>Nama Pengantin Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
+        <div class="field"><label>Nama Pengantin Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>No. WhatsApp (tanpa +)</label><input type="text" id="c-wa" placeholder="60123456789"></div>
+        <div class="field"><label>No. Akaun Bank / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
+        <div class="field"><label>URL Muzik (MP3, optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
+      </div>
+
+      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">📖 Ayat Al-Quran & Doa</h3>
+      <div class="field"><label>Ayat (Arab)</label><input type="text" id="c-quote-ar" placeholder="وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا"></div>
+      <div class="field"><label>Terjemahan</label><textarea id="c-quote-tr" placeholder="Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup..."></textarea></div>
+      <div class="field"><label>Sumber (Surah & Ayat)</label><input type="text" id="c-quote-src" placeholder="Surah Ar-Rum, Ayat 21"></div>
+
+      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">💌 Ayat Jemputan</h3>
+      <div class="field"><label>Ayat Jemputan (dipaparkan di hero)</label><textarea id="c-invitation" placeholder="Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami..."></textarea></div>
+      <div class="field"><label>Kisah Cinta (optional)</label><textarea id="c-story" placeholder="Kami bertemu pada..."></textarea></div>
+
+      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">📅 Acara Majlis</h3>
+      <div id="events-container"></div>
+      <button class="btn ghost small" id="add-event-btn" type="button">+ Tambah Acara</button>
+
+      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">🕐 Aturcara Majlis (Tentatif)</h3>
+      <div id="schedule-container"></div>
+      <button class="btn ghost small" id="add-schedule-btn" type="button">+ Tambah Baris Aturcara</button>
+
+      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">📸 Galeri Foto</h3>
+      <div class="field"><label>URL Gambar (satu per baris)</label><textarea id="c-gallery" placeholder="https://...jpg&#10;https://...jpg"></textarea></div>
+
+      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">🤲 Ayat Penutup</h3>
+      <div class="field"><label>Ayat Penutup (optional)</label><textarea id="c-closing" placeholder="Semoga Allah memberkati kalian berdua..."></textarea></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <button class="btn" id="save-btn">💾 Simpan Kad</button>
+        <button class="btn gold" id="open-btn">🔗 Buka Kad</button>
+        <button class="btn ghost" id="delete-btn" style="color:#c0392b">🗑 Padam Kad</button>
+      </div>
+      <div class="slug-box" id="slug-box" style="display:none">
+        <span>🔗 URL kad anda:</span>
+        <code id="slug-url"></code>
+        <button class="btn ghost small" id="copy-btn">📋 Salin</button>
+      </div>
     </div>
   </div>
 </div>
@@ -95,38 +157,195 @@ const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
 
-let user = null, cardId = null, currentSlug = null;
+let user = null;
+let cards = [];
+let editingId = null;
+let currentSlug = null;
 
 /* ===== INIT ===== */
 async function init(){
-  const { data: { session }, error: sessErr } = await supabase.auth.getSession();
-  if(sessErr){ console.error('Session error:', sessErr); }
+  const { data: { session } } = await supabase.auth.getSession();
   if(!session){ location.href = '/'; return; }
   user = session.user;
 
-  // Load profile
-  const { data: profile, error: profErr } = await supabase.from('profiles').select('name').eq('id', user.id).single();
-  if(profErr){ console.warn('Profile error:', profErr.message); }
+  const { data: profile } = await supabase.from('profiles').select('name').eq('id', user.id).single();
   const name = profile?.name || user.email.split('@')[0];
   document.getElementById('user-name').textContent = name;
   document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
 
-  // Load card
-  const { data: card, error: cardErr } = await supabase.from('cards').select('*').eq('user_id', user.id).maybeSingle();
-  if(cardErr){ console.warn('Card load error:', cardErr.message); }
-  if(card){
-    cardId = card.id; currentSlug = card.slug;
-    document.getElementById('c-groom').value = card.groom || '';
-    document.getElementById('c-bride').value = card.bride || '';
-    document.getElementById('c-date').value = card.wedding_date ? new Date(card.wedding_date).toISOString().slice(0,16) : '';
-    document.getElementById('c-wa').value = card.whatsapp || '';
-    document.getElementById('c-venue').value = card.venue || '';
-    document.getElementById('c-acc').value = card.account_no || '';
-    document.getElementById('c-bank').value = card.bank_name || '';
-    document.getElementById('c-gallery').value = (card.gallery || []).join('\n');
-    document.getElementById('c-music').value = card.music_url || '';
-    showSlug(card.slug);
+  await loadCards();
+}
+
+/* ===== LOAD CARDS ===== */
+async function loadCards(){
+  const { data, error } = await supabase.from('cards').select('*').eq('user_id', user.id).order('created_at', { ascending: false });
+  if(error){ console.error(error); toast('Gagal muat kad: ' + error.message); return; }
+  cards = data || [];
+  renderCardList();
+}
+
+/* ===== RENDER CARD LIST ===== */
+function renderCardList(){
+  const list = document.getElementById('card-list');
+  const empty = document.getElementById('empty-state');
+
+  if(!cards.length){
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
   }
+  empty.style.display = 'none';
+
+  list.innerHTML = cards.map(c => {
+    const date = c.wedding_date ? new Date(c.wedding_date).toLocaleDateString('ms-MY') : '-';
+    return `
+      <div class="card-tile ${c.id === editingId ? 'selected' : ''}" data-id="${c.id}">
+        <h4>${esc(c.groom)} & ${esc(c.bride)}</h4>
+        <p>${date}</p>
+        <span class="slug-preview">/k/${c.slug}</span>
+        <div class="card-actions">
+          <button class="edit-btn" data-id="${c.id}">✏️ Edit</button>
+          <button class="open" data-slug="${c.slug}">🔗 Buka</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Attach event listeners
+  list.querySelectorAll('.card-tile').forEach(tile => {
+    tile.addEventListener('click', (e) => {
+      if(e.target.tagName === 'BUTTON') return;
+      const id = tile.dataset.id;
+      openEditor(id);
+    });
+  });
+  list.querySelectorAll('.edit-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openEditor(btn.dataset.id);
+    });
+  });
+  list.querySelectorAll('.card-tile .open').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.open('/k/' + btn.dataset.slug, '_blank');
+    });
+  });
+}
+
+/* ===== OPEN EDITOR ===== */
+function openEditor(id){
+  editingId = id;
+  const card = cards.find(c => c.id === id);
+  if(!card) return;
+
+  document.getElementById('editor').style.display = 'block';
+  document.getElementById('editor-title').textContent = 'Edit Kad: ' + card.groom + ' & ' + card.bride;
+  currentSlug = card.slug;
+
+  document.getElementById('c-groom').value = card.groom || '';
+  document.getElementById('c-bride').value = card.bride || '';
+  document.getElementById('c-wa').value = card.whatsapp || '';
+  document.getElementById('c-acc').value = card.account_no || '';
+  document.getElementById('c-bank').value = card.bank_name || '';
+  document.getElementById('c-music').value = card.music_url || '';
+  document.getElementById('c-quote-ar').value = card.quote_arabic || '';
+  document.getElementById('c-quote-tr').value = card.quote_translation || '';
+  document.getElementById('c-quote-src').value = card.quote_source || '';
+  document.getElementById('c-invitation').value = card.invitation_text || '';
+  document.getElementById('c-story').value = card.story || '';
+  document.getElementById('c-gallery').value = (card.gallery || []).join('\n');
+  document.getElementById('c-closing').value = card.closing_text || '';
+
+  renderEvents(card.events || []);
+  renderSchedule(card.schedule || []);
+  showSlug(card.slug);
+  renderCardList();
+  document.getElementById('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ===== NEW CARD ===== */
+function newCard(){
+  editingId = null;
+  currentSlug = null;
+
+  document.getElementById('editor').style.display = 'block';
+  document.getElementById('editor-title').textContent = 'Kad Baharu';
+  document.getElementById('slug-box').style.display = 'none';
+
+  // Reset all fields
+  ['c-groom','c-bride','c-wa','c-acc','c-bank','c-music','c-quote-ar','c-quote-tr','c-quote-src','c-invitation','c-story','c-gallery','c-closing'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+
+  // Default events
+  renderEvents([
+    { name: 'Akad Nikah', date: '', time: '', venue: '' },
+    { name: 'Walimatul Urus', date: '', time: '', venue: '' }
+  ]);
+  renderSchedule([
+    { time: '11:00', activity: 'Ketibaan Tetamu' },
+    { time: '12:00', activity: 'Makan Beradab' },
+    { time: '14:00', activity: 'Majlis Bersurai' }
+  ]);
+
+  renderCardList();
+  document.getElementById('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ===== EVENTS ===== */
+function renderEvents(events){
+  const container = document.getElementById('events-container');
+  container.innerHTML = events.map((ev, i) => `
+    <div class="event-block" data-index="${i}">
+      <h4>Acara ${i+1}</h4>
+      <div class="field"><label>Nama Acara</label><input type="text" class="ev-name" value="${esc(ev.name || '')}" placeholder="Akad Nikah"></div>
+      <div class="field-row">
+        <div class="field"><label>Tarikh</label><input type="date" class="ev-date" value="${ev.date || ''}"></div>
+        <div class="field"><label>Masa</label><input type="text" class="ev-time" value="${esc(ev.time || '')}" placeholder="10:00 pagi"></div>
+      </div>
+      <div class="field"><label>Lokasi</label><input type="text" class="ev-venue" value="${esc(ev.venue || '')}" placeholder="Masjid Al-Falah, KL"></div>
+      <button class="btn ghost small ev-remove" type="button">🗑 Buang Acara</button>
+    </div>
+  `).join('');
+}
+
+function collectEvents(){
+  const events = [];
+  document.querySelectorAll('#events-container .event-block').forEach(block => {
+    events.push({
+      name: block.querySelector('.ev-name').value.trim(),
+      date: block.querySelector('.ev-date').value,
+      time: block.querySelector('.ev-time').value.trim(),
+      venue: block.querySelector('.ev-venue').value.trim()
+    });
+  });
+  return events;
+}
+
+/* ===== SCHEDULE ===== */
+function renderSchedule(schedule){
+  const container = document.getElementById('schedule-container');
+  if(!schedule.length) schedule = [{ time: '', activity: '' }];
+  container.innerHTML = schedule.map((s, i) => `
+    <div class="schedule-row" data-index="${i}">
+      <input type="text" class="sc-time" value="${esc(s.time || '')}" placeholder="11:00">
+      <input type="text" class="sc-activity" value="${esc(s.activity || '')}" placeholder="Ketibaan Tetamu">
+      <input type="text" class="sc-note" value="${esc(s.note || '')}" placeholder="Catatan (optional)">
+      <button class="btn ghost small sc-remove" type="button">✕</button>
+    </div>
+  `).join('');
+}
+
+function collectSchedule(){
+  const schedule = [];
+  document.querySelectorAll('#schedule-container .schedule-row').forEach(row => {
+    const time = row.querySelector('.sc-time').value.trim();
+    const activity = row.querySelector('.sc-activity').value.trim();
+    const note = row.querySelector('.sc-note').value.trim();
+    if(time || activity) schedule.push({ time, activity, note });
+  });
+  return schedule;
 }
 
 /* ===== SHOW SLUG ===== */
@@ -136,9 +355,9 @@ function showSlug(slug){
   document.getElementById('slug-url').textContent = url;
   box.style.display = 'flex';
   box.dataset.url = url;
+  currentSlug = slug;
 }
 
-/* ===== COPY LINK ===== */
 function copyLink(){
   const url = document.getElementById('slug-box').dataset.url;
   if(!url){ toast('Tiada URL lagi.'); return; }
@@ -151,55 +370,76 @@ function generateSlug(groom, bride){
   return base + '-' + Math.random().toString(36).slice(2,6);
 }
 
-/* ===== SAVE CARD ===== */
+/* ===== SAVE ===== */
 async function saveCard(){
   if(!user){ toast('Sila log masuk semula.'); return; }
   const groom = document.getElementById('c-groom').value.trim();
   const bride = document.getElementById('c-bride').value.trim();
-  const date = document.getElementById('c-date').value;
-  if(!groom || !bride || !date){ toast('Sila isi nama pengantin & tarikh.'); return; }
+  const events = collectEvents();
+
+  if(!groom || !bride){ toast('Sila isi nama pengantin.'); return; }
+
+  // First event's date for wedding_date (backward compat)
+  const firstEventDate = events.find(e => e.date)?.date || new Date().toISOString().slice(0,10);
 
   const data = {
     groom, bride,
-    wedding_date: new Date(date).toISOString(),
+    wedding_date: new Date(firstEventDate + 'T10:00:00').toISOString(),
     whatsapp: document.getElementById('c-wa').value.trim(),
-    venue: document.getElementById('c-venue').value.trim(),
     account_no: document.getElementById('c-acc').value.trim(),
     bank_name: document.getElementById('c-bank').value.trim(),
-    gallery: document.getElementById('c-gallery').value.split('\n').map(s=>s.trim()).filter(Boolean),
     music_url: document.getElementById('c-music').value.trim(),
+    quote_arabic: document.getElementById('c-quote-ar').value.trim(),
+    quote_translation: document.getElementById('c-quote-tr').value.trim(),
+    quote_source: document.getElementById('c-quote-src').value.trim(),
+    invitation_text: document.getElementById('c-invitation').value.trim(),
+    story: document.getElementById('c-story').value.trim(),
+    gallery: document.getElementById('c-gallery').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    closing_text: document.getElementById('c-closing').value.trim(),
+    events: events,
+    schedule: collectSchedule(),
+    venue: events[0]?.venue || '',
     is_published: true,
     updated_at: new Date().toISOString()
   };
 
-  if(cardId){
-    const { error } = await supabase.from('cards').update(data).eq('id', cardId);
+  if(editingId){
+    const { error } = await supabase.from('cards').update(data).eq('id', editingId);
     if(error){ console.error(error); toast('Error: ' + error.message); return; }
     toast('Kad dikemas kini! ✅');
   } else {
     const slug = generateSlug(groom, bride);
     const { data: newCard, error } = await supabase.from('cards').insert({ user_id: user.id, slug, ...data }).select().single();
     if(error){ console.error(error); toast('Error: ' + error.message); return; }
-    cardId = newCard.id; currentSlug = newCard.slug;
+    editingId = newCard.id;
     showSlug(newCard.slug);
     toast('Kad dicipta! ✅');
   }
+  await loadCards();
+  renderCardList();
 }
 
 /* ===== OPEN CARD ===== */
 function openCard(){
-  if(!currentSlug){
-    toast('Sila simpan kad dahulu.');
-    return;
-  }
+  if(!currentSlug){ toast('Sila simpan kad dahulu.'); return; }
   window.open('/k/' + currentSlug, '_blank');
+}
+
+/* ===== DELETE CARD ===== */
+async function deleteCard(){
+  if(!editingId){ toast('Tiada kad dipilih.'); return; }
+  if(!confirm('Padam kad ini? Tindakan tidak boleh dibatalkan.')) return;
+  const { error } = await supabase.from('cards').delete().eq('id', editingId);
+  if(error){ toast('Error: ' + error.message); return; }
+  toast('Kad dipadam.');
+  editingId = null; currentSlug = null;
+  document.getElementById('editor').style.display = 'none';
+  await loadCards();
 }
 
 /* ===== LOGOUT ===== */
 async function logout(){
-  try{
-    await supabase.auth.signOut();
-  }catch(e){ console.error(e); }
+  try{ await supabase.auth.signOut(); }catch(e){}
   location.href = '/';
 }
 
@@ -210,13 +450,53 @@ function toast(msg){
   setTimeout(()=>t.classList.remove('show'), 3000);
 }
 
-/* ===== ATTACH EVENT LISTENERS (BUKAN onclick) ===== */
+/* ===== ESCAPE ===== */
+function esc(s){ return String(s || '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ===== EVENT LISTENERS ===== */
 document.getElementById('logout-btn').addEventListener('click', logout);
+document.getElementById('new-card-btn').addEventListener('click', newCard);
+document.getElementById('first-card-btn').addEventListener('click', newCard);
+document.getElementById('close-editor-btn').addEventListener('click', () => {
+  document.getElementById('editor').style.display = 'none';
+  editingId = null;
+  renderCardList();
+});
 document.getElementById('save-btn').addEventListener('click', saveCard);
 document.getElementById('open-btn').addEventListener('click', openCard);
 document.getElementById('copy-btn').addEventListener('click', copyLink);
+document.getElementById('delete-btn').addEventListener('click', deleteCard);
 
-/* ===== START ===== */
+document.getElementById('add-event-btn').addEventListener('click', () => {
+  const events = collectEvents();
+  events.push({ name: '', date: '', time: '', venue: '' });
+  renderEvents(events);
+});
+
+document.getElementById('add-schedule-btn').addEventListener('click', () => {
+  const schedule = collectSchedule();
+  schedule.push({ time: '', activity: '', note: '' });
+  renderSchedule(schedule);
+});
+
+// Event delegation for dynamic remove buttons
+document.getElementById('events-container').addEventListener('click', (e) => {
+  if(e.target.classList.contains('ev-remove')){
+    const events = collectEvents();
+    const idx = parseInt(e.target.closest('.event-block').dataset.index);
+    events.splice(idx, 1);
+    renderEvents(events);
+  }
+});
+document.getElementById('schedule-container').addEventListener('click', (e) => {
+  if(e.target.classList.contains('sc-remove')){
+    const schedule = collectSchedule();
+    const idx = parseInt(e.target.closest('.schedule-row').dataset.index);
+    schedule.splice(idx, 1);
+    renderSchedule(schedule);
+  }
+});
+
 init();
 </script>
 </body>
