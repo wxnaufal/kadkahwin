@@ -53,7 +53,7 @@ a{text-decoration:none;color:inherit}
 .btn.ghost{background:#f5efe5;color:var(--maroon)}
 .btn.small{padding:7px 14px;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chip{padding:6px 12px;border-radius:20px;background:#fdf6e3;color:var(--maroon);font-size:12px;font-weight:600;border:1px solid var(--gold-light);cursor:pointer;transition:all .2s}
+.chip{padding:6px 12px;border-radius:20px;background:#fdf6e3;color:var(--maroon);font-size:12px;font-weight:600;border:1px solid #e8d48b;cursor:pointer;transition:all .2s}
 .chip:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
 .event-block{background:#fdf8f0;border-radius:12px;padding:14px;margin-bottom:10px;border-left:3px solid var(--gold);position:relative}
 .event-block .remove-x{position:absolute;top:8px;right:8px;background:#f5efe5;color:#c0392b;width:26px;height:26px;border-radius:50%;font-size:14px;line-height:1;display:flex;justify-content:center;align-items:center}
@@ -62,6 +62,14 @@ a{text-decoration:none;color:inherit}
 .schedule-row input{padding:8px 10px;font-size:13px;border:1.5px solid #e0d0c0;border-radius:8px;font-family:inherit}
 .schedule-row input:focus{outline:none;border-color:var(--gold)}
 .schedule-row .remove-x{background:#f5efe5;color:#c0392b;width:26px;height:26px;border-radius:50%;font-size:14px;display:flex;justify-content:center;align-items:center}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.theme-option{display:block;cursor:pointer;position:relative}
+.theme-option input{position:absolute;opacity:0;pointer-events:none}
+.theme-preview{display:flex;gap:4px;padding:10px;border-radius:12px;border:2px solid #e0d0c0;margin-bottom:8px;transition:all .2s}
+.theme-option input:checked + .theme-preview{border-color:var(--maroon);box-shadow:0 4px 12px rgba(107,31,42,.2)}
+.theme-swatch{flex:1;height:40px;border-radius:8px}
+.theme-name{font-size:14px;font-weight:600;color:var(--maroon-dark);text-align:center}
+.theme-desc{font-size:12px;color:var(--muted);text-align:center}
 .preview-frame{width:100%;height:calc(100vh - 280px);min-height:500px;border:1px solid #eee;border-radius:12px;background:#faf7f2;box-shadow:0 12px 40px rgba(107,31,42,.1)}
 .preview-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .slug-box{background:#fdf6e3;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-top:12px;flex-wrap:wrap}
@@ -82,6 +90,7 @@ a{text-decoration:none;color:inherit}
   .page-title{font-size:28px}
   .schedule-row{grid-template-columns:60px 1fr 26px}
   .schedule-row .sc-note{display:none}
+  .theme-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -139,6 +148,32 @@ a{text-decoration:none;color:inherit}
           <div class="field-row">
             <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
             <div class="field"><label>URL Muzik (optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🎨 Tema Kad</h3>
+          <div class="theme-grid">
+            <label class="theme-option">
+              <input type="radio" name="theme" value="maroon" checked>
+              <div class="theme-preview">
+                <div class="theme-swatch" style="background:#6b1f2a"></div>
+                <div class="theme-swatch" style="background:#c9a227"></div>
+                <div class="theme-swatch" style="background:#fdf8f0"></div>
+              </div>
+              <div class="theme-name">Maroon & Gold</div>
+              <div class="theme-desc">Mewah, gelap, klasik</div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="light">
+              <div class="theme-preview">
+                <div class="theme-swatch" style="background:#fefcf8"></div>
+                <div class="theme-swatch" style="background:#8b6f47"></div>
+                <div class="theme-swatch" style="background:#e8d4b8"></div>
+              </div>
+              <div class="theme-name">Classic Light</div>
+              <div class="theme-desc">Cerah, lembut, elegan</div>
+            </label>
           </div>
         </div>
 
@@ -391,6 +426,8 @@ function openEditor(id){
   document.getElementById('c-gallery').value = (card.gallery || []).join('\n');
   document.getElementById('c-closing').value = card.closing_text || '';
   document.getElementById('quote-preset').value = '';
+  const theme = card.theme || 'maroon';
+  document.querySelectorAll('input[name="theme"]').forEach(r => { r.checked = (r.value === theme); });
   renderEvents(card.events || []);
   renderSchedule(card.schedule || []);
   showSlug(card.slug);
@@ -409,6 +446,7 @@ function newCard(){
     document.getElementById(id).value = '';
   });
   document.getElementById('quote-preset').value = '';
+  document.querySelectorAll('input[name="theme"]').forEach(r => { r.checked = (r.value === 'maroon'); });
   renderEvents(EVENTS_PRESET.both.map(e => ({...e})));
   renderSchedule(SCHEDULES.standard.map(s => ({...s})));
   document.getElementById('c-invitation').value = 'Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.';
@@ -516,6 +554,7 @@ async function saveCard(){
   const firstEventDate = events.find(e => e.date)?.date || new Date().toISOString().slice(0,10);
   const data = {
     groom, bride,
+    theme: document.querySelector('input[name="theme"]:checked')?.value || 'maroon',
     wedding_date: new Date(firstEventDate + 'T10:00:00').toISOString(),
     whatsapp: document.getElementById('c-wa').value.trim(),
     account_no: document.getElementById('c-acc').value.trim(),
