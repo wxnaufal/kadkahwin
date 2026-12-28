@@ -23,7 +23,6 @@ a{text-decoration:none;color:inherit}
 .page-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--maroon-dark);margin-bottom:6px}
 .page-sub{color:var(--muted);font-size:15px;margin-bottom:24px}
 .header-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-/* Card list */
 .card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px}
 .card-tile{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(107,31,42,.06);border:2px solid transparent;transition:all .2s;cursor:pointer}
 .card-tile:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -34,7 +33,6 @@ a{text-decoration:none;color:inherit}
 .card-tile .card-actions button{padding:6px 12px;font-size:12px;border-radius:8px;background:#f5efe5;color:var(--maroon);font-weight:600}
 .card-tile .card-actions button:hover{background:#ede0cc}
 .card-tile .card-actions button.open{background:var(--maroon);color:#fff}
-/* Editor layout */
 .editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .editor-left{min-width:0}
 .editor-right{position:sticky;top:80px;align-self:start}
@@ -54,12 +52,9 @@ a{text-decoration:none;color:inherit}
 .btn.gold{background:linear-gradient(135deg,#d4af37,#b8901a)}
 .btn.ghost{background:#f5efe5;color:var(--maroon)}
 .btn.small{padding:7px 14px;font-size:13px}
-.btn.block{width:100%;justify-content:center}
-/* Preset chips */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chip{padding:6px 12px;border-radius:20px;background:#fdf6e3;color:var(--maroon);font-size:12px;font-weight:600;border:1px solid var(--gold-light);cursor:pointer;transition:all .2s}
 .chip:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-/* Events / Schedule */
 .event-block{background:#fdf8f0;border-radius:12px;padding:14px;margin-bottom:10px;border-left:3px solid var(--gold);position:relative}
 .event-block .remove-x{position:absolute;top:8px;right:8px;background:#f5efe5;color:#c0392b;width:26px;height:26px;border-radius:50%;font-size:14px;line-height:1;display:flex;justify-content:center;align-items:center}
 .event-block .remove-x:hover{background:#fbe5e5}
@@ -67,12 +62,10 @@ a{text-decoration:none;color:inherit}
 .schedule-row input{padding:8px 10px;font-size:13px;border:1.5px solid #e0d0c0;border-radius:8px;font-family:inherit}
 .schedule-row input:focus{outline:none;border-color:var(--gold)}
 .schedule-row .remove-x{background:#f5efe5;color:#c0392b;width:26px;height:26px;border-radius:50%;font-size:14px;display:flex;justify-content:center;align-items:center}
-/* Preview */
-.preview-frame{width:100%;height:calc(100vh - 180px);min-height:500px;border:1px solid #eee;border-radius:12px;background:#faf7f2;box-shadow:0 12px 40px rgba(107,31,42,.1)}
+.preview-frame{width:100%;height:calc(100vh - 280px);min-height:500px;border:1px solid #eee;border-radius:12px;background:#faf7f2;box-shadow:0 12px 40px rgba(107,31,42,.1)}
 .preview-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .slug-box{background:#fdf6e3;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-top:12px;flex-wrap:wrap}
 .slug-box code{font-family:monospace;color:var(--maroon);font-weight:600;font-size:12px;word-break:break-all}
-/* Empty */
 .empty-state{text-align:center;padding:60px 20px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(107,31,42,.06)}
 .empty-state h3{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--maroon-dark);margin-bottom:8px}
 .empty-state p{color:var(--muted);margin-bottom:20px}
@@ -131,10 +124,8 @@ a{text-decoration:none;color:inherit}
     </div>
 
     <div class="editor-grid">
-      <!-- LEFT: FORM -->
       <div class="editor-left">
 
-        <!-- Maklumat Asas -->
         <div class="card">
           <h3>👰🤵 Maklumat Pengantin</h3>
           <div class="field-row">
@@ -151,7 +142,6 @@ a{text-decoration:none;color:inherit}
           </div>
         </div>
 
-        <!-- Ayat Al-Quran -->
         <div class="card">
           <h3>📖 Ayat Al-Quran</h3>
           <div class="field">
@@ -172,7 +162,6 @@ a{text-decoration:none;color:inherit}
           <div class="field"><label>Sumber</label><input type="text" id="c-quote-src" placeholder="Surah Ar-Rum, Ayat 21"></div>
         </div>
 
-        <!-- Ayat Jemputan -->
         <div class="card">
           <h3>💌 Ayat Jemputan</h3>
           <div class="chips" id="invite-chips">
@@ -184,7 +173,6 @@ a{text-decoration:none;color:inherit}
           <div class="field"><textarea id="c-invitation" placeholder="Dengan penuh rasa syukur..."></textarea></div>
         </div>
 
-        <!-- Acara -->
         <div class="card">
           <div class="section-head">
             <h3>📅 Acara Majlis</h3>
@@ -198,7 +186,6 @@ a{text-decoration:none;color:inherit}
           <div id="events-container"></div>
         </div>
 
-        <!-- Aturcara -->
         <div class="card">
           <div class="section-head">
             <h3>🕐 Aturcara Majlis</h3>
@@ -212,14 +199,12 @@ a{text-decoration:none;color:inherit}
           <div id="schedule-container"></div>
         </div>
 
-        <!-- Kisah & Penutup -->
         <div class="card">
           <h3>📝 Kisah & Penutup</h3>
           <div class="field"><label>Kisah Cinta (optional)</label><textarea id="c-story" placeholder="Kami bertemu pada..."></textarea></div>
           <div class="field"><label>Ayat Penutup (optional)</label><textarea id="c-closing" placeholder="Semoga Allah memberkati kalian berdua..."></textarea></div>
         </div>
 
-        <!-- Galeri -->
         <div class="card">
           <h3>📸 Galeri Foto</h3>
           <div class="field">
@@ -235,13 +220,19 @@ a{text-decoration:none;color:inherit}
         </div>
       </div>
 
-      <!-- RIGHT: PREVIEW -->
       <div class="editor-right">
         <div class="card">
           <h3>👁️ Preview Kad</h3>
+          <div class="field" style="margin-bottom:12px">
+            <label>Pilih Kad Untuk Preview</label>
+            <select id="preview-select">
+              <option value="">-- Pilih kad --</option>
+            </select>
+            <small>Tukar kad untuk lihat preview berbeza</small>
+          </div>
           <iframe class="preview-frame" id="preview-frame" src="about:blank"></iframe>
           <div class="preview-actions">
-            <button class="btn gold small" id="refresh-preview-btn">🔄 Muat Semula Preview</button>
+            <button class="btn gold small" id="refresh-preview-btn">🔄 Muat Semula</button>
             <button class="btn small" id="open-card-btn">🔗 Buka Kad</button>
             <button class="btn ghost small" id="copy-btn">📋 Salin Pautan</button>
           </div>
@@ -264,36 +255,14 @@ const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
 
-/* ===== PRESET AYAT AL-QURAN ===== */
 const QUOTES = [
-  {
-    arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
-    translation: 'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu mendapat ketenangan dan ketenteraman bersamanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.',
-    source: 'Surah Ar-Rum, Ayat 21'
-  },
-  {
-    arabic: 'يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً',
-    translation: 'Wahai manusia, bertakwalah kepada Tuhanmu yang telah menciptakan kamu dari diri yang satu, dan Dia menciptakan daripadanya pasangannya, dan dari keduanya Dia memperkembangbiakkan lelaki dan perempuan yang banyak.',
-    source: 'Surah An-Nisa, Ayat 1'
-  },
-  {
-    arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
-    translation: 'Wahai Tuhan kami, kurniakanlah kepada kami pasangan dan zuriat yang menjadi penyejuk mata kami, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.',
-    source: 'Surah Al-Furqan, Ayat 74'
-  },
-  {
-    arabic: 'الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
-    translation: 'Orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingati Allah. Ketahuilah, hanya dengan mengingati Allah hati menjadi tenteram.',
-    source: 'Surah Ar-Ra\'d, Ayat 28'
-  },
-  {
-    arabic: 'يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا النَّاسُ وَالْحِجَارَةُ',
-    translation: 'Wahai orang-orang yang beriman, peliharalah dirimu dan keluargamu dari api neraka yang bahan bakarnya adalah manusia dan batu.',
-    source: 'Surah At-Tahrim, Ayat 6'
-  }
+  { arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً', translation: 'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu mendapat ketenangan dan ketenteraman bersamanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.', source: 'Surah Ar-Rum, Ayat 21' },
+  { arabic: 'يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً', translation: 'Wahai manusia, bertakwalah kepada Tuhanmu yang telah menciptakan kamu dari diri yang satu, dan Dia menciptakan daripadanya pasangannya, dan dari keduanya Dia memperkembangbiakkan lelaki dan perempuan yang banyak.', source: 'Surah An-Nisa, Ayat 1' },
+  { arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا', translation: 'Wahai Tuhan kami, kurniakanlah kepada kami pasangan dan zuriat yang menjadi penyejuk mata kami, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.', source: 'Surah Al-Furqan, Ayat 74' },
+  { arabic: 'الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', translation: 'Orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingati Allah. Ketahuilah, hanya dengan mengingati Allah hati menjadi tenteram.', source: 'Surah Ar-Ra\'d, Ayat 28' },
+  { arabic: 'يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا النَّاسُ وَالْحِجَارَةُ', translation: 'Wahai orang-orang yang beriman, peliharalah dirimu dan keluargamu dari api neraka yang bahan bakarnya adalah manusia dan batu.', source: 'Surah At-Tahrim, Ayat 6' }
 ];
 
-/* ===== PRESET ATURCARA ===== */
 const SCHEDULES = {
   ringkas: [
     { time: '11:00', activity: 'Ketibaan Tetamu', note: '' },
@@ -319,14 +288,9 @@ const SCHEDULES = {
   ]
 };
 
-/* ===== EVENTS PRESET ===== */
 const EVENTS_PRESET = {
-  akad: [
-    { name: 'Akad Nikah', date: '', time: '10:00 pagi', venue: '' }
-  ],
-  walima: [
-    { name: 'Walimatul Urus', date: '', time: '12:00 tengah hari', venue: '' }
-  ],
+  akad: [{ name: 'Akad Nikah', date: '', time: '10:00 pagi', venue: '' }],
+  walima: [{ name: 'Walimatul Urus', date: '', time: '12:00 tengah hari', venue: '' }],
   both: [
     { name: 'Akad Nikah', date: '', time: '10:00 pagi', venue: '' },
     { name: 'Walimatul Urus', date: '', time: '12:00 tengah hari', venue: '' }
@@ -338,40 +302,46 @@ let cards = [];
 let editingId = null;
 let currentSlug = null;
 
-/* ===== INIT ===== */
 async function init(){
   const { data: { session } } = await supabase.auth.getSession();
   if(!session){ location.href = '/'; return; }
   user = session.user;
-
   const { data: profile } = await supabase.from('profiles').select('name').eq('id', user.id).single();
   const name = profile?.name || user.email.split('@')[0];
   document.getElementById('user-name').textContent = name;
   document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
-
   await loadCards();
 }
 
-/* ===== LOAD CARDS ===== */
 async function loadCards(){
   const { data, error } = await supabase.from('cards').select('*').eq('user_id', user.id).order('created_at', { ascending: false });
   if(error){ console.error(error); toast('Gagal muat kad: ' + error.message); return; }
   cards = data || [];
   renderCardList();
+  populatePreviewSelect();
 }
 
-/* ===== RENDER CARD LIST ===== */
+function populatePreviewSelect(){
+  const sel = document.getElementById('preview-select');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">-- Pilih kad --</option>' +
+    cards.map(c => `<option value="${c.slug}">${esc(c.groom)} & ${esc(c.bride)}</option>`).join('');
+  if(current && cards.find(c => c.slug === current)){
+    sel.value = current;
+  } else if(currentSlug && cards.find(c => c.slug === currentSlug)){
+    sel.value = currentSlug;
+  }
+}
+
 function renderCardList(){
   const list = document.getElementById('card-list');
   const empty = document.getElementById('empty-state');
-
   if(!cards.length){
     list.innerHTML = '';
     empty.style.display = 'block';
     return;
   }
   empty.style.display = 'none';
-
   list.innerHTML = cards.map(c => {
     const date = c.wedding_date ? new Date(c.wedding_date).toLocaleDateString('ms-MY') : '-';
     return `
@@ -386,37 +356,27 @@ function renderCardList(){
       </div>
     `;
   }).join('');
-
   list.querySelectorAll('.card-tile').forEach(tile => {
-    tile.addEventListener('click', (e) => {
+    tile.addEventListener('click', e => {
       if(e.target.tagName === 'BUTTON') return;
       openEditor(tile.dataset.id);
     });
   });
   list.querySelectorAll('.edit-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openEditor(btn.dataset.id);
-    });
+    btn.addEventListener('click', e => { e.stopPropagation(); openEditor(btn.dataset.id); });
   });
   list.querySelectorAll('.card-tile .open').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      window.open('/k/' + btn.dataset.slug, '_blank');
-    });
+    btn.addEventListener('click', e => { e.stopPropagation(); window.open('/k/' + btn.dataset.slug, '_blank'); });
   });
 }
 
-/* ===== OPEN EDITOR ===== */
 function openEditor(id){
   editingId = id;
   const card = cards.find(c => c.id === id);
   if(!card) return;
-
   document.getElementById('editor').style.display = 'block';
   document.getElementById('editor-title').textContent = 'Edit: ' + card.groom + ' & ' + card.bride;
   currentSlug = card.slug;
-
   document.getElementById('c-groom').value = card.groom || '';
   document.getElementById('c-bride').value = card.bride || '';
   document.getElementById('c-wa').value = card.whatsapp || '';
@@ -430,39 +390,34 @@ function openEditor(id){
   document.getElementById('c-story').value = card.story || '';
   document.getElementById('c-gallery').value = (card.gallery || []).join('\n');
   document.getElementById('c-closing').value = card.closing_text || '';
-
   document.getElementById('quote-preset').value = '';
   renderEvents(card.events || []);
   renderSchedule(card.schedule || []);
   showSlug(card.slug);
-  refreshPreview();
+  document.getElementById('preview-select').value = card.slug;
+  refreshPreview(card.slug);
   document.getElementById('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/* ===== NEW CARD ===== */
 function newCard(){
   editingId = null;
   currentSlug = null;
-
   document.getElementById('editor').style.display = 'block';
   document.getElementById('editor-title').textContent = 'Kad Baharu';
   document.getElementById('slug-box').style.display = 'none';
-
   ['c-groom','c-bride','c-wa','c-acc','c-bank','c-music','c-quote-ar','c-quote-tr','c-quote-src','c-invitation','c-story','c-gallery','c-closing'].forEach(id => {
     document.getElementById(id).value = '';
   });
   document.getElementById('quote-preset').value = '';
-
-  // Defaults
   renderEvents(EVENTS_PRESET.both.map(e => ({...e})));
-  renderSchedule(SCHEDULES.standard);
+  renderSchedule(SCHEDULES.standard.map(s => ({...s})));
   document.getElementById('c-invitation').value = 'Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.';
   document.getElementById('c-closing').value = 'Semoga Allah memberkati kalian berdua, dan menghimpunkan kalian dalam kebaikan.';
+  document.getElementById('preview-select').value = '';
   document.getElementById('preview-frame').src = 'about:blank';
   document.getElementById('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/* ===== EVENTS ===== */
 function renderEvents(events){
   const container = document.getElementById('events-container');
   container.innerHTML = events.map((ev, i) => `
@@ -493,7 +448,6 @@ function collectEvents(){
   return events;
 }
 
-/* ===== SCHEDULE ===== */
 function renderSchedule(schedule){
   const container = document.getElementById('schedule-container');
   if(!schedule.length) schedule = [{ time: '', activity: '', note: '' }];
@@ -518,7 +472,6 @@ function collectSchedule(){
   return schedule;
 }
 
-/* ===== SHOW SLUG ===== */
 function showSlug(slug){
   const box = document.getElementById('slug-box');
   const url = location.origin + '/k/' + slug;
@@ -534,34 +487,33 @@ function copyLink(){
   navigator.clipboard.writeText(url).then(()=>toast('Pautan disalin! 📋'));
 }
 
-/* ===== GENERATE SLUG ===== */
 function generateSlug(groom, bride){
   const base = (groom + '-' + bride).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   return base + '-' + Math.random().toString(36).slice(2,6);
 }
 
-/* ===== REFRESH PREVIEW ===== */
-function refreshPreview(){
+function refreshPreview(slug){
   const frame = document.getElementById('preview-frame');
-  if(!currentSlug){
-    frame.srcdoc = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#fdf8f0;color:#6b5d50;display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px"><div><div style="font-size:48px">📝</div><h3 style="color:#6b1f2a">Simpan kad dahulu untuk preview</h3><p>Klik "💾 Simpan" untuk melihat preview.</p></div></body></html>';
+  const sel = document.getElementById('preview-select');
+  const targetSlug = slug || sel.value || currentSlug;
+  if(!targetSlug){
+    frame.srcdoc = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#fdf8f0;color:#6b5d50;display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px"><div><div style="font-size:48px">📝</div><h3 style="color:#6b1f2a">Pilih kad untuk preview</h3><p>Pilih kad dari dropdown di atas.</p></div></body></html>';
     return;
   }
-  // Append cache-buster
-  frame.src = '/k/' + currentSlug + '?preview=1&t=' + Date.now();
+  frame.src = '/k/' + targetSlug + '?preview=1&t=' + Date.now();
+  const url = location.origin + '/k/' + targetSlug;
+  document.getElementById('slug-url').textContent = url;
+  document.getElementById('slug-box').style.display = 'flex';
+  document.getElementById('slug-box').dataset.url = url;
 }
 
-/* ===== SAVE ===== */
 async function saveCard(){
   if(!user){ toast('Sila log masuk semula.'); return; }
   const groom = document.getElementById('c-groom').value.trim();
   const bride = document.getElementById('c-bride').value.trim();
   const events = collectEvents();
-
   if(!groom || !bride){ toast('Sila isi nama pengantin.'); return; }
-
   const firstEventDate = events.find(e => e.date)?.date || new Date().toISOString().slice(0,10);
-
   const data = {
     groom, bride,
     wedding_date: new Date(firstEventDate + 'T10:00:00').toISOString(),
@@ -582,7 +534,6 @@ async function saveCard(){
     is_published: true,
     updated_at: new Date().toISOString()
   };
-
   if(editingId){
     const { error } = await supabase.from('cards').update(data).eq('id', editingId);
     if(error){ console.error(error); toast('Error: ' + error.message); return; }
@@ -593,19 +544,23 @@ async function saveCard(){
     if(error){ console.error(error); toast('Error: ' + error.message); return; }
     editingId = newCard.id;
     showSlug(newCard.slug);
+    currentSlug = newCard.slug;
     toast('Kad dicipta! ✅');
   }
   await loadCards();
-  setTimeout(refreshPreview, 300);
+  setTimeout(() => {
+    document.getElementById('preview-select').value = currentSlug || '';
+    refreshPreview(currentSlug);
+  }, 300);
 }
 
-/* ===== OPEN CARD ===== */
 function openCard(){
-  if(!currentSlug){ toast('Sila simpan kad dahulu.'); return; }
-  window.open('/k/' + currentSlug, '_blank');
+  const sel = document.getElementById('preview-select');
+  const slug = sel.value || currentSlug;
+  if(!slug){ toast('Pilih kad dahulu.'); return; }
+  window.open('/k/' + slug, '_blank');
 }
 
-/* ===== DELETE ===== */
 async function deleteCard(){
   if(!editingId){ toast('Tiada kad dipilih.'); return; }
   if(!confirm('Padam kad ini? Tindakan tidak boleh dibatalkan.')) return;
@@ -614,26 +569,23 @@ async function deleteCard(){
   toast('Kad dipadam.');
   editingId = null; currentSlug = null;
   document.getElementById('editor').style.display = 'none';
+  document.getElementById('preview-frame').src = 'about:blank';
   await loadCards();
 }
 
-/* ===== LOGOUT ===== */
 async function logout(){
   try{ await supabase.auth.signOut(); }catch(e){}
   location.href = '/';
 }
 
-/* ===== TOAST ===== */
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'), 3000);
 }
 
-/* ===== ESCAPE ===== */
 function esc(s){ return String(s || '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ===== EVENT LISTENERS ===== */
 document.getElementById('logout-btn').addEventListener('click', logout);
 document.getElementById('new-card-btn').addEventListener('click', newCard);
 document.getElementById('first-card-btn').addEventListener('click', newCard);
@@ -648,9 +600,13 @@ document.getElementById('save-btn-bottom').addEventListener('click', saveCard);
 document.getElementById('open-card-btn').addEventListener('click', openCard);
 document.getElementById('copy-btn').addEventListener('click', copyLink);
 document.getElementById('delete-btn').addEventListener('click', deleteCard);
-document.getElementById('refresh-preview-btn').addEventListener('click', refreshPreview);
+document.getElementById('refresh-preview-btn').addEventListener('click', () => {
+  refreshPreview(document.getElementById('preview-select').value);
+});
+document.getElementById('preview-select').addEventListener('change', function(){
+  refreshPreview(this.value);
+});
 
-/* ===== QUOTE PRESET ===== */
 document.getElementById('quote-preset').addEventListener('change', function(){
   const val = this.value;
   if(val === '' || val === 'custom') return;
@@ -661,30 +617,21 @@ document.getElementById('quote-preset').addEventListener('change', function(){
   document.getElementById('c-quote-src').value = q.source;
 });
 
-/* ===== INVITATION CHIPS ===== */
 document.getElementById('invite-chips').addEventListener('click', e => {
-  if(e.target.classList.contains('chip')){
-    document.getElementById('c-invitation').value = e.target.dataset.text;
-  }
+  if(e.target.classList.contains('chip')) document.getElementById('c-invitation').value = e.target.dataset.text;
 });
-
-/* ===== EVENT PRESETS ===== */
 document.getElementById('event-presets').addEventListener('click', e => {
   if(e.target.classList.contains('chip')){
     const tpl = EVENTS_PRESET[e.target.dataset.template];
     if(tpl) renderEvents(tpl.map(x => ({...x})));
   }
 });
-
-/* ===== SCHEDULE PRESETS ===== */
 document.getElementById('schedule-presets').addEventListener('click', e => {
   if(e.target.classList.contains('chip')){
     const tpl = SCHEDULES[e.target.dataset.template];
     if(tpl) renderSchedule(tpl.map(x => ({...x})));
   }
 });
-
-/* ===== ADD EVENT/SCHEDULE ===== */
 document.getElementById('add-event-btn').addEventListener('click', () => {
   const events = collectEvents();
   events.push({ name: '', date: '', time: '', venue: '' });
@@ -695,8 +642,6 @@ document.getElementById('add-schedule-btn').addEventListener('click', () => {
   schedule.push({ time: '', activity: '', note: '' });
   renderSchedule(schedule);
 });
-
-/* ===== REMOVE BUTTONS (delegation) ===== */
 document.getElementById('events-container').addEventListener('click', e => {
   if(e.target.classList.contains('remove-x')){
     const events = collectEvents();
