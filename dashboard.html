@@ -26,23 +26,26 @@ a{text-decoration:none;color:inherit}
 .header-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .section-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--maroon-dark);margin-bottom:12px}
 
-/* Tema pilihan (bila belum ada kad) */
+/* Kad Saya */
+.saved-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-left:4px solid var(--gold)}
+.saved-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--maroon-dark);margin-bottom:4px}
+.saved-card p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.saved-card .slug{font-family:monospace;font-size:12px;background:#fdf6e3;padding:4px 8px;border-radius:6px;color:var(--maroon);display:inline-block}
+.saved-card .saved-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Tema Pilihan */
 .theme-picker{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
-.theme-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(107,31,42,.06);border:2px solid #f0e6d8;transition:all .3s;cursor:pointer}
+.theme-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(107,31,42,.06);border:2px solid #f0e6d8;transition:all .3s;cursor:pointer;position:relative}
 .theme-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 30px rgba(107,31,42,.15)}
-.theme-card .theme-preview-frame{width:100%;height:360px;border:none;background:#faf7f2;pointer-events:none}
+.theme-card.selected{border-color:var(--maroon);box-shadow:0 12px 30px rgba(107,31,42,.2)}
+.theme-card.selected::after{content:'✓ Tema Semasa';position:absolute;top:12px;right:12px;background:var(--maroon);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;z-index:2}
+.theme-card .theme-preview-frame{width:100%;height:320px;border:none;background:#faf7f2;pointer-events:none;display:block}
 .theme-card .theme-info{padding:16px 20px;border-top:1px solid #f0e6d8}
 .theme-card .theme-info h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:4px}
 .theme-card .theme-info p{font-size:13px;color:var(--muted);margin-bottom:12px}
 .theme-card .theme-btn{width:100%;padding:11px;border-radius:10px;background:var(--maroon);color:#fff;font-size:14px;font-weight:600;transition:all .2s}
 .theme-card .theme-btn:hover{background:var(--maroon-dark)}
-
-/* Kad Saya */
-.saved-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-left:4px solid var(--gold)}
-.saved-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--maroon-dark);margin-bottom:4px}
-.saved-card p{font-size:14px;color:var(--muted);margin-bottom:8px}
-.saved-card .slug{font-family:monospace;font-size:12px;background:#fdf6e3;padding:4px 8px;border-radius:6px;color:var(--maroon);display:inline-block}
-.saved-card .saved-actions{display:flex;gap:8px;flex-wrap:wrap}
+.theme-card.selected .theme-btn{background:linear-gradient(135deg,#d4af37,#b8901a)}
 
 /* Modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(20,10,10,.75);backdrop-filter:blur(4px);z-index:1000;display:none;justify-content:center;align-items:center;padding:20px}
@@ -100,7 +103,7 @@ a{text-decoration:none;color:inherit}
   </div>
 
   <!-- KAD SAYA (jika sudah ada) -->
-  <div id="saved-section" style="display:none;margin-bottom:32px">
+  <div id="saved-section" style="display:none">
     <h2 class="section-title">📋 Kad Saya</h2>
     <div class="saved-card">
       <div>
@@ -116,10 +119,10 @@ a{text-decoration:none;color:inherit}
     </div>
   </div>
 
-  <!-- PILIH TEMA (jika belum ada kad) -->
+  <!-- PILIH TEMA (SENTIASA ADA) -->
   <div id="theme-section">
-    <h2 class="section-title">🎨 Pilih Tema Kad</h2>
-    <p class="page-sub">Klik tema untuk mula isi maklumat kad kahwin anda.</p>
+    <h2 class="section-title" id="theme-heading">🎨 Pilih Tema Kad</h2>
+    <p class="page-sub" id="theme-sub">Pilih tema yang anda suka. Anda boleh tukar bila-bila masa.</p>
     <div class="theme-picker">
       <div class="theme-card" data-theme="maroon">
         <iframe class="theme-preview-frame" data-theme="maroon" src="about:blank"></iframe>
@@ -264,7 +267,7 @@ const EVENTS_PRESET = {
   both: [{name:'Akad Nikah',date:'',time:'10:00 pagi',venue:''},{name:'Walimatul Urus',date:'',time:'12:00 tengah hari',venue:''}]
 };
 
-let user = null, myCard = null;
+let user = null, myCard = null, pendingTheme = 'maroon';
 
 async function init(){
   const { data: { session } } = await supabase.auth.getSession();
@@ -279,12 +282,18 @@ async function init(){
 }
 
 function loadThemePreviews(){
-  // Preview guna card.html dengan slug kosong khas sebagai demo?
-  // Buang demo card sepenuhnya — kita tunjuk preview ringkas guna parameter ?theme=
   document.querySelectorAll('.theme-preview-frame').forEach(frame => {
     const theme = frame.dataset.theme;
-    const srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:${theme==='light'?'#f6f4ee':'#f3efe6'};color:#3d352c;font-family:serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center"><div style="font-size:12px;letter-spacing:4px;color:${theme==='light'?'#9a8465':'#8c7252'}">WALIMATUL URUS</div><div style="font-family:cursive;font-size:48px;margin:12px 0;color:#3d352c">Ali<br><span style="font-size:24px;color:${theme==='light'?'#9a8465':'#8c7252'}">&</span><br>Siti</div><div style="letter-spacing:4px;font-size:14px;color:#3d352c">31 | 12 | 2026</div><div style="margin-top:8px;font-size:13px;color:#5c5246">Masjid Al-Falah</div></body></html>`;
-    frame.srcdoc = srcdoc;
+    const bg = theme === 'light' ? '#f6f4ee' : '#f3efe6';
+    const gold = theme === 'light' ? '#9a8465' : '#8c7252';
+    const text = '#3d352c';
+    const soft = '#5c5246';
+    frame.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:${bg};color:${text};font-family:'Cormorant Garamond',serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px">
+      <div style="font-size:11px;letter-spacing:4px;color:${gold};font-weight:600">WALIMATUL URUS</div>
+      <div style="font-family:cursive;font-size:46px;line-height:1.1;margin:12px 0">Ali<br><span style="font-size:20px;color:${gold}">&amp;</span><br>Siti</div>
+      <div style="display:flex;align-items:center;gap:10px;margin:10px 0;width:100%;max-width:200px"><span style="flex:1;height:1px;background:${gold};opacity:.5"></span><span style="letter-spacing:3px;font-size:13px;font-weight:700">31 | 12 | 2026</span><span style="flex:1;height:1px;background:${gold};opacity:.5"></span></div>
+      <div style="margin-top:6px;font-size:14px;color:${soft};font-weight:600">Masjid Al-Falah</div>
+    </body></html>`;
   });
 }
 
@@ -299,17 +308,37 @@ async function loadCard(){
     const date = myCard.wedding_date ? new Date(myCard.wedding_date).toLocaleDateString('ms-MY') : '-';
     document.getElementById('saved-date').textContent = 'Tarikh majlis: ' + date;
     document.getElementById('saved-slug').textContent = '/k/' + myCard.slug;
-    document.getElementById('theme-section').style.display = 'none'; // Sembunyi pemilih tema jika sudah ada kad
+    document.getElementById('theme-heading').textContent = '🎨 Tukar Tema Kad';
+    document.getElementById('theme-sub').textContent = 'Klik tema lain untuk tukar. Maklumat kad anda akan dikekalkan.';
+    // Tandakan tema semasa
+    document.querySelectorAll('.theme-card').forEach(c => {
+      c.classList.toggle('selected', c.dataset.theme === (myCard.theme || 'maroon'));
+    });
   } else {
     document.getElementById('saved-section').style.display = 'none';
-    document.getElementById('theme-section').style.display = 'block';
+    document.getElementById('theme-heading').textContent = '🎨 Pilih Tema Kad';
+    document.getElementById('theme-sub').textContent = 'Pilih tema yang anda suka untuk mula.';
+    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
   }
 }
 
 function openModal(){ document.getElementById('editor-modal').classList.add('show'); document.body.classList.add('modal-open'); }
 function closeModal(){ document.getElementById('editor-modal').classList.remove('show'); document.body.classList.remove('modal-open'); }
 
-function selectThemeFromDemo(theme){
+/* ===== PILIH TEMA (SENTIASA BOLEH TUKAR) ===== */
+async function selectTheme(theme){
+  if(myCard && myCard.id){
+    // Sudah ada kad — tukar tema kad sedia ada (kekalkan data)
+    if(myCard.theme === theme){ toast('Tema ini sudah digunakan.'); return; }
+    const { error } = await supabase.from('cards').update({ theme }).eq('id', myCard.id);
+    if(error){ toast('Error: ' + error.message); return; }
+    myCard.theme = theme;
+    toast('Tema ditukar ke ' + (theme === 'light' ? 'Classic Light' : 'Maroon & Gold') + '! ✅');
+    await loadCard();
+    return;
+  }
+  // Belum ada kad — buka modal untuk isi maklumat
+  pendingTheme = theme;
   openNewCardModal(theme);
 }
 
@@ -322,7 +351,6 @@ function openNewCardModal(theme){
   renderSchedule(SCHEDULES.standard.map(s => ({...s})));
   document.getElementById('c-invitation').value = 'Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.';
   document.getElementById('c-closing').value = 'Semoga Allah memberkati kalian berdua, dan menghimpunkan kalian dalam kebaikan.';
-  myCard = { theme };
 }
 
 function openEditor(){
@@ -436,9 +464,8 @@ async function saveCard(){
     myCard = { ...myCard, ...data };
     toast('Kad dikemas kini! ✅');
   } else {
-    const theme = myCard?.theme || 'maroon';
     const slug = generateSlug(groom, bride);
-    const { data: newCard, error } = await supabase.from('cards').insert({ user_id: user.id, slug, theme, ...data }).select().single();
+    const { data: newCard, error } = await supabase.from('cards').insert({ user_id: user.id, slug, theme: pendingTheme, ...data }).select().single();
     if(error){ toast('Error: ' + error.message); return; }
     myCard = newCard;
     toast('Kad dicipta! ✅');
@@ -463,9 +490,18 @@ document.getElementById('save-btn').addEventListener('click', saveCard);
 document.getElementById('edit-saved-btn').addEventListener('click', openEditor);
 document.getElementById('open-saved-btn').addEventListener('click', openCard);
 document.getElementById('copy-saved-btn').addEventListener('click', copyLink);
+
 document.querySelectorAll('.theme-card').forEach(card => {
-  card.addEventListener('click', e => { selectThemeFromDemo(card.dataset.theme); });
+  card.addEventListener('click', e => {
+    if(e.target.classList.contains('theme-btn')){
+      e.stopPropagation();
+      selectTheme(card.dataset.theme);
+    } else {
+      selectTheme(card.dataset.theme);
+    }
+  });
 });
+
 document.getElementById('quote-preset').addEventListener('change', function(){
   const val = this.value; if(val === '' || val === 'custom') return;
   const q = QUOTES[parseInt(val)]; if(!q) return;
