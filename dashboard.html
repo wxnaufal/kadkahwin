@@ -19,14 +19,14 @@ a{text-decoration:none;color:inherit}
 .user-name{font-size:14px;font-weight:600;color:var(--maroon-dark)}
 .logout-btn{background:none;color:var(--muted);font-size:13px;padding:8px 14px;border-radius:20px}
 .logout-btn:hover{background:#f5efe5}
-.container{max-width:1000px;margin:0 auto;padding:32px 24px}
+.container{max-width:1100px;margin:0 auto;padding:32px 24px}
 .page-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--maroon-dark);margin-bottom:6px}
 .page-sub{color:var(--muted);font-size:15px;margin-bottom:24px}
 .header-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+/* Card list */
+.card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px}
 .card-tile{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(107,31,42,.06);border:2px solid transparent;transition:all .2s;cursor:pointer}
 .card-tile:hover{border-color:var(--gold);transform:translateY(-2px)}
-.card-tile.selected{border-color:var(--maroon);background:#fdf6f8}
 .card-tile h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:4px}
 .card-tile p{font-size:13px;color:var(--muted);margin-bottom:8px}
 .card-tile .slug-preview{font-family:monospace;font-size:12px;background:#fdf6e3;padding:4px 8px;border-radius:6px;display:inline-block;color:var(--maroon)}
@@ -34,31 +34,62 @@ a{text-decoration:none;color:inherit}
 .card-tile .card-actions button{padding:6px 12px;font-size:12px;border-radius:8px;background:#f5efe5;color:var(--maroon);font-weight:600}
 .card-tile .card-actions button:hover{background:#ede0cc}
 .card-tile .card-actions button.open{background:var(--maroon);color:#fff}
-.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:20px}
-.card h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:16px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--maroon);margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;padding:11px 14px;border:1.5px solid #e0d0c0;border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+/* Editor layout */
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.editor-left{min-width:0}
+.editor-right{position:sticky;top:80px;align-self:start}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:16px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--maroon-dark);margin-bottom:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-head h3{margin-bottom:0}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--maroon);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1.5px solid #e0d0c0;border-radius:10px;font-family:inherit;font-size:14px;background:#fff}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold)}
-.field textarea{resize:vertical;min-height:80px}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:#fff;padding:12px 26px;border-radius:10px;font-size:15px;font-weight:600;transition:all .2s}
+.field textarea{resize:vertical;min-height:70px}
+.field small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:#fff;padding:11px 22px;border-radius:10px;font-size:14px;font-weight:600;transition:all .2s}
 .btn:hover{background:var(--maroon-dark);transform:translateY(-1px)}
 .btn.gold{background:linear-gradient(135deg,#d4af37,#b8901a)}
 .btn.ghost{background:#f5efe5;color:var(--maroon)}
-.btn.small{padding:8px 16px;font-size:13px}
-.slug-box{background:#fdf6e3;padding:14px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin-top:16px;flex-wrap:wrap}
-.slug-box code{font-family:monospace;color:var(--maroon);font-weight:600;font-size:13px;word-break:break-all}
-.schedule-row{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:10px;margin-bottom:10px;align-items:center}
-.schedule-row input{padding:9px 12px;font-size:14px}
-.event-block{background:#fdf8f0;border-radius:12px;padding:18px;margin-bottom:14px;border-left:3px solid var(--gold)}
-.event-block h4{font-size:15px;color:var(--maroon);margin-bottom:12px}
+.btn.small{padding:7px 14px;font-size:13px}
+.btn.block{width:100%;justify-content:center}
+/* Preset chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{padding:6px 12px;border-radius:20px;background:#fdf6e3;color:var(--maroon);font-size:12px;font-weight:600;border:1px solid var(--gold-light);cursor:pointer;transition:all .2s}
+.chip:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+/* Events / Schedule */
+.event-block{background:#fdf8f0;border-radius:12px;padding:14px;margin-bottom:10px;border-left:3px solid var(--gold);position:relative}
+.event-block .remove-x{position:absolute;top:8px;right:8px;background:#f5efe5;color:#c0392b;width:26px;height:26px;border-radius:50%;font-size:14px;line-height:1;display:flex;justify-content:center;align-items:center}
+.event-block .remove-x:hover{background:#fbe5e5}
+.schedule-row{display:grid;grid-template-columns:70px 1fr 1fr 26px;gap:6px;margin-bottom:6px;align-items:center}
+.schedule-row input{padding:8px 10px;font-size:13px;border:1.5px solid #e0d0c0;border-radius:8px;font-family:inherit}
+.schedule-row input:focus{outline:none;border-color:var(--gold)}
+.schedule-row .remove-x{background:#f5efe5;color:#c0392b;width:26px;height:26px;border-radius:50%;font-size:14px;display:flex;justify-content:center;align-items:center}
+/* Preview */
+.preview-frame{width:100%;height:calc(100vh - 180px);min-height:500px;border:1px solid #eee;border-radius:12px;background:#faf7f2;box-shadow:0 12px 40px rgba(107,31,42,.1)}
+.preview-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.slug-box{background:#fdf6e3;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-top:12px;flex-wrap:wrap}
+.slug-box code{font-family:monospace;color:var(--maroon);font-weight:600;font-size:12px;word-break:break-all}
+/* Empty */
 .empty-state{text-align:center;padding:60px 20px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(107,31,42,.06)}
 .empty-state h3{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--maroon-dark);margin-bottom:8px}
 .empty-state p{color:var(--muted);margin-bottom:20px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--maroon);color:#fff;padding:14px 28px;border-radius:30px;font-size:14px;z-index:300;transition:transform .4s ease;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #toast.show{transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){.field-row{grid-template-columns:1fr}.schedule-row{grid-template-columns:1fr}.container{padding:20px 16px}.page-title{font-size:28px}}
+@media(max-width:900px){
+  .editor-grid{grid-template-columns:1fr}
+  .editor-right{position:static}
+  .preview-frame{height:600px}
+}
+@media(max-width:640px){
+  .field-row{grid-template-columns:1fr}
+  .container{padding:20px 16px}
+  .page-title{font-size:28px}
+  .schedule-row{grid-template-columns:60px 1fr 26px}
+  .schedule-row .sc-note{display:none}
+}
 </style>
 </head>
 <body>
@@ -91,58 +122,134 @@ a{text-decoration:none;color:inherit}
   </div>
 
   <div id="editor" style="display:none">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <h3 id="editor-title">Edit Kad</h3>
-        <button class="btn ghost small" id="close-editor-btn">✕ Tutup</button>
+    <div class="section-head" style="margin-bottom:16px">
+      <h2 class="page-title" id="editor-title" style="font-size:28px">Edit Kad</h2>
+      <div style="display:flex;gap:8px">
+        <button class="btn gold" id="save-btn">💾 Simpan</button>
+        <button class="btn ghost" id="close-editor-btn">✕ Tutup</button>
+      </div>
+    </div>
+
+    <div class="editor-grid">
+      <!-- LEFT: FORM -->
+      <div class="editor-left">
+
+        <!-- Maklumat Asas -->
+        <div class="card">
+          <h3>👰🤵 Maklumat Pengantin</h3>
+          <div class="field-row">
+            <div class="field"><label>Nama Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
+            <div class="field"><label>Nama Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>No. WhatsApp</label><input type="text" id="c-wa" placeholder="60123456789"><small>Tanpa + dan tanpa ruang</small></div>
+            <div class="field"><label>No. Akaun / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
+            <div class="field"><label>URL Muzik (optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
+          </div>
+        </div>
+
+        <!-- Ayat Al-Quran -->
+        <div class="card">
+          <h3>📖 Ayat Al-Quran</h3>
+          <div class="field">
+            <label>Pilih Ayat Siap</label>
+            <select id="quote-preset">
+              <option value="">-- Pilih ayat --</option>
+              <option value="0">Ar-Rum Ayat 21 (Kasih & Sayang)</option>
+              <option value="1">An-Nisa Ayat 1 (Asal Kejadian)</option>
+              <option value="2">Al-Furqan Ayat 74 (Pasangan & Zuriat)</option>
+              <option value="3">Ar-Ra'd Ayat 28 (Ketenangan Hati)</option>
+              <option value="4">At-Tahrim Ayat 6 (Jaga Keluarga)</option>
+              <option value="custom">-- Tulis sendiri --</option>
+            </select>
+            <small>Pilih ayat siap atau tulis sendiri di bawah</small>
+          </div>
+          <div class="field"><label>Ayat (Arab)</label><textarea id="c-quote-ar" placeholder="وَمِنْ آيَاتِهِ..."></textarea></div>
+          <div class="field"><label>Terjemahan</label><textarea id="c-quote-tr" placeholder="Dan di antara tanda-tanda..."></textarea></div>
+          <div class="field"><label>Sumber</label><input type="text" id="c-quote-src" placeholder="Surah Ar-Rum, Ayat 21"></div>
+        </div>
+
+        <!-- Ayat Jemputan -->
+        <div class="card">
+          <h3>💌 Ayat Jemputan</h3>
+          <div class="chips" id="invite-chips">
+            <button type="button" class="chip" data-text="Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.">Standard</button>
+            <button type="button" class="chip" data-text="Dengan izin Allah, kami menjemput anda untuk meraikan hari bahagia kami.">Islamik</button>
+            <button type="button" class="chip" data-text="Kami dengan penuh hormat menjemput anda ke majlis perkahwinan kami.">Formal</button>
+            <button type="button" class="chip" data-text="Satu janji telah diikat, satu ikrar telah dilafazkan. Kami menjemput anda untuk menyaksikan kebahagiaan kami.">Puitis</button>
+          </div>
+          <div class="field"><textarea id="c-invitation" placeholder="Dengan penuh rasa syukur..."></textarea></div>
+        </div>
+
+        <!-- Acara -->
+        <div class="card">
+          <div class="section-head">
+            <h3>📅 Acara Majlis</h3>
+            <button class="btn ghost small" id="add-event-btn" type="button">+ Tambah</button>
+          </div>
+          <div class="chips" id="event-presets">
+            <button type="button" class="chip" data-template="akad">Akad Nikah</button>
+            <button type="button" class="chip" data-template="walima">Walimatul Urus</button>
+            <button type="button" class="chip" data-template="both">Akad + Walimatul Urus</button>
+          </div>
+          <div id="events-container"></div>
+        </div>
+
+        <!-- Aturcara -->
+        <div class="card">
+          <div class="section-head">
+            <h3>🕐 Aturcara Majlis</h3>
+            <button class="btn ghost small" id="add-schedule-btn" type="button">+ Baris</button>
+          </div>
+          <div class="chips" id="schedule-presets">
+            <button type="button" class="chip" data-template="standard">Standard</button>
+            <button type="button" class="chip" data-template="ringkas">Ringkas</button>
+            <button type="button" class="chip" data-template="penuh">Penuh</button>
+          </div>
+          <div id="schedule-container"></div>
+        </div>
+
+        <!-- Kisah & Penutup -->
+        <div class="card">
+          <h3>📝 Kisah & Penutup</h3>
+          <div class="field"><label>Kisah Cinta (optional)</label><textarea id="c-story" placeholder="Kami bertemu pada..."></textarea></div>
+          <div class="field"><label>Ayat Penutup (optional)</label><textarea id="c-closing" placeholder="Semoga Allah memberkati kalian berdua..."></textarea></div>
+        </div>
+
+        <!-- Galeri -->
+        <div class="card">
+          <h3>📸 Galeri Foto</h3>
+          <div class="field">
+            <label>URL Gambar (satu per baris)</label>
+            <textarea id="c-gallery" placeholder="https://...jpg&#10;https://...jpg" rows="4"></textarea>
+            <small>Salin pautan gambar dari Google Photos / Imgur / Unsplash</small>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="btn" id="save-btn-bottom">💾 Simpan Kad</button>
+          <button class="btn ghost" id="delete-btn" style="color:#c0392b">🗑 Padam Kad</button>
+        </div>
       </div>
 
-      <h3 style="font-size:16px;margin-top:8px;margin-bottom:12px">👰🤵 Maklumat Pengantin</h3>
-      <div class="field-row">
-        <div class="field"><label>Nama Pengantin Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
-        <div class="field"><label>Nama Pengantin Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
-      </div>
-      <div class="field-row">
-        <div class="field"><label>No. WhatsApp (tanpa +)</label><input type="text" id="c-wa" placeholder="60123456789"></div>
-        <div class="field"><label>No. Akaun Bank / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
-      </div>
-      <div class="field-row">
-        <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
-        <div class="field"><label>URL Muzik (MP3, optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
-      </div>
-
-      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">📖 Ayat Al-Quran & Doa</h3>
-      <div class="field"><label>Ayat (Arab)</label><input type="text" id="c-quote-ar" placeholder="وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا"></div>
-      <div class="field"><label>Terjemahan</label><textarea id="c-quote-tr" placeholder="Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup..."></textarea></div>
-      <div class="field"><label>Sumber (Surah & Ayat)</label><input type="text" id="c-quote-src" placeholder="Surah Ar-Rum, Ayat 21"></div>
-
-      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">💌 Ayat Jemputan</h3>
-      <div class="field"><label>Ayat Jemputan (dipaparkan di hero)</label><textarea id="c-invitation" placeholder="Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami..."></textarea></div>
-      <div class="field"><label>Kisah Cinta (optional)</label><textarea id="c-story" placeholder="Kami bertemu pada..."></textarea></div>
-
-      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">📅 Acara Majlis</h3>
-      <div id="events-container"></div>
-      <button class="btn ghost small" id="add-event-btn" type="button">+ Tambah Acara</button>
-
-      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">🕐 Aturcara Majlis (Tentatif)</h3>
-      <div id="schedule-container"></div>
-      <button class="btn ghost small" id="add-schedule-btn" type="button">+ Tambah Baris Aturcara</button>
-
-      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">📸 Galeri Foto</h3>
-      <div class="field"><label>URL Gambar (satu per baris)</label><textarea id="c-gallery" placeholder="https://...jpg&#10;https://...jpg"></textarea></div>
-
-      <h3 style="font-size:16px;margin-top:24px;margin-bottom:12px">🤲 Ayat Penutup</h3>
-      <div class="field"><label>Ayat Penutup (optional)</label><textarea id="c-closing" placeholder="Semoga Allah memberkati kalian berdua..."></textarea></div>
-
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-        <button class="btn" id="save-btn">💾 Simpan Kad</button>
-        <button class="btn gold" id="open-btn">🔗 Buka Kad</button>
-        <button class="btn ghost" id="delete-btn" style="color:#c0392b">🗑 Padam Kad</button>
-      </div>
-      <div class="slug-box" id="slug-box" style="display:none">
-        <span>🔗 URL kad anda:</span>
-        <code id="slug-url"></code>
-        <button class="btn ghost small" id="copy-btn">📋 Salin</button>
+      <!-- RIGHT: PREVIEW -->
+      <div class="editor-right">
+        <div class="card">
+          <h3>👁️ Preview Kad</h3>
+          <iframe class="preview-frame" id="preview-frame" src="about:blank"></iframe>
+          <div class="preview-actions">
+            <button class="btn gold small" id="refresh-preview-btn">🔄 Muat Semula Preview</button>
+            <button class="btn small" id="open-card-btn">🔗 Buka Kad</button>
+            <button class="btn ghost small" id="copy-btn">📋 Salin Pautan</button>
+          </div>
+          <div class="slug-box" id="slug-box" style="display:none">
+            <span>🔗 URL:</span>
+            <code id="slug-url"></code>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -156,6 +263,75 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+/* ===== PRESET AYAT AL-QURAN ===== */
+const QUOTES = [
+  {
+    arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+    translation: 'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu mendapat ketenangan dan ketenteraman bersamanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.',
+    source: 'Surah Ar-Rum, Ayat 21'
+  },
+  {
+    arabic: 'يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً',
+    translation: 'Wahai manusia, bertakwalah kepada Tuhanmu yang telah menciptakan kamu dari diri yang satu, dan Dia menciptakan daripadanya pasangannya, dan dari keduanya Dia memperkembangbiakkan lelaki dan perempuan yang banyak.',
+    source: 'Surah An-Nisa, Ayat 1'
+  },
+  {
+    arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
+    translation: 'Wahai Tuhan kami, kurniakanlah kepada kami pasangan dan zuriat yang menjadi penyejuk mata kami, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.',
+    source: 'Surah Al-Furqan, Ayat 74'
+  },
+  {
+    arabic: 'الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
+    translation: 'Orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingati Allah. Ketahuilah, hanya dengan mengingati Allah hati menjadi tenteram.',
+    source: 'Surah Ar-Ra\'d, Ayat 28'
+  },
+  {
+    arabic: 'يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا النَّاسُ وَالْحِجَارَةُ',
+    translation: 'Wahai orang-orang yang beriman, peliharalah dirimu dan keluargamu dari api neraka yang bahan bakarnya adalah manusia dan batu.',
+    source: 'Surah At-Tahrim, Ayat 6'
+  }
+];
+
+/* ===== PRESET ATURCARA ===== */
+const SCHEDULES = {
+  ringkas: [
+    { time: '11:00', activity: 'Ketibaan Tetamu', note: '' },
+    { time: '12:00', activity: 'Makan Beradab', note: '' },
+    { time: '14:00', activity: 'Majlis Bersurai', note: '' }
+  ],
+  standard: [
+    { time: '10:00', activity: 'Ketibaan Tetamu', note: 'Sila ambil tempat duduk' },
+    { time: '10:30', activity: 'Upacara Potong Kek', note: '' },
+    { time: '11:00', activity: 'Makan Beradab', note: 'Makanan disediakan' },
+    { time: '13:00', activity: 'Cabutan Bertuah', note: '' },
+    { time: '14:00', activity: 'Majlis Bersurai', note: 'Terima kasih atas kehadiran' }
+  ],
+  penuh: [
+    { time: '09:00', activity: 'Persiapan Akhir', note: '' },
+    { time: '10:00', activity: 'Ketibaan Tetamu', note: 'Sila ambil tempat duduk' },
+    { time: '10:30', activity: 'Upacara Potong Kek', note: 'Disempurnakan oleh pengantin' },
+    { time: '11:00', activity: 'Makan Beradab', note: 'Makanan disediakan' },
+    { time: '12:00', activity: 'Ucapan & Doa', note: 'Disempurnakan oleh tetamu kehormat' },
+    { time: '13:00', activity: 'Cabutan Bertuah', note: '' },
+    { time: '13:30', activity: 'Sesi Bergambar', note: 'Pengantin & keluarga' },
+    { time: '14:00', activity: 'Majlis Bersurai', note: 'Terima kasih atas kehadiran' }
+  ]
+};
+
+/* ===== EVENTS PRESET ===== */
+const EVENTS_PRESET = {
+  akad: [
+    { name: 'Akad Nikah', date: '', time: '10:00 pagi', venue: '' }
+  ],
+  walima: [
+    { name: 'Walimatul Urus', date: '', time: '12:00 tengah hari', venue: '' }
+  ],
+  both: [
+    { name: 'Akad Nikah', date: '', time: '10:00 pagi', venue: '' },
+    { name: 'Walimatul Urus', date: '', time: '12:00 tengah hari', venue: '' }
+  ]
+};
 
 let user = null;
 let cards = [];
@@ -199,7 +375,7 @@ function renderCardList(){
   list.innerHTML = cards.map(c => {
     const date = c.wedding_date ? new Date(c.wedding_date).toLocaleDateString('ms-MY') : '-';
     return `
-      <div class="card-tile ${c.id === editingId ? 'selected' : ''}" data-id="${c.id}">
+      <div class="card-tile" data-id="${c.id}">
         <h4>${esc(c.groom)} & ${esc(c.bride)}</h4>
         <p>${date}</p>
         <span class="slug-preview">/k/${c.slug}</span>
@@ -211,12 +387,10 @@ function renderCardList(){
     `;
   }).join('');
 
-  // Attach event listeners
   list.querySelectorAll('.card-tile').forEach(tile => {
     tile.addEventListener('click', (e) => {
       if(e.target.tagName === 'BUTTON') return;
-      const id = tile.dataset.id;
-      openEditor(id);
+      openEditor(tile.dataset.id);
     });
   });
   list.querySelectorAll('.edit-btn').forEach(btn => {
@@ -240,7 +414,7 @@ function openEditor(id){
   if(!card) return;
 
   document.getElementById('editor').style.display = 'block';
-  document.getElementById('editor-title').textContent = 'Edit Kad: ' + card.groom + ' & ' + card.bride;
+  document.getElementById('editor-title').textContent = 'Edit: ' + card.groom + ' & ' + card.bride;
   currentSlug = card.slug;
 
   document.getElementById('c-groom').value = card.groom || '';
@@ -257,10 +431,11 @@ function openEditor(id){
   document.getElementById('c-gallery').value = (card.gallery || []).join('\n');
   document.getElementById('c-closing').value = card.closing_text || '';
 
+  document.getElementById('quote-preset').value = '';
   renderEvents(card.events || []);
   renderSchedule(card.schedule || []);
   showSlug(card.slug);
-  renderCardList();
+  refreshPreview();
   document.getElementById('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -273,23 +448,17 @@ function newCard(){
   document.getElementById('editor-title').textContent = 'Kad Baharu';
   document.getElementById('slug-box').style.display = 'none';
 
-  // Reset all fields
   ['c-groom','c-bride','c-wa','c-acc','c-bank','c-music','c-quote-ar','c-quote-tr','c-quote-src','c-invitation','c-story','c-gallery','c-closing'].forEach(id => {
     document.getElementById(id).value = '';
   });
+  document.getElementById('quote-preset').value = '';
 
-  // Default events
-  renderEvents([
-    { name: 'Akad Nikah', date: '', time: '', venue: '' },
-    { name: 'Walimatul Urus', date: '', time: '', venue: '' }
-  ]);
-  renderSchedule([
-    { time: '11:00', activity: 'Ketibaan Tetamu' },
-    { time: '12:00', activity: 'Makan Beradab' },
-    { time: '14:00', activity: 'Majlis Bersurai' }
-  ]);
-
-  renderCardList();
+  // Defaults
+  renderEvents(EVENTS_PRESET.both.map(e => ({...e})));
+  renderSchedule(SCHEDULES.standard);
+  document.getElementById('c-invitation').value = 'Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.';
+  document.getElementById('c-closing').value = 'Semoga Allah memberkati kalian berdua, dan menghimpunkan kalian dalam kebaikan.';
+  document.getElementById('preview-frame').src = 'about:blank';
   document.getElementById('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -298,14 +467,15 @@ function renderEvents(events){
   const container = document.getElementById('events-container');
   container.innerHTML = events.map((ev, i) => `
     <div class="event-block" data-index="${i}">
-      <h4>Acara ${i+1}</h4>
-      <div class="field"><label>Nama Acara</label><input type="text" class="ev-name" value="${esc(ev.name || '')}" placeholder="Akad Nikah"></div>
+      <button type="button" class="remove-x" title="Buang">✕</button>
       <div class="field-row">
+        <div class="field"><label>Nama Acara</label><input type="text" class="ev-name" value="${esc(ev.name || '')}" placeholder="Akad Nikah"></div>
         <div class="field"><label>Tarikh</label><input type="date" class="ev-date" value="${ev.date || ''}"></div>
-        <div class="field"><label>Masa</label><input type="text" class="ev-time" value="${esc(ev.time || '')}" placeholder="10:00 pagi"></div>
       </div>
-      <div class="field"><label>Lokasi</label><input type="text" class="ev-venue" value="${esc(ev.venue || '')}" placeholder="Masjid Al-Falah, KL"></div>
-      <button class="btn ghost small ev-remove" type="button">🗑 Buang Acara</button>
+      <div class="field-row">
+        <div class="field"><label>Masa</label><input type="text" class="ev-time" value="${esc(ev.time || '')}" placeholder="10:00 pagi"></div>
+        <div class="field"><label>Lokasi</label><input type="text" class="ev-venue" value="${esc(ev.venue || '')}" placeholder="Masjid Al-Falah, KL"></div>
+      </div>
     </div>
   `).join('');
 }
@@ -326,13 +496,13 @@ function collectEvents(){
 /* ===== SCHEDULE ===== */
 function renderSchedule(schedule){
   const container = document.getElementById('schedule-container');
-  if(!schedule.length) schedule = [{ time: '', activity: '' }];
+  if(!schedule.length) schedule = [{ time: '', activity: '', note: '' }];
   container.innerHTML = schedule.map((s, i) => `
     <div class="schedule-row" data-index="${i}">
       <input type="text" class="sc-time" value="${esc(s.time || '')}" placeholder="11:00">
       <input type="text" class="sc-activity" value="${esc(s.activity || '')}" placeholder="Ketibaan Tetamu">
-      <input type="text" class="sc-note" value="${esc(s.note || '')}" placeholder="Catatan (optional)">
-      <button class="btn ghost small sc-remove" type="button">✕</button>
+      <input type="text" class="sc-note" value="${esc(s.note || '')}" placeholder="Catatan">
+      <button type="button" class="remove-x" title="Buang">✕</button>
     </div>
   `).join('');
 }
@@ -370,6 +540,17 @@ function generateSlug(groom, bride){
   return base + '-' + Math.random().toString(36).slice(2,6);
 }
 
+/* ===== REFRESH PREVIEW ===== */
+function refreshPreview(){
+  const frame = document.getElementById('preview-frame');
+  if(!currentSlug){
+    frame.srcdoc = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#fdf8f0;color:#6b5d50;display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px"><div><div style="font-size:48px">📝</div><h3 style="color:#6b1f2a">Simpan kad dahulu untuk preview</h3><p>Klik "💾 Simpan" untuk melihat preview.</p></div></body></html>';
+    return;
+  }
+  // Append cache-buster
+  frame.src = '/k/' + currentSlug + '?preview=1&t=' + Date.now();
+}
+
 /* ===== SAVE ===== */
 async function saveCard(){
   if(!user){ toast('Sila log masuk semula.'); return; }
@@ -379,7 +560,6 @@ async function saveCard(){
 
   if(!groom || !bride){ toast('Sila isi nama pengantin.'); return; }
 
-  // First event's date for wedding_date (backward compat)
   const firstEventDate = events.find(e => e.date)?.date || new Date().toISOString().slice(0,10);
 
   const data = {
@@ -416,7 +596,7 @@ async function saveCard(){
     toast('Kad dicipta! ✅');
   }
   await loadCards();
-  renderCardList();
+  setTimeout(refreshPreview, 300);
 }
 
 /* ===== OPEN CARD ===== */
@@ -425,7 +605,7 @@ function openCard(){
   window.open('/k/' + currentSlug, '_blank');
 }
 
-/* ===== DELETE CARD ===== */
+/* ===== DELETE ===== */
 async function deleteCard(){
   if(!editingId){ toast('Tiada kad dipilih.'); return; }
   if(!confirm('Padam kad ini? Tindakan tidak boleh dibatalkan.')) return;
@@ -460,36 +640,73 @@ document.getElementById('first-card-btn').addEventListener('click', newCard);
 document.getElementById('close-editor-btn').addEventListener('click', () => {
   document.getElementById('editor').style.display = 'none';
   editingId = null;
+  currentSlug = null;
   renderCardList();
 });
 document.getElementById('save-btn').addEventListener('click', saveCard);
-document.getElementById('open-btn').addEventListener('click', openCard);
+document.getElementById('save-btn-bottom').addEventListener('click', saveCard);
+document.getElementById('open-card-btn').addEventListener('click', openCard);
 document.getElementById('copy-btn').addEventListener('click', copyLink);
 document.getElementById('delete-btn').addEventListener('click', deleteCard);
+document.getElementById('refresh-preview-btn').addEventListener('click', refreshPreview);
 
+/* ===== QUOTE PRESET ===== */
+document.getElementById('quote-preset').addEventListener('change', function(){
+  const val = this.value;
+  if(val === '' || val === 'custom') return;
+  const q = QUOTES[parseInt(val)];
+  if(!q) return;
+  document.getElementById('c-quote-ar').value = q.arabic;
+  document.getElementById('c-quote-tr').value = q.translation;
+  document.getElementById('c-quote-src').value = q.source;
+});
+
+/* ===== INVITATION CHIPS ===== */
+document.getElementById('invite-chips').addEventListener('click', e => {
+  if(e.target.classList.contains('chip')){
+    document.getElementById('c-invitation').value = e.target.dataset.text;
+  }
+});
+
+/* ===== EVENT PRESETS ===== */
+document.getElementById('event-presets').addEventListener('click', e => {
+  if(e.target.classList.contains('chip')){
+    const tpl = EVENTS_PRESET[e.target.dataset.template];
+    if(tpl) renderEvents(tpl.map(x => ({...x})));
+  }
+});
+
+/* ===== SCHEDULE PRESETS ===== */
+document.getElementById('schedule-presets').addEventListener('click', e => {
+  if(e.target.classList.contains('chip')){
+    const tpl = SCHEDULES[e.target.dataset.template];
+    if(tpl) renderSchedule(tpl.map(x => ({...x})));
+  }
+});
+
+/* ===== ADD EVENT/SCHEDULE ===== */
 document.getElementById('add-event-btn').addEventListener('click', () => {
   const events = collectEvents();
   events.push({ name: '', date: '', time: '', venue: '' });
   renderEvents(events);
 });
-
 document.getElementById('add-schedule-btn').addEventListener('click', () => {
   const schedule = collectSchedule();
   schedule.push({ time: '', activity: '', note: '' });
   renderSchedule(schedule);
 });
 
-// Event delegation for dynamic remove buttons
-document.getElementById('events-container').addEventListener('click', (e) => {
-  if(e.target.classList.contains('ev-remove')){
+/* ===== REMOVE BUTTONS (delegation) ===== */
+document.getElementById('events-container').addEventListener('click', e => {
+  if(e.target.classList.contains('remove-x')){
     const events = collectEvents();
     const idx = parseInt(e.target.closest('.event-block').dataset.index);
     events.splice(idx, 1);
     renderEvents(events);
   }
 });
-document.getElementById('schedule-container').addEventListener('click', (e) => {
-  if(e.target.classList.contains('sc-remove')){
+document.getElementById('schedule-container').addEventListener('click', e => {
+  if(e.target.classList.contains('remove-x')){
     const schedule = collectSchedule();
     const idx = parseInt(e.target.closest('.schedule-row').dataset.index);
     schedule.splice(idx, 1);
