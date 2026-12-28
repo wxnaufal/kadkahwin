@@ -84,7 +84,7 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div class="nav-links">
     <a href="#ciri">Ciri</a>
     <a href="#harga">Harga</a>
-    <button class="nav-cta" onclick="openAuth('login')">Log Masuk</button>
+    <button class="nav-cta" id="nav-login-btn">Log Masuk</button>
   </div>
 </nav>
 
@@ -93,7 +93,7 @@ button{font-family:inherit;cursor:pointer;border:none}
   <h1>Cipta Kad Kahwin Digital <em>Yang Memukau</em></h1>
   <p>RSVP automatik, buku ucapan, kiraan detik, QR DuitNow — semua dalam satu pautan yang boleh dikongsi.</p>
   <div class="hero-btns">
-    <button class="btn-primary" onclick="openAuth('register')">Mula Percuma →</button>
+    <button class="btn-primary" id="hero-register-btn">Mula Percuma →</button>
     <a href="#harga" class="btn-outline">Lihat Pakej</a>
   </div>
 </section>
@@ -118,7 +118,7 @@ button{font-family:inherit;cursor:pointer;border:none}
       <div class="price-amount">RM49</div>
       <div class="price-period">sekali bayar</div>
       <ul class="price-features"><li>1 kad digital</li><li>Sampul surat seal</li><li>Kiraan detik</li><li>RSVP WhatsApp</li><li>Galeri 6 foto</li><li class="no">Buku ucapan</li><li class="no">QR DuitNow</li></ul>
-      <button class="price-btn" onclick="openAuth('register')">Pilih Asas</button>
+      <button class="price-btn register-btn">Pilih Asas</button>
     </div>
     <div class="price-card featured">
       <div class="price-badge">Paling Popular</div>
@@ -126,14 +126,14 @@ button{font-family:inherit;cursor:pointer;border:none}
       <div class="price-amount">RM99</div>
       <div class="price-period">sekali bayar</div>
       <ul class="price-features"><li>1 kad digital penuh</li><li>Semua ciri Asas</li><li>Buku ucapan</li><li>QR DuitNow</li><li>Muzik latar</li><li>Kalendar .ics</li><li>URL tetamu tersuai</li></ul>
-      <button class="price-btn" onclick="openAuth('register')">Pilih Premium</button>
+      <button class="price-btn register-btn">Pilih Premium</button>
     </div>
     <div class="price-card">
       <div class="price-name">Bisnes</div>
       <div class="price-amount">RM299</div>
       <div class="price-period">sekali bayar</div>
       <ul class="price-features"><li>10 kad digital</li><li>Semua ciri Premium</li><li>Jenama tersuai</li><li>Sokongan keutamaan</li></ul>
-      <button class="price-btn" onclick="openAuth('register')">Pilih Bisnes</button>
+      <button class="price-btn register-btn">Pilih Bisnes</button>
     </div>
   </div>
 </section>
@@ -145,10 +145,10 @@ button{font-family:inherit;cursor:pointer;border:none}
 
 <div class="modal" id="auth-modal">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeAuth()">×</button>
+    <button class="modal-close" id="modal-close-btn">×</button>
     <div class="modal-tabs">
-      <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Log Masuk</button>
-      <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Daftar</button>
+      <button class="modal-tab active" id="tab-login">Log Masuk</button>
+      <button class="modal-tab" id="tab-register">Daftar</button>
     </div>
     <h2 id="auth-title">Selamat Kembali</h2>
     <p class="modal-sub" id="auth-sub">Log masuk ke dashboard anda</p>
@@ -172,12 +172,21 @@ const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
 
-supabase.auth.getSession().then(({data})=>{ if(data.session) location.href = '/dashboard'; });
+/* Redirect if already logged in */
+supabase.auth.getSession().then(({data})=>{
+  if(data.session) location.href = '/dashboard';
+});
 
 let authMode = 'login';
-window.openAuth = function(mode){ document.getElementById('auth-modal').classList.add('show'); switchTab(mode); };
-window.closeAuth = function(){ document.getElementById('auth-modal').classList.remove('show'); };
-window.switchTab = function(mode){
+
+function openAuth(mode){
+  document.getElementById('auth-modal').classList.add('show');
+  switchTab(mode);
+}
+function closeAuth(){
+  document.getElementById('auth-modal').classList.remove('show');
+}
+function switchTab(mode){
   authMode = mode;
   document.getElementById('tab-login').classList.toggle('active', mode==='login');
   document.getElementById('tab-register').classList.toggle('active', mode==='register');
@@ -186,8 +195,22 @@ window.switchTab = function(mode){
   document.getElementById('auth-sub').textContent = mode==='login' ? 'Log masuk ke dashboard anda' : 'Mula cipta kad kahwin anda';
   document.getElementById('auth-submit').textContent = mode==='login' ? 'Log Masuk' : 'Daftar';
   document.getElementById('auth-msg').textContent = '';
-};
+}
 
+/* ===== ATTACH EVENT LISTENERS ===== */
+document.getElementById('nav-login-btn').addEventListener('click', ()=>openAuth('login'));
+document.getElementById('hero-register-btn').addEventListener('click', ()=>openAuth('register'));
+document.querySelectorAll('.register-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>openAuth('register'));
+});
+document.getElementById('modal-close-btn').addEventListener('click', closeAuth);
+document.getElementById('tab-login').addEventListener('click', ()=>switchTab('login'));
+document.getElementById('tab-register').addEventListener('click', ()=>switchTab('register'));
+document.getElementById('auth-modal').addEventListener('click', e=>{
+  if(e.target === document.getElementById('auth-modal')) closeAuth();
+});
+
+/* ===== AUTH FORM ===== */
 document.getElementById('auth-form').addEventListener('submit', async function(e){
   e.preventDefault();
   const email = document.getElementById('auth-email').value.trim().toLowerCase();
@@ -201,7 +224,11 @@ document.getElementById('auth-form').addEventListener('submit', async function(e
       email, password, options: { data: { name: name || email.split('@')[0] } }
     });
     if(error){ msgEl.textContent = error.message; msgEl.className = 'modal-msg error'; return; }
-    if(data.user && !data.session){ msgEl.textContent = 'Sila semak email untuk pengesahan.'; msgEl.className = 'modal-msg success'; return; }
+    if(data.user && !data.session){
+      msgEl.textContent = 'Sila semak email untuk pengesahan.';
+      msgEl.className = 'modal-msg success';
+      return;
+    }
     msgEl.textContent = 'Berjaya! Mengalih...'; msgEl.className = 'modal-msg success';
     setTimeout(()=>location.href = '/dashboard', 800);
   } else {
@@ -211,8 +238,6 @@ document.getElementById('auth-form').addEventListener('submit', async function(e
     setTimeout(()=>location.href = '/dashboard', 800);
   }
 });
-
-document.getElementById('auth-modal').addEventListener('click', e=>{ if(e.target===this) closeAuth(); });
 </script>
 </body>
 </html>
