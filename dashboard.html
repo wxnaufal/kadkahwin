@@ -47,7 +47,7 @@ a{text-decoration:none;color:inherit}
 /* ===== MODAL ===== */
 .modal-overlay{position:fixed;inset:0;background:rgba(20,10,10,.75);backdrop-filter:blur(4px);z-index:1000;display:none;justify-content:center;align-items:center;padding:20px}
 .modal-overlay.show{display:flex}
-.modal-editor{background:#fff;border-radius:20px;width:100%;max-width:1200px;height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:modalIn .3s ease}
+.modal-editor{background:#fff;border-radius:20px;width:100%;max-width:700px;height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:modalIn .3s ease}
 @keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .modal-header{background:var(--maroon);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
 .modal-header h2{font-family:'Cormorant Garamond',serif;font-size:24px;margin:0}
@@ -55,9 +55,8 @@ a{text-decoration:none;color:inherit}
 .modal-header-btns .btn{padding:8px 16px;font-size:13px}
 .modal-close{background:rgba(255,255,255,.15);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;display:flex;justify-content:center;align-items:center}
 .modal-close:hover{background:rgba(255,255,255,.3)}
-.modal-body{flex:1;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
-.modal-left{overflow-y:auto;padding:20px;background:#faf7f2}
-.modal-right{overflow-y:auto;padding:20px;background:#fff;border-left:1px solid #eee}
+.modal-body{flex:1;overflow-y:auto;padding:20px;background:#faf7f2}
+
 .editor-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:14px}
 .editor-card h3{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--maroon-dark);margin-bottom:12px}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
@@ -89,19 +88,9 @@ a{text-decoration:none;color:inherit}
 .theme-swatch{flex:1;height:40px;border-radius:8px}
 .theme-name{font-size:14px;font-weight:600;color:var(--maroon-dark);text-align:center}
 .theme-desc{font-size:12px;color:var(--muted);text-align:center}
-.preview-frame{width:100%;height:calc(92vh - 240px);min-height:400px;border:1px solid #eee;border-radius:10px;background:#faf7f2}
-.preview-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.preview-note{font-size:11px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
 
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--maroon);color:#fff;padding:14px 28px;border-radius:30px;font-size:14px;z-index:2000;transition:transform .4s ease;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #toast.show{transform:translateX(-50%) translateY(0)}
-@media(max-width:900px){
-  .modal-body{grid-template-columns:1fr}
-  .modal-right{border-left:none;border-top:1px solid #eee;max-height:40vh}
-  .theme-picker{grid-template-columns:1fr}
-  .theme-card .theme-preview-frame{height:300px}
-  .preview-frame{height:350px}
-}
 @media(max-width:640px){
   .field-row{grid-template-columns:1fr}
   .container{padding:20px 16px}
@@ -109,6 +98,8 @@ a{text-decoration:none;color:inherit}
   .schedule-row{grid-template-columns:60px 1fr 22px}
   .schedule-row .sc-note{display:none}
   .theme-grid{grid-template-columns:1fr}
+  .theme-picker{grid-template-columns:1fr}
+  .theme-card .theme-preview-frame{height:300px}
   .modal-editor{height:95vh}
   .modal-overlay{padding:8px}
 }
@@ -134,7 +125,7 @@ a{text-decoration:none;color:inherit}
     </div>
   </div>
 
-  <!-- ===== SECTION 1: KAD SAYA (jika sudah ada) ===== -->
+  <!-- KAD SAYA -->
   <div id="saved-section" style="display:none;margin-bottom:40px">
     <h2 class="section-title">📋 Kad Saya</h2>
     <div class="saved-card">
@@ -151,7 +142,7 @@ a{text-decoration:none;color:inherit}
     </div>
   </div>
 
-  <!-- ===== SECTION 2: DEMO CARD / PILIH TEMA (SENTIASA ADA) ===== -->
+  <!-- DEMO CARD (SENTIASA ADA) -->
   <div id="theme-section">
     <h2 class="section-title">🎨 Pilih Tema Kad</h2>
     <p class="page-sub">Klik tema untuk lihat preview. Pilih tema yang anda suka, kemudian isi maklumat.</p>
@@ -176,7 +167,7 @@ a{text-decoration:none;color:inherit}
   </div>
 </div>
 
-<!-- ===== MODAL EDITOR ===== -->
+<!-- MODAL EDITOR (SATU KOLUM - TIADA PREVIEW) -->
 <div class="modal-overlay" id="editor-modal">
   <div class="modal-editor">
     <div class="modal-header">
@@ -188,134 +179,119 @@ a{text-decoration:none;color:inherit}
     </div>
 
     <div class="modal-body">
-      <div class="modal-left">
 
-        <div class="editor-card">
-          <h3>🎨 Tema Kad</h3>
-          <div class="theme-grid">
-            <label class="theme-option">
-              <input type="radio" name="theme" value="maroon">
-              <div class="theme-preview-box">
-                <div class="theme-swatch" style="background:#6b1f2a"></div>
-                <div class="theme-swatch" style="background:#c9a227"></div>
-                <div class="theme-swatch" style="background:#fdf8f0"></div>
-              </div>
-              <div class="theme-name">Maroon & Gold</div>
-              <div class="theme-desc">Mewah, gelap, klasik</div>
-            </label>
-            <label class="theme-option">
-              <input type="radio" name="theme" value="light">
-              <div class="theme-preview-box">
-                <div class="theme-swatch" style="background:#fefcf8"></div>
-                <div class="theme-swatch" style="background:#8b6f47"></div>
-                <div class="theme-swatch" style="background:#e8d4b8"></div>
-              </div>
-              <div class="theme-name">Classic Light</div>
-              <div class="theme-desc">Cerah, lembut, elegan</div>
-            </label>
-          </div>
-        </div>
-
-        <div class="editor-card">
-          <h3>👰🤵 Maklumat Pengantin</h3>
-          <div class="field-row">
-            <div class="field"><label>Nama Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
-            <div class="field"><label>Nama Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>No. WhatsApp</label><input type="text" id="c-wa" placeholder="60123456789"></div>
-            <div class="field"><label>No. Akaun / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
-            <div class="field"><label>URL Muzik (optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
-          </div>
-        </div>
-
-        <div class="editor-card">
-          <h3>📖 Ayat Al-Quran</h3>
-          <div class="field">
-            <label>Pilih Ayat Siap</label>
-            <select id="quote-preset">
-              <option value="">-- Pilih ayat --</option>
-              <option value="0">Ar-Rum Ayat 21 (Kasih & Sayang)</option>
-              <option value="1">An-Nisa Ayat 1 (Asal Kejadian)</option>
-              <option value="2">Al-Furqan Ayat 74 (Pasangan & Zuriat)</option>
-              <option value="3">Ar-Ra'd Ayat 28 (Ketenangan Hati)</option>
-              <option value="4">At-Tahrim Ayat 6 (Jaga Keluarga)</option>
-              <option value="custom">-- Tulis sendiri --</option>
-            </select>
-          </div>
-          <div class="field"><label>Ayat (Arab)</label><textarea id="c-quote-ar"></textarea></div>
-          <div class="field"><label>Terjemahan</label><textarea id="c-quote-tr"></textarea></div>
-          <div class="field"><label>Sumber</label><input type="text" id="c-quote-src" placeholder="Surah Ar-Rum, Ayat 21"></div>
-        </div>
-
-        <div class="editor-card">
-          <h3>💌 Ayat Jemputan</h3>
-          <div class="chips" id="invite-chips">
-            <button type="button" class="chip" data-text="Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.">Standard</button>
-            <button type="button" class="chip" data-text="Dengan izin Allah, kami menjemput anda untuk meraikan hari bahagia kami.">Islamik</button>
-            <button type="button" class="chip" data-text="Kami dengan penuh hormat menjemput anda ke majlis perkahwinan kami.">Formal</button>
-            <button type="button" class="chip" data-text="Satu janji telah diikat, satu ikrar telah dilafazkan. Kami menjemput anda untuk menyaksikan kebahagiaan kami.">Puitis</button>
-          </div>
-          <div class="field"><textarea id="c-invitation"></textarea></div>
-        </div>
-
-        <div class="editor-card">
-          <div class="section-head">
-            <h3>📅 Acara Majlis</h3>
-            <button class="btn ghost small" id="add-event-btn" type="button">+ Tambah</button>
-          </div>
-          <div class="chips" id="event-presets">
-            <button type="button" class="chip" data-template="akad">Akad Nikah</button>
-            <button type="button" class="chip" data-template="walima">Walimatul Urus</button>
-            <button type="button" class="chip" data-template="both">Akad + Walimatul Urus</button>
-          </div>
-          <div id="events-container"></div>
-        </div>
-
-        <div class="editor-card">
-          <div class="section-head">
-            <h3>🕐 Aturcara Majlis</h3>
-            <button class="btn ghost small" id="add-schedule-btn" type="button">+ Baris</button>
-          </div>
-          <div class="chips" id="schedule-presets">
-            <button type="button" class="chip" data-template="standard">Standard</button>
-            <button type="button" class="chip" data-template="ringkas">Ringkas</button>
-            <button type="button" class="chip" data-template="penuh">Penuh</button>
-          </div>
-          <div id="schedule-container"></div>
-        </div>
-
-        <div class="editor-card">
-          <h3>📝 Kisah & Penutup</h3>
-          <div class="field"><label>Kisah Cinta (optional)</label><textarea id="c-story"></textarea></div>
-          <div class="field"><label>Ayat Penutup (optional)</label><textarea id="c-closing"></textarea></div>
-        </div>
-
-        <div class="editor-card">
-          <h3>📸 Galeri Foto</h3>
-          <div class="field">
-            <label>URL Gambar (satu per baris)</label>
-            <textarea id="c-gallery" rows="3"></textarea>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="modal-right">
-        <div class="editor-card" style="margin-bottom:0">
-          <h3>👁️ Preview Kad</h3>
-          <iframe class="preview-frame" id="preview-frame" src="about:blank"></iframe>
-          <div class="preview-actions">
-            <button class="btn gold small" id="refresh-preview-btn">🔄 Muat Semula</button>
-            <button class="btn small" id="open-card-btn">🔗 Buka Kad</button>
-            <button class="btn ghost small" id="copy-btn">📋 Salin Pautan</button>
-          </div>
-          <p class="preview-note">Preview dikemas kini selepas anda simpan kad.</p>
+      <div class="editor-card">
+        <h3>🎨 Tema Kad</h3>
+        <div class="theme-grid">
+          <label class="theme-option">
+            <input type="radio" name="theme" value="maroon">
+            <div class="theme-preview-box">
+              <div class="theme-swatch" style="background:#6b1f2a"></div>
+              <div class="theme-swatch" style="background:#c9a227"></div>
+              <div class="theme-swatch" style="background:#fdf8f0"></div>
+            </div>
+            <div class="theme-name">Maroon & Gold</div>
+            <div class="theme-desc">Mewah, gelap, klasik</div>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="light">
+            <div class="theme-preview-box">
+              <div class="theme-swatch" style="background:#fefcf8"></div>
+              <div class="theme-swatch" style="background:#8b6f47"></div>
+              <div class="theme-swatch" style="background:#e8d4b8"></div>
+            </div>
+            <div class="theme-name">Classic Light</div>
+            <div class="theme-desc">Cerah, lembut, elegan</div>
+          </label>
         </div>
       </div>
+
+      <div class="editor-card">
+        <h3>👰🤵 Maklumat Pengantin</h3>
+        <div class="field-row">
+          <div class="field"><label>Nama Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
+          <div class="field"><label>Nama Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>No. WhatsApp</label><input type="text" id="c-wa" placeholder="60123456789"></div>
+          <div class="field"><label>No. Akaun / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
+          <div class="field"><label>URL Muzik (optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
+        </div>
+      </div>
+
+      <div class="editor-card">
+        <h3>📖 Ayat Al-Quran</h3>
+        <div class="field">
+          <label>Pilih Ayat Siap</label>
+          <select id="quote-preset">
+            <option value="">-- Pilih ayat --</option>
+            <option value="0">Ar-Rum Ayat 21 (Kasih & Sayang)</option>
+            <option value="1">An-Nisa Ayat 1 (Asal Kejadian)</option>
+            <option value="2">Al-Furqan Ayat 74 (Pasangan & Zuriat)</option>
+            <option value="3">Ar-Ra'd Ayat 28 (Ketenangan Hati)</option>
+            <option value="4">At-Tahrim Ayat 6 (Jaga Keluarga)</option>
+            <option value="custom">-- Tulis sendiri --</option>
+          </select>
+        </div>
+        <div class="field"><label>Ayat (Arab)</label><textarea id="c-quote-ar"></textarea></div>
+        <div class="field"><label>Terjemahan</label><textarea id="c-quote-tr"></textarea></div>
+        <div class="field"><label>Sumber</label><input type="text" id="c-quote-src" placeholder="Surah Ar-Rum, Ayat 21"></div>
+      </div>
+
+      <div class="editor-card">
+        <h3>💌 Ayat Jemputan</h3>
+        <div class="chips" id="invite-chips">
+          <button type="button" class="chip" data-text="Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.">Standard</button>
+          <button type="button" class="chip" data-text="Dengan izin Allah, kami menjemput anda untuk meraikan hari bahagia kami.">Islamik</button>
+          <button type="button" class="chip" data-text="Kami dengan penuh hormat menjemput anda ke majlis perkahwinan kami.">Formal</button>
+          <button type="button" class="chip" data-text="Satu janji telah diikat, satu ikrar telah dilafazkan. Kami menjemput anda untuk menyaksikan kebahagiaan kami.">Puitis</button>
+        </div>
+        <div class="field"><textarea id="c-invitation"></textarea></div>
+      </div>
+
+      <div class="editor-card">
+        <div class="section-head">
+          <h3>📅 Acara Majlis</h3>
+          <button class="btn ghost small" id="add-event-btn" type="button">+ Tambah</button>
+        </div>
+        <div class="chips" id="event-presets">
+          <button type="button" class="chip" data-template="akad">Akad Nikah</button>
+          <button type="button" class="chip" data-template="walima">Walimatul Urus</button>
+          <button type="button" class="chip" data-template="both">Akad + Walimatul Urus</button>
+        </div>
+        <div id="events-container"></div>
+      </div>
+
+      <div class="editor-card">
+        <div class="section-head">
+          <h3>🕐 Aturcara Majlis</h3>
+          <button class="btn ghost small" id="add-schedule-btn" type="button">+ Baris</button>
+        </div>
+        <div class="chips" id="schedule-presets">
+          <button type="button" class="chip" data-template="standard">Standard</button>
+          <button type="button" class="chip" data-template="ringkas">Ringkas</button>
+          <button type="button" class="chip" data-template="penuh">Penuh</button>
+        </div>
+        <div id="schedule-container"></div>
+      </div>
+
+      <div class="editor-card">
+        <h3>📝 Kisah & Penutup</h3>
+        <div class="field"><label>Kisah Cinta (optional)</label><textarea id="c-story"></textarea></div>
+        <div class="field"><label>Ayat Penutup (optional)</label><textarea id="c-closing"></textarea></div>
+      </div>
+
+      <div class="editor-card">
+        <h3>📸 Galeri Foto</h3>
+        <div class="field">
+          <label>URL Gambar (satu per baris)</label>
+          <textarea id="c-gallery" rows="3"></textarea>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -373,7 +349,6 @@ const EVENTS_PRESET = {
 
 let user = null;
 let myCard = null;
-let currentSlug = null;
 
 async function init(){
   const { data: { session } } = await supabase.auth.getSession();
@@ -399,20 +374,16 @@ async function loadCard(){
   if(error){ console.error(error); toast('Gagal muat kad: ' + error.message); return; }
   myCard = data || null;
 
-  // Demo card SENTIASA ADA - tidak pernah disembunyikan
   document.getElementById('theme-section').style.display = 'block';
 
   if(myCard){
-    // Tunjuk kad saved DI ATAS demo card
     document.getElementById('saved-section').style.display = 'block';
     document.getElementById('saved-title').textContent = (myCard.groom || '???') + ' & ' + (myCard.bride || '???');
     const date = myCard.wedding_date ? new Date(myCard.wedding_date).toLocaleDateString('ms-MY') : '-';
     document.getElementById('saved-date').textContent = 'Tarikh majlis: ' + date;
     document.getElementById('saved-slug').textContent = '/k/' + myCard.slug;
-    currentSlug = myCard.slug;
   } else {
     document.getElementById('saved-section').style.display = 'none';
-    currentSlug = null;
   }
 }
 
@@ -425,16 +396,12 @@ function closeModal(){
   document.body.classList.remove('modal-open');
 }
 
-/* ===== DARI DEMO CARD: cipta kad dengan tema ===== */
 function selectThemeFromDemo(theme){
   if(myCard){
-    // Klien sudah ada kad - tunjuk confirm
     if(!confirm('Anda sudah ada kad. Tukar tema kad sedia ada kepada ' + (theme === 'light' ? 'Classic Light' : 'Maroon & Gold') + '?')) return;
-    // Update tema kad sedia ada
     updateExistingTheme(theme);
     return;
   }
-  // Klien baru - buka popup dengan tema dipilih
   openNewCardModal(theme);
 }
 
@@ -443,7 +410,6 @@ async function updateExistingTheme(theme){
   if(error){ toast('Error: ' + error.message); return; }
   myCard.theme = theme;
   toast('Tema dikemas kini! ✅');
-  // Buka popup editor terus
   openEditor(myCard.id);
 }
 
@@ -459,7 +425,6 @@ function openNewCardModal(theme){
   renderSchedule(SCHEDULES.standard.map(s => ({...s})));
   document.getElementById('c-invitation').value = 'Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.';
   document.getElementById('c-closing').value = 'Semoga Allah memberkati kalian berdua, dan menghimpunkan kalian dalam kebaikan.';
-  document.getElementById('preview-frame').srcdoc = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#fdf8f0;color:#6b5d50;display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px"><div><div style="font-size:48px">📝</div><h3 style="color:#6b1f2a">Isi maklumat dahulu</h3><p>Preview akan muncul selepas anda simpan kad.</p></div></body></html>';
 }
 
 function openEditor(id){
@@ -485,17 +450,6 @@ function openEditor(id){
   document.querySelectorAll('input[name="theme"]').forEach(r => { r.checked = (r.value === theme); });
   renderEvents(card.events || []);
   renderSchedule(card.schedule || []);
-  currentSlug = card.slug;
-  refreshPreview();
-}
-
-function refreshPreview(){
-  const frame = document.getElementById('preview-frame');
-  if(!currentSlug){
-    frame.srcdoc = '<!DOCTYPE html><html><body style="font-family:sans-serif;background:#fdf8f0;color:#6b5d50;display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px"><div><div style="font-size:48px">📝</div><h3 style="color:#6b1f2a">Belum ada kad</h3><p>Simpan kad dahulu untuk preview.</p></div></body></html>';
-    return;
-  }
-  frame.src = '/k/' + currentSlug + '?preview=1&t=' + Date.now();
 }
 
 function renderEvents(events){
@@ -558,8 +512,8 @@ function generateSlug(groom, bride){
 }
 
 function copyLink(){
-  if(!currentSlug){ toast('Tiada URL lagi.'); return; }
-  const url = location.origin + '/k/' + currentSlug;
+  if(!myCard){ toast('Tiada URL lagi.'); return; }
+  const url = location.origin + '/k/' + myCard.slug;
   navigator.clipboard.writeText(url).then(()=>toast('Pautan disalin! 📋'));
 }
 
@@ -603,17 +557,16 @@ async function saveCard(){
     const { data: newCard, error } = await supabase.from('cards').insert({ user_id: user.id, slug, ...data }).select().single();
     if(error){ toast('Error: ' + error.message); return; }
     myCard = newCard;
-    currentSlug = newCard.slug;
     toast('Kad dicipta! ✅');
   }
 
   await loadCard();
-  refreshPreview();
+  closeModal();
 }
 
 function openCard(){
-  if(!currentSlug){ toast('Tiada kad lagi.'); return; }
-  window.open('/k/' + currentSlug, '_blank');
+  if(!myCard){ toast('Tiada kad lagi.'); return; }
+  window.open('/k/' + myCard.slug, '_blank');
 }
 
 async function logout(){
@@ -640,9 +593,6 @@ document.addEventListener('keydown', e => {
 });
 
 document.getElementById('save-btn').addEventListener('click', saveCard);
-document.getElementById('open-card-btn').addEventListener('click', openCard);
-document.getElementById('copy-btn').addEventListener('click', copyLink);
-document.getElementById('refresh-preview-btn').addEventListener('click', refreshPreview);
 
 document.getElementById('edit-saved-btn').addEventListener('click', () => openEditor(myCard.id));
 document.getElementById('open-saved-btn').addEventListener('click', openCard);
