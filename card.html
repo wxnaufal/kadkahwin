@@ -49,16 +49,41 @@ body.locked{overflow:hidden;height:100vh}
 .section{padding:72px 24px;max-width:760px;margin:0 auto}
 .section.alt{background:linear-gradient(180deg,#fbf1e3,#fdf8f0)}
 .center{text-align:center}
+/* Quran quote */
+.quote-section{background:#fff;padding:60px 24px;text-align:center}
+.quote-box{max-width:640px;margin:0 auto;padding:32px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);position:relative}
+.quote-arabic{font-family:'Amiri',serif;font-size:clamp(22px,5vw,32px);line-height:2;color:var(--maroon);margin-bottom:18px;direction:rtl}
+.quote-trans{font-style:italic;font-size:clamp(15px,3.5vw,18px);color:#6b5d50;margin-bottom:10px}
+.quote-source{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+/* Events */
 .event-card{background:#fff;border-radius:16px;padding:32px 24px;margin:20px 0;box-shadow:0 12px 40px rgba(107,31,42,.1);border-top:4px solid var(--gold);text-align:center}
 .event-card h3{font-family:'Great Vibes',cursive;font-size:32px;color:var(--maroon);margin-bottom:4px}
 .event-type{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
 .event-date{font-size:22px;font-weight:600;margin-bottom:6px}
 .event-time{font-size:17px;color:#6b5d50;margin-bottom:12px}
 .event-venue{font-size:16px;color:#6b5d50}
+/* Schedule */
+.schedule-box{background:#fff;border-radius:16px;padding:32px 24px;box-shadow:0 12px 40px rgba(107,31,42,.1);max-width:600px;margin:0 auto}
+.schedule-list{list-style:none;position:relative}
+.schedule-list::before{content:'';position:absolute;left:70px;top:8px;bottom:8px;width:1px;background:var(--gold-light)}
+.schedule-item{display:flex;gap:16px;padding:12px 0;align-items:flex-start;position:relative}
+.schedule-time{width:60px;text-align:right;font-weight:600;color:var(--maroon);flex-shrink:0;font-size:15px}
+.schedule-dot{width:11px;height:11px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0;z-index:1;box-shadow:0 0 0 4px #fff}
+.schedule-content{flex:1}
+.schedule-activity{font-size:16px;font-weight:600;color:var(--ink)}
+.schedule-note{font-size:13px;color:var(--muted);font-style:italic}
+/* Story */
+.story-section{background:#fff;padding:60px 24px}
+.story-text{max-width:640px;margin:0 auto;font-size:clamp(16px,3.5vw,18px);font-style:italic;color:#6b5d50;text-align:center;line-height:1.9}
+/* Closing */
+.closing-section{background:var(--maroon);color:var(--cream);padding:60px 24px;text-align:center}
+.closing-text{max-width:640px;margin:0 auto;font-style:italic;font-size:clamp(16px,3.5vw,19px);line-height:1.9}
+/* Buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:var(--cream);padding:13px 28px;border-radius:30px;text-decoration:none;font-size:16px;border:none;cursor:pointer;margin:6px 4px;transition:all .2s;box-shadow:0 6px 18px rgba(107,31,42,.3)}
 .btn:hover{transform:translateY(-2px);background:var(--maroon-dark)}
 .btn.gold{background:linear-gradient(135deg,#d4af37,#b8901a);color:#3a2a2a}
 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:16px}
+/* RSVP */
 .rsvp-form{background:#fff;border-radius:16px;padding:28px 22px;box-shadow:0 12px 40px rgba(107,31,42,.1);text-align:left}
 .field{margin-bottom:18px}
 .field label{display:block;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--maroon);margin-bottom:6px;font-weight:600}
@@ -68,11 +93,13 @@ body.locked{overflow:hidden;height:100vh}
 .radio-row{display:flex;gap:12px;flex-wrap:wrap}
 .radio-row label{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;padding:12px;border:1.5px solid #e0d0c0;border-radius:10px;cursor:pointer;font-size:15px;text-transform:none;letter-spacing:0;font-weight:400}
 .radio-row input{width:auto;accent-color:var(--maroon)}
+/* Wishes */
 .wish-list{margin-top:24px;display:flex;flex-direction:column;gap:14px;max-height:400px;overflow-y:auto}
 .wish-item{background:#fff;border-left:3px solid var(--gold);border-radius:8px;padding:14px 18px;box-shadow:0 4px 14px rgba(107,31,42,.08)}
 .wish-name{font-weight:600;color:var(--maroon);font-size:15px}
 .wish-text{font-size:16px;margin-top:2px;font-style:italic}
 .wish-time{font-size:12px;color:#a89888;margin-top:4px}
+/* Gallery */
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .gallery-grid img{width:100%;height:180px;object-fit:cover;border-radius:12px;cursor:pointer;transition:transform .3s;box-shadow:0 6px 18px rgba(107,31,42,.12)}
 .gallery-grid img:hover{transform:scale(1.03)}
@@ -80,18 +107,21 @@ body.locked{overflow:hidden;height:100vh}
 #lightbox.show{display:flex}
 #lightbox img{max-width:100%;max-height:88vh;border-radius:8px}
 #lightbox .close{position:absolute;top:20px;right:24px;color:var(--gold-light);font-size:36px;cursor:pointer;background:none;border:none}
+/* Gift */
 .gift-box{background:#fff;border-radius:16px;padding:28px 22px;box-shadow:0 12px 40px rgba(107,31,42,.1);text-align:center;border:2px dashed var(--gold)}
 .qr-wrap{display:inline-block;padding:12px;background:#fff;border-radius:12px;border:1px solid #eee;margin:16px 0}
 .qr-wrap img{display:block;width:180px;height:180px}
 .bank-info{font-size:17px;margin:8px 0}
 .bank-info strong{color:var(--maroon)}
+/* Music */
 #music-player{position:fixed;bottom:20px;right:20px;z-index:8000;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4af37,#9a7b1a);border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;justify-content:center;align-items:center}
 #music-player .vinyl{width:36px;height:36px;border-radius:50%;background:repeating-radial-gradient(circle,#1a1a1a 0 3px,#333 3px 5px);display:flex;justify-content:center;align-items:center}
 #music-player .vinyl::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--gold)}
 #music-player.playing .vinyl{animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* Footer */
 footer{background:var(--maroon-dark);color:var(--cream);text-align:center;padding:48px 24px}
-footer .doa{font-family:'Amiri',serif;color:var(--gold-light);font-size:20px;margin-bottom:12px}
+footer .doa{font-family:'Amiri',serif;color:var(--gold-light);font-size:20px;margin-bottom:12px;line-height:2}
 footer .doa-trans{font-style:italic;font-size:16px;color:rgba(245,230,200,.8);max-width:480px;margin:0 auto 24px}
 footer .credit{font-size:13px;color:rgba(245,230,200,.5)}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
@@ -121,7 +151,7 @@ footer .credit{font-size:13px;color:rgba(245,230,200,.5)}
   <h1 class="hero-names"><span id="h-groom"></span><span class="hero-amp">&amp;</span><span id="h-bride"></span></h1>
   <div class="hero-divider"></div>
   <div class="hero-date" id="h-date"></div>
-  <p class="hero-invite">Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.</p>
+  <p class="hero-invite" id="h-invite"></p>
   <div class="scroll-cue">▼ SCROLL ▼</div>
 </header>
 
@@ -137,22 +167,32 @@ footer .credit{font-size:13px;color:rgba(245,230,200,.5)}
   <div class="cd-message" id="cd-message"></div>
 </section>
 
-<section class="section reveal" id="acara" style="display:none">
-  <div class="center"><div class="section-label">Butiran Majlis</div><h2 class="section-title" style="color:var(--maroon)">Acara</h2></div>
-  <div class="event-card">
-    <h3>Walimatul Urus</h3>
-    <div class="event-type">Majlis Keraian</div>
-    <div class="event-date" id="e-date"></div>
-    <div class="event-time" id="e-time"></div>
-    <div class="event-venue" id="e-venue"></div>
-    <div class="btn-row">
-      <a href="#" id="map-link" target="_blank" class="btn">📍 Lihat Lokasi</a>
-      <a href="#" id="add-cal" class="btn gold">📅 Tambah ke Kalendar</a>
-    </div>
+<section class="quote-section reveal" id="sec-quote" style="display:none">
+  <div class="quote-box">
+    <div class="quote-arabic" id="quote-arabic"></div>
+    <div class="quote-trans" id="quote-trans"></div>
+    <div class="quote-source" id="quote-source"></div>
   </div>
 </section>
 
-<section class="section alt reveal" id="rsvp" style="display:none">
+<section class="section reveal" id="sec-events" style="display:none">
+  <div class="center"><div class="section-label">Butiran Majlis</div><h2 class="section-title" style="color:var(--maroon)">Acara</h2></div>
+  <div id="events-container"></div>
+</section>
+
+<section class="section alt reveal" id="sec-schedule" style="display:none">
+  <div class="center"><div class="section-label">Tentatif</div><h2 class="section-title" style="color:var(--maroon)">Aturcara Majlis</h2></div>
+  <div class="schedule-box">
+    <ul class="schedule-list" id="schedule-list"></ul>
+  </div>
+</section>
+
+<section class="story-section reveal" id="sec-story" style="display:none">
+  <div class="center"><div class="section-label">Kisah Kami</div><h2 class="section-title" style="color:var(--maroon)">Cerita Cinta</h2></div>
+  <p class="story-text" id="story-text"></p>
+</section>
+
+<section class="section reveal" id="rsvp" style="display:none">
   <div class="center"><div class="section-label">Kehadiran</div><h2 class="section-title" style="color:var(--maroon)">RSVP</h2></div>
   <form class="rsvp-form" id="rsvp-form">
     <div class="field"><label>Nama Penuh</label><input type="text" id="r-name" required></div>
@@ -163,17 +203,17 @@ footer .credit{font-size:13px;color:rgba(245,230,200,.5)}
   </form>
 </section>
 
-<section class="section reveal" id="ucapan" style="display:none">
+<section class="section alt reveal" id="ucapan" style="display:none">
   <div class="center"><div class="section-label">Buku Ucapan</div><h2 class="section-title" style="color:var(--maroon)">Ucapan Tetamu</h2></div>
   <div class="wish-list" id="wish-list"></div>
 </section>
 
-<section class="section alt reveal" id="galeri" style="display:none">
+<section class="section reveal" id="galeri" style="display:none">
   <div class="center"><div class="section-label">Kenangan</div><h2 class="section-title" style="color:var(--maroon)">Galeri</h2></div>
   <div class="gallery-grid" id="gallery-grid"></div>
 </section>
 
-<section class="section reveal" id="hadiah" style="display:none">
+<section class="section alt reveal" id="hadiah" style="display:none">
   <div class="center"><div class="section-label">Tanda Kasih</div><h2 class="section-title" style="color:var(--maroon)">Hadiah</h2></div>
   <div class="gift-box">
     <div class="qr-wrap"><img id="qr-img" src="" alt="QR"></div>
@@ -181,6 +221,12 @@ footer .credit{font-size:13px;color:rgba(245,230,200,.5)}
     <div class="bank-info"><strong>Akaun Bank:</strong> <span id="g-bank"></span></div>
     <div class="btn-row"><button class="btn" id="copy-acc">📋 Salin No. Akaun</button></div>
   </div>
+</section>
+
+<section class="closing-section reveal" id="sec-closing" style="display:none">
+  <div class="section-label">Penutup</div>
+  <h2 class="section-title" style="color:var(--gold-light)">Terima Kasih</h2>
+  <p class="closing-text" id="closing-text"></p>
 </section>
 
 <footer id="footer" style="display:none">
@@ -215,38 +261,106 @@ async function init(){
   if(error || !data){ showError('Kad tidak dijumpai atau belum diterbitkan.'); return; }
   card = data;
 
+  // Guest name
   const guestEl = document.getElementById('guest-name');
   if(to) guestEl.innerHTML = 'Kepada Ybhg. <strong>' + decodeURIComponent(to.replace(/\+/g,' ')) + '</strong>';
   else guestEl.innerHTML = 'Kepada Tetamu yang Dihormati';
 
+  // Basic info
   document.getElementById('env-title').textContent = card.groom + ' & ' + card.bride;
   document.getElementById('seal-letter').textContent = card.groom.charAt(0);
   document.getElementById('h-groom').textContent = card.groom;
   document.getElementById('h-bride').textContent = card.bride;
   document.getElementById('footer-credit').textContent = card.groom + ' & ' + card.bride;
+  document.getElementById('h-invite').textContent = card.invitation_text || 'Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.';
 
-  const d = new Date(card.wedding_date);
+  // Date from first event
+  const events = card.events || [];
+  const firstDate = events[0]?.date || (card.wedding_date ? new Date(card.wedding_date).toISOString().slice(0,10) : '');
+  const d = firstDate ? new Date(firstDate + 'T10:00:00') : new Date(card.wedding_date);
   const months = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
   const days = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
-  const dateStr = days[d.getDay()] + ' · ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  const dateStr = d ? days[d.getDay()] + ' · ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() : '';
   document.getElementById('h-date').textContent = dateStr;
-  document.getElementById('e-date').textContent = dateStr;
-  document.getElementById('e-time').textContent = d.toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('e-venue').textContent = card.venue || 'Lokasi akan dimaklumkan';
-  document.getElementById('map-link').href = 'https://maps.google.com/?q=' + encodeURIComponent(card.venue || '');
-  document.getElementById('g-acc').textContent = card.account_no || '-';
-  document.getElementById('g-bank').textContent = (card.bank_name || '') + ' ' + (card.account_no || '');
-  document.getElementById('copy-acc').dataset.acc = card.account_no || '';
-  document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent('DuitNow ' + (card.account_no || '0123456789'));
 
+  // Quote
+  if(card.quote_arabic || card.quote_translation){
+    document.getElementById('sec-quote').style.display = 'block';
+    document.getElementById('quote-arabic').textContent = card.quote_arabic || '';
+    document.getElementById('quote-trans').textContent = card.quote_translation || '';
+    document.getElementById('quote-source').textContent = card.quote_source || '';
+  }
+
+  // Events
+  if(events.length){
+    document.getElementById('sec-events').style.display = 'block';
+    const evContainer = document.getElementById('events-container');
+    evContainer.innerHTML = events.map(ev => {
+      const evD = ev.date ? new Date(ev.date + 'T10:00:00') : null;
+      const evDateStr = evD ? days[evD.getDay()] + ', ' + evD.getDate() + ' ' + months[evD.getMonth()] + ' ' + evD.getFullYear() : '';
+      return `
+        <div class="event-card">
+          <h3>${esc(ev.name || 'Acara')}</h3>
+          <div class="event-type">Majlis Keraian</div>
+          <div class="event-date">${evDateStr}</div>
+          <div class="event-time">${esc(ev.time || '')}</div>
+          <div class="event-venue">${esc(ev.venue || 'Lokasi akan dimaklumkan')}</div>
+          <div class="btn-row">
+            <a href="https://maps.google.com/?q=${encodeURIComponent(ev.venue || '')}" target="_blank" class="btn">📍 Lihat Lokasi</a>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Schedule
+  const schedule = card.schedule || [];
+  if(schedule.length){
+    document.getElementById('sec-schedule').style.display = 'block';
+    document.getElementById('schedule-list').innerHTML = schedule.map(s => `
+      <li class="schedule-item">
+        <div class="schedule-time">${esc(s.time || '')}</div>
+        <div class="schedule-dot"></div>
+        <div class="schedule-content">
+          <div class="schedule-activity">${esc(s.activity || '')}</div>
+          ${s.note ? `<div class="schedule-note">${esc(s.note)}</div>` : ''}
+        </div>
+      </li>
+    `).join('');
+  }
+
+  // Story
+  if(card.story){
+    document.getElementById('sec-story').style.display = 'block';
+    document.getElementById('story-text').textContent = card.story;
+  }
+
+  // Closing text
+  if(card.closing_text){
+    document.getElementById('sec-closing').style.display = 'block';
+    document.getElementById('closing-text').textContent = card.closing_text;
+  }
+
+  // Gift
+  if(card.account_no){
+    document.getElementById('hadiah').style.display = 'block';
+    document.getElementById('g-acc').textContent = card.account_no;
+    document.getElementById('g-bank').textContent = (card.bank_name || '') + ' ' + (card.account_no || '');
+    document.getElementById('copy-acc').dataset.acc = card.account_no;
+    document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent('DuitNow ' + card.account_no);
+  }
+
+  // Music
   if(card.music_url){
     document.getElementById('bg-music').src = card.music_url;
     document.getElementById('music-player').style.display = 'flex';
   }
 
-  const galleryGrid = document.getElementById('gallery-grid');
-  const gallery = card.gallery && card.gallery.length ? card.gallery : [];
+  // Gallery
+  const gallery = card.gallery || [];
   if(gallery.length){
+    document.getElementById('galeri').style.display = 'block';
+    const galleryGrid = document.getElementById('gallery-grid');
     gallery.forEach(src=>{
       const img = document.createElement('img');
       img.src = src; img.alt = 'Gambar'; img.loading = 'lazy';
@@ -256,18 +370,19 @@ async function init(){
       });
       galleryGrid.appendChild(img);
     });
-    document.getElementById('galeri').style.display = 'block';
   }
 
-  ['envelope','home','sec-countdown','acara','rsvp','ucapan','galeri','hadiah','footer'].forEach(id=>{
+  // Show sections
+  ['envelope','home','sec-countdown','rsvp','ucapan','footer'].forEach(id=>{
     const el = document.getElementById(id);
     if(el) el.style.display = 'block';
   });
   document.getElementById('loading').style.display = 'none';
 
   loadWishes();
-  startCountdown();
+  startCountdown(d);
 
+  // Seal open
   document.getElementById('open-seal').addEventListener('click', ()=>{
     document.getElementById('envelope').classList.add('hide');
     document.body.classList.remove('locked');
@@ -276,6 +391,7 @@ async function init(){
     startPetals();
   });
 
+  // RSVP
   document.getElementById('rsvp-form').addEventListener('submit', async function(e){
     e.preventDefault();
     const name = document.getElementById('r-name').value.trim();
@@ -292,27 +408,13 @@ async function init(){
     this.reset();
   });
 
-  document.getElementById('add-cal').addEventListener('click', function(e){
-    e.preventDefault();
-    const dt = new Date(card.wedding_date);
-    const pad = n => String(n).padStart(2,'0');
-    const fmt = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
-    const end = new Date(dt.getTime() + 6*3600000);
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//KadKahwin//MS//EN','BEGIN:VEVENT','UID:'+Date.now()+'@kadkahwin','DTSTAMP:'+fmt(dt),'DTSTART:'+fmt(dt),'DTEND:'+fmt(end),'SUMMARY:Majlis Perkahwinan '+card.groom+' & '+card.bride,'LOCATION:'+(card.venue||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
-    const blob = new Blob([ics],{type:'text/calendar;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'majlis.ics'; a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  const lb = document.getElementById('lightbox');
-  lb.addEventListener('click', e=>{ if(e.target===lb || e.target.classList.contains('close')) lb.classList.remove('show'); });
-
+  // Copy account
   document.getElementById('copy-acc').addEventListener('click', function(){
     const btn = this; const acc = btn.dataset.acc;
     navigator.clipboard.writeText(acc).then(()=>{ btn.textContent='✅ Disalin!'; setTimeout(()=>btn.textContent='📋 Salin No. Akaun',2000); });
   });
 
+  // Music player
   const music = document.getElementById('bg-music');
   const player = document.getElementById('music-player');
   player.addEventListener('click', ()=>{
@@ -320,6 +422,11 @@ async function init(){
     else { music.pause(); player.classList.remove('playing'); }
   });
 
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  lb.addEventListener('click', e=>{ if(e.target===lb || e.target.classList.contains('close')) lb.classList.remove('show'); });
+
+  // Reveal
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); }),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }
@@ -334,8 +441,8 @@ async function loadWishes(){
   wrap.innerHTML = data.map(w=>`<div class="wish-item"><div class="wish-name">${esc(w.name)}</div><div class="wish-text">"${esc(w.message)}"</div><div class="wish-time">${new Date(w.created_at).toLocaleString('ms-MY')}</div></div>`).join('');
 }
 
-function startCountdown(){
-  const target = new Date(card.wedding_date).getTime();
+function startCountdown(dateObj){
+  const target = dateObj ? dateObj.getTime() : Date.now();
   function tick(){
     const diff = target - Date.now();
     if(diff <= 0){
@@ -368,7 +475,7 @@ function showError(msg){
   document.getElementById('loading').innerHTML = '<div style="text-align:center;padding:20px"><h2 style="color:#6b1f2a">😔</h2><p>' + msg + '</p></div>';
 }
 
-function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function esc(s){ return String(s || '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function toast(msg){
   const t = document.createElement('div');
