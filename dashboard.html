@@ -49,7 +49,7 @@ a{text-decoration:none;color:inherit}
       <div class="user-avatar" id="user-avatar">U</div>
       <div class="user-name" id="user-name">...</div>
     </div>
-    <button class="logout-btn" onclick="logout()">Log Keluar</button>
+    <button class="logout-btn" id="logout-btn">Log Keluar</button>
   </div>
 </div>
 
@@ -75,13 +75,13 @@ a{text-decoration:none;color:inherit}
     <div class="field"><label>Galeri Foto (URL, satu per baris)</label><textarea id="c-gallery" placeholder="https://...jpg&#10;https://...jpg"></textarea></div>
     <div class="field"><label>URL Muzik (MP3, optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn" onclick="saveCard()">💾 Simpan Kad</button>
-      <button class="btn gold" onclick="openCard()">🔗 Buka Kad Saya</button>
+      <button class="btn" id="save-btn">💾 Simpan Kad</button>
+      <button class="btn gold" id="open-btn">🔗 Buka Kad Saya</button>
     </div>
     <div class="slug-box" id="slug-box" style="display:none">
       <span>🔗 URL kad anda:</span>
       <code id="slug-url"></code>
-      <button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="copyLink()">📋 Salin</button>
+      <button class="btn ghost" style="padding:6px 12px;font-size:13px" id="copy-btn">📋 Salin</button>
     </div>
   </div>
 </div>
@@ -97,17 +97,23 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
 
 let user = null, cardId = null, currentSlug = null;
 
+/* ===== INIT ===== */
 async function init(){
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session }, error: sessErr } = await supabase.auth.getSession();
+  if(sessErr){ console.error('Session error:', sessErr); }
   if(!session){ location.href = '/'; return; }
   user = session.user;
 
-  const { data: profile } = await supabase.from('profiles').select('name').eq('id', user.id).single();
+  // Load profile
+  const { data: profile, error: profErr } = await supabase.from('profiles').select('name').eq('id', user.id).single();
+  if(profErr){ console.warn('Profile error:', profErr.message); }
   const name = profile?.name || user.email.split('@')[0];
   document.getElementById('user-name').textContent = name;
   document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
 
-  const { data: card } = await supabase.from('cards').select('*').eq('user_id', user.id).maybeSingle();
+  // Load card
+  const { data: card, error: cardErr } = await supabase.from('cards').select('*').eq('user_id', user.id).maybeSingle();
+  if(cardErr){ console.warn('Card load error:', cardErr.message); }
   if(card){
     cardId = card.id; currentSlug = card.slug;
     document.getElementById('c-groom').value = card.groom || '';
@@ -123,6 +129,7 @@ async function init(){
   }
 }
 
+/* ===== SHOW SLUG ===== */
 function showSlug(slug){
   const box = document.getElementById('slug-box');
   const url = location.origin + '/k/' + slug;
@@ -131,17 +138,22 @@ function showSlug(slug){
   box.dataset.url = url;
 }
 
+/* ===== COPY LINK ===== */
 function copyLink(){
   const url = document.getElementById('slug-box').dataset.url;
+  if(!url){ toast('Tiada URL lagi.'); return; }
   navigator.clipboard.writeText(url).then(()=>toast('Pautan disalin! 📋'));
 }
 
+/* ===== GENERATE SLUG ===== */
 function generateSlug(groom, bride){
   const base = (groom + '-' + bride).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   return base + '-' + Math.random().toString(36).slice(2,6);
 }
 
+/* ===== SAVE CARD ===== */
 async function saveCard(){
+  if(!user){ toast('Sila log masuk semula.'); return; }
   const groom = document.getElementById('c-groom').value.trim();
   const bride = document.getElementById('c-bride').value.trim();
   const date = document.getElementById('c-date').value;
@@ -162,34 +174,49 @@ async function saveCard(){
 
   if(cardId){
     const { error } = await supabase.from('cards').update(data).eq('id', cardId);
-    if(error){ toast('Error: ' + error.message); return; }
+    if(error){ console.error(error); toast('Error: ' + error.message); return; }
     toast('Kad dikemas kini! ✅');
   } else {
     const slug = generateSlug(groom, bride);
     const { data: newCard, error } = await supabase.from('cards').insert({ user_id: user.id, slug, ...data }).select().single();
-    if(error){ toast('Error: ' + error.message); return; }
+    if(error){ console.error(error); toast('Error: ' + error.message); return; }
     cardId = newCard.id; currentSlug = newCard.slug;
     showSlug(newCard.slug);
     toast('Kad dicipta! ✅');
   }
 }
 
+/* ===== OPEN CARD ===== */
 function openCard(){
-  if(!currentSlug){ toast('Sila simpan kad dahulu.'); return; }
+  if(!currentSlug){
+    toast('Sila simpan kad dahulu.');
+    return;
+  }
   window.open('/k/' + currentSlug, '_blank');
 }
 
+/* ===== LOGOUT ===== */
 async function logout(){
-  await supabase.auth.signOut();
+  try{
+    await supabase.auth.signOut();
+  }catch(e){ console.error(e); }
   location.href = '/';
 }
 
+/* ===== TOAST ===== */
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'), 3000);
 }
 
+/* ===== ATTACH EVENT LISTENERS (BUKAN onclick) ===== */
+document.getElementById('logout-btn').addEventListener('click', logout);
+document.getElementById('save-btn').addEventListener('click', saveCard);
+document.getElementById('open-btn').addEventListener('click', openCard);
+document.getElementById('copy-btn').addEventListener('click', copyLink);
+
+/* ===== START ===== */
 init();
 </script>
 </body>
