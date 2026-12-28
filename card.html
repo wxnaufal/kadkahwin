@@ -12,23 +12,42 @@ body{font-family:'Cormorant Garamond',serif;background:var(--cream);color:var(--
 body.locked{overflow:hidden;height:100vh}
 body.theme-light{--maroon:#8b6f47;--maroon-dark:#6b5537;--gold:#b8935a;--gold-light:#d4b88a;--cream:#fefcf8;--ink:#3a2f25;--muted:#6b5d4a}
 
-/* ===== FLORAL FRAME (SVG overlay) ===== */
-.floral-frame{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.85}
-body.theme-light .floral-frame{opacity:.55}
+/* ===== FLOATING FLORAL FRAME (FIXED - KEKAL SEPANJANG SCROLL) ===== */
+.floral-frame{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.floral-frame .flower-svg{position:absolute;width:260px;height:260px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
+.floral-frame .flower-tl{top:-30px;left:-30px;animation:swayTL 8s ease-in-out infinite}
+.floral-frame .flower-tr{top:-30px;right:-30px;animation:swayTR 8s ease-in-out infinite;animation-delay:-2s}
+.floral-frame .flower-bl{bottom:-30px;left:-30px;animation:swayBL 9s ease-in-out infinite;animation-delay:-4s}
+.floral-frame .flower-br{bottom:-30px;right:-30px;animation:swayBR 9s ease-in-out infinite;animation-delay:-1s}
+
+@keyframes swayTL{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(8deg) translate(4px,4px)}}
+@keyframes swayTR{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-8deg) translate(-4px,4px)}}
+@keyframes swayBL{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(-6deg) translate(4px,-4px)}}
+@keyframes swayBR{0%,100%{transform:rotate(0deg) translate(0,0)}50%{transform:rotate(6deg) translate(-4px,-4px)}}
+
+body.theme-light .floral-frame .flower-svg{filter:drop-shadow(0 4px 12px rgba(139,111,71,.35))}
+
+/* Bunga terapung tambahan */
+.floating-petal{position:absolute;pointer-events:none;z-index:6;opacity:.85;animation:floatPetal linear infinite}
+@keyframes floatPetal{
+  0%{transform:translate(0,0) rotate(0deg);opacity:0}
+  10%{opacity:.85}
+  90%{opacity:.85}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}
+}
 
 /* ===== ENVELOPE ===== */
 #envelope{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 40%,#7a2733 0%,var(--maroon-dark) 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;transition:opacity 1s,visibility 1s;overflow:hidden}
 body.theme-light #envelope{background:radial-gradient(circle at 50% 40%,#f5e6d0 0%,#e8d4b8 100%)}
 #envelope.hide{opacity:0;visibility:hidden;pointer-events:none}
 
-/* Bunga sudut untuk envelope */
-.env-corner{position:absolute;width:180px;height:180px;opacity:.9;pointer-events:none}
-.env-corner.tl{top:-30px;left:-30px;transform:rotate(0deg)}
-.env-corner.tr{top:-30px;right:-30px;transform:rotate(90deg)}
-.env-corner.bl{bottom:-30px;left:-30px;transform:rotate(-90deg)}
-.env-corner.br{bottom:-30px;right:-30px;transform:rotate(180deg)}
+.env-corner{position:absolute;width:200px;height:200px;opacity:.95;pointer-events:none;z-index:1}
+.env-corner.tl{top:-30px;left:-30px;animation:swayTL 8s ease-in-out infinite}
+.env-corner.tr{top:-30px;right:-30px;transform:scaleX(-1);animation:swayTR 8s ease-in-out infinite}
+.env-corner.bl{bottom:-30px;left:-30px;transform:scaleY(-1);animation:swayBL 9s ease-in-out infinite}
+.env-corner.br{bottom:-30px;right:-30px;transform:scale(-1,-1);animation:swayBR 9s ease-in-out infinite}
 
-.env-frame{border:1px solid rgba(201,162,39,.5);padding:44px 32px;border-radius:4px;max-width:440px;width:100%;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));position:relative;z-index:2}
+.env-frame{border:1px solid rgba(201,162,39,.5);padding:44px 32px;border-radius:4px;max-width:440px;width:100%;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));position:relative;z-index:3;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 body.theme-light .env-frame{border-color:rgba(139,111,71,.5);background:rgba(255,255,255,.4)}
 .env-frame::before,.env-frame::after{content:'';position:absolute;width:32px;height:32px;border:2px solid var(--gold)}
 .env-frame::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
@@ -61,14 +80,6 @@ body.theme-light .petal{background:radial-gradient(circle at 30% 30%,#f5e6d0,#d4
 /* ===== HERO ===== */
 .hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 24px;background:linear-gradient(180deg,rgba(107,31,42,.78),rgba(74,20,28,.92)),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80') center/cover fixed;color:var(--cream);overflow:hidden}
 body.theme-light .hero{background:linear-gradient(180deg,rgba(254,252,248,.88),rgba(245,230,208,.92)),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80') center/cover fixed;color:var(--maroon-dark)}
-
-/* Bunga sudut hero */
-.hero-flower{position:absolute;width:220px;height:220px;opacity:.9;pointer-events:none;z-index:2}
-.hero-flower.tl{top:-40px;left:-40px}
-.hero-flower.tr{top:-40px;right:-40px;transform:scaleX(-1)}
-.hero-flower.bl{bottom:-40px;left:-40px;transform:scaleY(-1)}
-.hero-flower.br{bottom:-40px;right:-40px;transform:scale(-1,-1)}
-
 .hero-bismillah{font-family:'Amiri',serif;font-size:24px;color:var(--gold-light);margin-bottom:28px;text-shadow:0 2px 12px rgba(0,0,0,.5);position:relative;z-index:3}
 body.theme-light .hero-bismillah{color:var(--maroon);text-shadow:0 2px 8px rgba(255,255,255,.5)}
 .hero-names{font-family:'Great Vibes',cursive;font-size:clamp(52px,12vw,92px);line-height:1.1;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5);position:relative;z-index:3}
@@ -108,11 +119,6 @@ body.theme-light .cd-message{color:var(--maroon-dark)}
 .section.alt{background:linear-gradient(180deg,#fbf1e3,#fdf8f0);position:relative}
 body.theme-light .section.alt{background:linear-gradient(180deg,#fefcf8,#f5e6d0)}
 .center{text-align:center}
-
-/* Bunga sudut section */
-.section-flower{position:absolute;width:160px;height:160px;opacity:.6;pointer-events:none;z-index:1}
-.section-flower.tl{top:-20px;left:-20px}
-.section-flower.br{bottom:-20px;right:-20px;transform:rotate(180deg)}
 
 /* ===== QUOTE ===== */
 .quote-section{background:#fff;padding:72px 24px;text-align:center;position:relative;overflow:hidden}
@@ -194,9 +200,6 @@ body.theme-light .btn.gold{background:linear-gradient(135deg,#d4b88a,#b8935a);co
 
 /* ===== GIFT ===== */
 .gift-box{background:#fff;border-radius:18px;padding:36px 28px;box-shadow:0 14px 44px rgba(107,31,42,.12);text-align:center;border:2px dashed var(--gold);position:relative;overflow:hidden}
-.gift-box::before,.gift-box::after{content:'✿';position:absolute;font-size:32px;color:var(--gold);opacity:.3}
-.gift-box::before{top:12px;left:16px}
-.gift-box::after{bottom:12px;right:16px}
 .qr-wrap{display:inline-block;padding:16px;background:#fff;border-radius:14px;border:2px solid #f0e6d8;margin:20px 0;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .qr-wrap img{display:block;width:190px;height:190px}
 .bank-info{font-size:19px;margin:10px 0;color:var(--ink)}
@@ -230,76 +233,190 @@ body.theme-light footer .credit{color:rgba(107,85,55,.7)}
 
 <div id="loading" class="loading">Memuatkan kad...</div>
 
-<!-- ===== FLORAL FRAME SVG ===== -->
-<svg class="floral-frame" id="floral-frame" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" style="display:none">
-  <!-- Ornamen bunga sudut -->
-  <defs>
-    <g id="flower-tl" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.6">
-      <!-- Tangkai -->
-      <path d="M0,20 Q15,15 25,5 Q20,10 15,12"/>
-      <path d="M5,25 Q10,20 15,12"/>
-      <!-- Daun -->
-      <ellipse cx="18" cy="8" rx="4" ry="2" transform="rotate(-30 18 8)" fill="currentColor" opacity="0.4"/>
-      <ellipse cx="10" cy="15" rx="3" ry="1.5" transform="rotate(-60 10 15)" fill="currentColor" opacity="0.4"/>
-      <ellipse cx="22" cy="12" rx="3" ry="1.5" transform="rotate(20 22 12)" fill="currentColor" opacity="0.3"/>
-      <!-- Bunga -->
-      <circle cx="5" cy="5" r="3" fill="currentColor" opacity="0.5"/>
-      <circle cx="3" cy="3" r="1.5" fill="currentColor" opacity="0.4"/>
-      <circle cx="7" cy="3" r="1.5" fill="currentColor" opacity="0.4"/>
-      <circle cx="3" cy="7" r="1.5" fill="currentColor" opacity="0.4"/>
-      <circle cx="7" cy="7" r="1.5" fill="currentColor" opacity="0.4"/>
-      <circle cx="5" cy="5" r="1" fill="white" opacity="0.7"/>
+<!-- ===== FLOATING FLORAL FRAME (FIXED - KEKAL SEPANJANG SCROLL) ===== -->
+<div class="floral-frame" id="floral-frame" style="display:none">
+  <!-- Bunga kiri atas -->
+  <svg class="flower-svg flower-tl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <path d="M50,150 Q80,100 120,70" stroke-width="1.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <ellipse cx="85" cy="100" rx="22" ry="9" transform="rotate(-70 85 100)" fill="#e8d48b" opacity="0.6"/>
+      <ellipse cx="60" cy="130" rx="18" ry="8" transform="rotate(-50 60 130)" fill="#c9a227" opacity="0.6"/>
+      <!-- Bunga besar -->
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
       <!-- Bunga kecil -->
-      <circle cx="8" cy="12" r="1.5" fill="currentColor" opacity="0.35"/>
-      <circle cx="14" cy="6" r="1.2" fill="currentColor" opacity="0.3"/>
+      <g transform="translate(95,140)">
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.7"/>
+        <circle cx="-6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="-6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="0" cy="0" r="3" fill="#fff" opacity="0.9"/>
+      </g>
+      <g transform="translate(140,85)">
+        <circle cx="0" cy="0" r="7" fill="#c9a227" opacity="0.7"/>
+        <circle cx="0" cy="0" r="3" fill="#fff" opacity="0.9"/>
+      </g>
     </g>
-  </defs>
-  <!-- Letak bunga di 4 sudut -->
-  <use href="#flower-tl" x="0" y="0" color="#c9a227"/>
-  <use href="#flower-tl" x="100" y="0" transform="scale(-1,1) translate(-100,0)" color="#c9a227"/>
-  <use href="#flower-tl" x="0" y="100" transform="scale(1,-1) translate(0,-100)" color="#c9a227"/>
-  <use href="#flower-tl" x="100" y="100" transform="scale(-1,-1) translate(-100,-100)" color="#c9a227"/>
-</svg>
+  </svg>
+
+  <!-- Bunga kanan atas -->
+  <svg class="flower-svg flower-tr" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <ellipse cx="85" cy="100" rx="22" ry="9" transform="rotate(-70 85 100)" fill="#e8d48b" opacity="0.6"/>
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
+      <g transform="translate(95,140)">
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.7"/>
+        <circle cx="-6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="-6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="0" cy="0" r="3" fill="#fff" opacity="0.9"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Bunga kiri bawah -->
+  <svg class="flower-svg flower-bl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <ellipse cx="85" cy="100" rx="22" ry="9" transform="rotate(-70 85 100)" fill="#e8d48b" opacity="0.6"/>
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
+      <g transform="translate(95,140)">
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.7"/>
+        <circle cx="-6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="-6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="0" cy="0" r="3" fill="#fff" opacity="0.9"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Bunga kanan bawah -->
+  <svg class="flower-svg flower-br" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <ellipse cx="85" cy="100" rx="22" ry="9" transform="rotate(-70 85 100)" fill="#e8d48b" opacity="0.6"/>
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
+      <g transform="translate(95,140)">
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.7"/>
+        <circle cx="-6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="-5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="-6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="6" cy="5" r="5" fill="#e8d48b" opacity="0.8"/>
+        <circle cx="0" cy="0" r="3" fill="#fff" opacity="0.9"/>
+      </g>
+    </g>
+  </svg>
+</div>
 
 <!-- ===== ENVELOPE ===== -->
 <div id="envelope" style="display:none">
-  <!-- Bunga sudut -->
-  <svg class="env-corner tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.8">
-      <path d="M20,80 Q40,40 70,20"/>
-      <path d="M30,70 Q50,40 70,30"/>
-      <ellipse cx="60" cy="30" rx="15" ry="6" transform="rotate(-40 60 30)" fill="#e8d48b" opacity="0.5"/>
-      <ellipse cx="45" cy="50" rx="12" ry="5" transform="rotate(-70 45 50)" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="30" cy="25" r="10" fill="#e8d48b" opacity="0.4"/>
-      <circle cx="25" cy="20" r="5" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="35" cy="20" r="5" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="25" cy="30" r="5" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="35" cy="30" r="5" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="30" cy="25" r="3" fill="#fff" opacity="0.8"/>
+  <svg class="env-corner tl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <ellipse cx="85" cy="100" rx="22" ry="9" transform="rotate(-70 85 100)" fill="#e8d48b" opacity="0.6"/>
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
     </g>
   </svg>
-  <svg class="env-corner tr" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.8">
-      <path d="M20,80 Q40,40 70,20"/>
-      <ellipse cx="60" cy="30" rx="15" ry="6" transform="rotate(-40 60 30)" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="30" cy="25" r="10" fill="#e8d48b" opacity="0.4"/>
-      <circle cx="30" cy="25" r="3" fill="#fff" opacity="0.8"/>
+  <svg class="env-corner tr" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
     </g>
   </svg>
-  <svg class="env-corner bl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.8">
-      <path d="M20,80 Q40,40 70,20"/>
-      <ellipse cx="60" cy="30" rx="15" ry="6" transform="rotate(-40 60 30)" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="30" cy="25" r="10" fill="#e8d48b" opacity="0.4"/>
-      <circle cx="30" cy="25" r="3" fill="#fff" opacity="0.8"/>
+  <svg class="env-corner bl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
     </g>
   </svg>
-  <svg class="env-corner br" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.8">
-      <path d="M20,80 Q40,40 70,20"/>
-      <ellipse cx="60" cy="30" rx="15" ry="6" transform="rotate(-40 60 30)" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="30" cy="25" r="10" fill="#e8d48b" opacity="0.4"/>
-      <circle cx="30" cy="25" r="3" fill="#fff" opacity="0.8"/>
+  <svg class="env-corner br" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#e8d48b" stroke-width="2" opacity="0.9">
+      <path d="M30,170 Q60,100 120,50" stroke-width="2.5"/>
+      <ellipse cx="110" cy="70" rx="28" ry="12" transform="rotate(-40 110 70)" fill="#c9a227" opacity="0.7"/>
+      <g transform="translate(45,45)">
+        <circle cx="0" cy="0" r="22" fill="#c9a227" opacity="0.75"/>
+        <ellipse cx="0" cy="-18" rx="10" ry="14" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="17" cy="-6" rx="10" ry="14" transform="rotate(70 17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="11" cy="15" rx="10" ry="14" transform="rotate(140 11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-11" cy="15" rx="10" ry="14" transform="rotate(-140 -11 15)" fill="#e8d48b" opacity="0.85"/>
+        <ellipse cx="-17" cy="-6" rx="10" ry="14" transform="rotate(-70 -17 -6)" fill="#e8d48b" opacity="0.85"/>
+        <circle cx="0" cy="0" r="10" fill="#c9a227" opacity="0.95"/>
+        <circle cx="0" cy="0" r="5" fill="#fff" opacity="0.9"/>
+      </g>
     </g>
   </svg>
 
@@ -317,63 +434,6 @@ body.theme-light footer .credit{color:rgba(107,85,55,.7)}
 
 <!-- ===== HERO ===== -->
 <header class="hero" id="home" style="display:none">
-  <!-- Bunga sudut hero -->
-  <svg class="hero-flower tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.7">
-      <path d="M15,90 Q35,50 70,20"/>
-      <path d="M25,80 Q45,50 70,30"/>
-      <ellipse cx="60" cy="35" rx="18" ry="7" transform="rotate(-40 60 35)" fill="#e8d48b" opacity="0.5"/>
-      <ellipse cx="45" cy="55" rx="14" ry="6" transform="rotate(-70 45 55)" fill="#e8d48b" opacity="0.5"/>
-      <ellipse cx="30" cy="70" rx="10" ry="4" transform="rotate(-50 30 70)" fill="#e8d48b" opacity="0.4"/>
-      <!-- Bunga besar -->
-      <circle cx="25" cy="25" r="14" fill="#c9a227" opacity="0.5"/>
-      <circle cx="18" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="18" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="25" cy="25" r="5" fill="#fff" opacity="0.8"/>
-      <!-- Bunga kecil -->
-      <circle cx="45" cy="15" r="4" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="15" cy="45" r="4" fill="#e8d48b" opacity="0.5"/>
-    </g>
-  </svg>
-  <svg class="hero-flower tr" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.7">
-      <path d="M15,90 Q35,50 70,20"/>
-      <ellipse cx="60" cy="35" rx="18" ry="7" transform="rotate(-40 60 35)" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="25" cy="25" r="14" fill="#c9a227" opacity="0.5"/>
-      <circle cx="18" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="18" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="25" cy="25" r="5" fill="#fff" opacity="0.8"/>
-    </g>
-  </svg>
-  <svg class="hero-flower bl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.7">
-      <path d="M15,90 Q35,50 70,20"/>
-      <ellipse cx="60" cy="35" rx="18" ry="7" transform="rotate(-40 60 35)" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="25" cy="25" r="14" fill="#c9a227" opacity="0.5"/>
-      <circle cx="18" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="18" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="25" cy="25" r="5" fill="#fff" opacity="0.8"/>
-    </g>
-  </svg>
-  <svg class="hero-flower br" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e8d48b" stroke-width="1.5" opacity="0.7">
-      <path d="M15,90 Q35,50 70,20"/>
-      <ellipse cx="60" cy="35" rx="18" ry="7" transform="rotate(-40 60 35)" fill="#e8d48b" opacity="0.5"/>
-      <circle cx="25" cy="25" r="14" fill="#c9a227" opacity="0.5"/>
-      <circle cx="18" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="18" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="18" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="32" cy="32" r="7" fill="#e8d48b" opacity="0.6"/>
-      <circle cx="25" cy="25" r="5" fill="#fff" opacity="0.8"/>
-    </g>
-  </svg>
-
   <div class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
   <h1 class="hero-names"><span id="h-groom"></span><span class="hero-amp">&amp;</span><span id="h-bride"></span></h1>
   <div class="hero-divider"></div>
@@ -614,6 +674,9 @@ async function init(){
   document.getElementById('open-seal').addEventListener('click', ()=>{
     document.getElementById('envelope').classList.add('hide');
     document.body.classList.remove('locked');
+    // Tunjuk bunga terapung
+    document.getElementById('floral-frame').style.display = 'block';
+    startFloatingPetals();
     const music = document.getElementById('bg-music');
     if(music.src){ music.play().then(()=>document.getElementById('music-player').classList.add('playing')).catch(()=>{}); }
     startPetals();
@@ -691,6 +754,26 @@ function startPetals(){
     p.style.animationDuration = (6+Math.random()*6) + 's';
     p.style.animationDelay = (Math.random()*8) + 's';
     wrap.appendChild(p);
+  }
+}
+
+/* ===== BUNGA TERAPUNG TAMBAHAN ===== */
+function startFloatingPetals(){
+  const frame = document.getElementById('floral-frame');
+  const flowerEmojis = ['🌸', '🌺', '🌼', '🌷', '💮', '🏵️'];
+  for(let i = 0; i < 8; i++){
+    const el = document.createElement('div');
+    el.className = 'floating-petal';
+    el.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+    el.style.fontSize = (14 + Math.random() * 14) + 'px';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = Math.random() * 100 + 'vh';
+    el.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    el.style.setProperty('--dy', (Math.random() * 200 - 100) + 'px');
+    el.style.setProperty('--rot', (Math.random() * 360) + 'deg');
+    el.style.animationDuration = (12 + Math.random() * 8) + 's';
+    el.style.animationDelay = (Math.random() * 8) + 's';
+    frame.appendChild(el);
   }
 }
 
