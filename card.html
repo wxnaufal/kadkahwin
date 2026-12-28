@@ -3,940 +3,483 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kad Kahwin Digital</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Dashboard — KadKahwin.my</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f3efe6;
-  --text:#3d352c;
-  --text-soft:#5c5246;
-  --gold:#8c7252;
-  --border:#dcd4c5;
-  --card:#faf8f3;
-}
-body.theme-light{
-  --bg:#f6f4ee;
-  --text:#3b352e;
-  --text-soft:#5e564c;
-  --gold:#9a8465;
-  --border:#e2dbce;
-  --card:#fdfcfa;
-}
-
+:root{--maroon:#6b1f2a;--maroon-dark:#4a141c;--gold:#c9a227;--muted:#6b5d50}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{background-color:var(--bg)}
-body{
-  font-family:'Cormorant Garamond',serif;
-  color:var(--text);
-  line-height:1.75;
-  font-size:18px;
-  text-align:center;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-body.locked{overflow:hidden;height:100vh}
+body{font-family:'Inter',sans-serif;background:#faf7f2;color:#3a2a2a;line-height:1.6}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:none}
+a{text-decoration:none;color:inherit}
+.topbar{background:#fff;border-bottom:1px solid #eee;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.logo{font-family:'Great Vibes',cursive;font-size:26px;color:var(--maroon)}
+.logo span{color:var(--gold)}
+.user-chip{display:flex;align-items:center;gap:10px;background:#fdf6e3;padding:6px 14px 6px 6px;border-radius:30px}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--maroon);color:#fff;display:flex;justify-content:center;align-items:center;font-weight:700;font-size:13px}
+.user-name{font-size:14px;font-weight:600;color:var(--maroon-dark)}
+.logout-btn{background:none;color:var(--muted);font-size:13px;padding:8px 14px;border-radius:20px}
+.logout-btn:hover{background:#f5efe5}
+.container{max-width:900px;margin:0 auto;padding:32px 24px}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--maroon-dark);margin-bottom:6px}
+.page-sub{color:var(--muted);font-size:15px;margin-bottom:24px}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--maroon-dark);margin-bottom:12px}
 
-/* ===== ENVELOPE ===== */
-#envelope{
-  position:fixed;inset:0;z-index:9000;
-  background:var(--bg);
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  padding:24px;text-align:center;
-  transition:opacity 0.9s ease, visibility 0.9s;
-}
-#envelope.hide{opacity:0;visibility:hidden;pointer-events:none}
-.env-frame{
-  border:1px solid var(--border);
-  padding:44px 32px;
-  max-width:420px;width:100%;
-  background:var(--card);
-  position:relative;
-  box-shadow:0 4px 24px rgba(0,0,0,0.04);
-}
-.env-frame::before,.env-frame::after{
-  content:'';position:absolute;width:22px;height:22px;
-  border:1.5px solid var(--gold);
-}
-.env-frame::before{top:12px;left:12px;border-right:none;border-bottom:none}
-.env-frame::after{bottom:12px;right:12px;border-left:none;border-top:none}
-.env-bismillah{font-family:'Amiri',serif;color:var(--gold);font-size:20px;margin-bottom:20px}
-.env-title{font-family:'Great Vibes',cursive;color:var(--text);font-size:36px;line-height:1.2;margin-bottom:6px}
-.env-sub{color:var(--gold);font-size:13px;letter-spacing:4px;text-transform:uppercase;margin-bottom:24px}
-.env-to{color:var(--text-soft);font-style:italic;font-size:17px;margin-bottom:24px;min-height:24px}
-.env-to strong{color:var(--text);font-style:normal;font-weight:700}
-.seal-btn{
-  width:84px;height:84px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #c9b289, #8c7252 80%);
-  border:none;cursor:pointer;
-  box-shadow:0 6px 18px rgba(0,0,0,0.15), inset 0 -3px 6px rgba(0,0,0,0.2), inset 0 3px 6px rgba(255,255,255,0.35);
-  transition:transform 0.3s;
-}
-.seal-btn:hover{transform:scale(1.06)}
-.seal-btn span{font-family:'Great Vibes',cursive;color:#fff;font-size:24px;font-weight:700}
-.env-hint{color:var(--gold);font-size:13px;margin-top:18px}
+/* Tema pilihan (bila belum ada kad) */
+.theme-picker{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.theme-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(107,31,42,.06);border:2px solid #f0e6d8;transition:all .3s;cursor:pointer}
+.theme-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 30px rgba(107,31,42,.15)}
+.theme-card .theme-preview-frame{width:100%;height:360px;border:none;background:#faf7f2;pointer-events:none}
+.theme-card .theme-info{padding:16px 20px;border-top:1px solid #f0e6d8}
+.theme-card .theme-info h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon-dark);margin-bottom:4px}
+.theme-card .theme-info p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.theme-card .theme-btn{width:100%;padding:11px;border-radius:10px;background:var(--maroon);color:#fff;font-size:14px;font-weight:600;transition:all .2s}
+.theme-card .theme-btn:hover{background:var(--maroon-dark)}
 
-/* ===== PETALS ===== */
-#petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.petal{position:absolute;top:-20px;width:12px;height:12px;background:radial-gradient(circle at 30% 30%,#e5dac8,#c2b297);border-radius:50% 0 50% 50%;opacity:0.45;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}10%{opacity:0.45}100%{transform:translateY(105vh) rotate(360deg) translateX(40px);opacity:0}}
+/* Kad Saya */
+.saved-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-left:4px solid var(--gold)}
+.saved-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--maroon-dark);margin-bottom:4px}
+.saved-card p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.saved-card .slug{font-family:monospace;font-size:12px;background:#fdf6e3;padding:4px 8px;border-radius:6px;color:var(--maroon);display:inline-block}
+.saved-card .saved-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-/* ===== HERO ===== */
-.hero{
-  min-height:100vh;position:relative;z-index:2;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;padding:80px 24px;
-  background:var(--bg);
-}
-.hero-type{
-  font-family:'Cormorant Garamond',serif;
-  font-size:15px;letter-spacing:6px;text-transform:uppercase;
-  color:var(--gold);margin-bottom:20px;font-weight:600;
-}
-.hero-names{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(58px,15vw,108px);
-  line-height:1.05;color:var(--text);
-  margin-bottom:18px;
-}
-.hero-amp{
-  display:block;font-size:0.42em;color:var(--gold);
-  margin:6px 0;font-family:'Cormorant Garamond',serif;
-}
-.hero-date-block{
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  margin:16px 0 20px;width:100%;max-width:420px;
-}
-.hero-date-block .line{flex:1;max-width:70px;height:1px;background:var(--gold);opacity:0.55}
-.hero-date-block .date{
-  font-size:clamp(18px,4.5vw,22px);
-  letter-spacing:5px;text-transform:uppercase;
-  color:var(--text);font-weight:700;white-space:nowrap;
-}
-.hero-venue{
-  font-size:clamp(17px,4vw,20px);
-  color:var(--text-soft);font-weight:600;margin-top:4px;
-}
-.scroll-cue{
-  position:absolute;bottom:90px;left:50%;transform:translateX(-50%);
-  color:var(--gold);font-size:12px;letter-spacing:3px;animation:bounce 2s infinite;
-}
-@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
-
-/* ===== SECTIONS (SEMUA SATU BACKGROUND) ===== */
-.section{
-  padding:56px 24px;
-  max-width:680px;
-  margin:0 auto;
-  text-align:center;
-  background:var(--bg);
-  position:relative;z-index:2;
-}
-.section.alt{background:var(--bg)}
-.section-label{
-  font-size:13px;letter-spacing:5px;text-transform:uppercase;
-  color:var(--gold);margin-bottom:8px;font-weight:600;
-}
-.section-title{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(34px,8vw,46px);
-  color:var(--text);margin-bottom:24px;
-}
-.center{text-align:center}
-
-.ornament{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  margin:20px auto;max-width:240px;
-}
-.ornament::before,.ornament::after{content:'';flex:1;height:1px;background:var(--border)}
-.ornament span{color:var(--gold);font-size:16px;letter-spacing:3px}
-
-/* ===== INVITATION ===== */
-.invitation-section{
-  background:var(--bg);
-  padding:56px 24px;
-  text-align:center;
-  position:relative;z-index:2;
-  max-width:680px;margin:0 auto;
-}
-.invitation-section h2{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(34px,8vw,46px);
-  color:var(--text);margin-bottom:4px;
-}
-.invitation-section .subtitle{
-  font-size:14px;letter-spacing:4px;text-transform:uppercase;
-  color:var(--gold);font-weight:600;margin-bottom:20px;
-}
-.invitation-text{
-  max-width:540px;margin:0 auto 12px;
-  font-size:18px;line-height:1.8;color:var(--text-soft);
-}
-.invitation-couple{
-  margin:16px 0;
-  font-size:22px;font-weight:700;color:var(--text);line-height:1.6;
-}
-.invitation-couple .amp{
-  font-family:'Great Vibes',cursive;
-  font-size:30px;color:var(--gold);display:block;margin:2px 0;
-}
-.invitation-guest{
-  font-style:italic;font-size:18px;color:var(--text-soft);margin:10px 0;
-}
-.invitation-date{
-  font-weight:700;font-size:20px;color:var(--text);margin-top:14px;
-}
-
-/* ===== COUNTDOWN ===== */
-.cd-grid{
-  display:flex;justify-content:center;
-  gap:clamp(10px,2.5vw,20px);flex-wrap:wrap;
-}
-.cd-box{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:16px 18px;
-  min-width:74px;
-  text-align:center;
-  box-shadow:0 2px 8px rgba(0,0,0,0.03);
-}
-.cd-num{
-  font-size:clamp(26px,6vw,36px);font-weight:700;
-  color:var(--text);line-height:1;font-variant-numeric:tabular-nums;
-}
-.cd-lbl{
-  font-size:11px;letter-spacing:2px;text-transform:uppercase;
-  color:var(--gold);margin-top:6px;font-weight:600;
-}
-.cd-message{margin-top:20px;font-style:italic;color:var(--text-soft);font-size:17px}
-
-/* ===== QUOTE ===== */
-.quote-box{
-  max-width:620px;margin:0 auto;padding:24px 16px;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-}
-.quote-arabic{
-  font-family:'Amiri',serif;
-  font-size:clamp(22px,5vw,30px);
-  line-height:2.1;color:var(--text);
-  margin-bottom:14px;direction:rtl;text-align:center;
-}
-.quote-trans{
-  font-style:italic;font-size:clamp(16px,3.5vw,18px);
-  color:var(--text-soft);margin-bottom:10px;line-height:1.8;
-}
-.quote-source{
-  font-size:13px;letter-spacing:3px;text-transform:uppercase;
-  color:var(--gold);font-weight:600;
-}
-
-/* ===== EVENTS ===== */
-.event-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:28px 20px;
-  margin:18px 0;
-  text-align:center;
-  box-shadow:0 2px 10px rgba(0,0,0,0.03);
-}
-.event-card h3{
-  font-family:'Great Vibes',cursive;
-  font-size:34px;color:var(--text);margin-bottom:4px;
-}
-.event-type{
-  font-size:12px;letter-spacing:4px;text-transform:uppercase;
-  color:var(--gold);margin-bottom:14px;font-weight:600;
-}
-.event-date{font-size:19px;font-weight:700;margin-bottom:4px;color:var(--text)}
-.event-time{font-size:17px;color:var(--text-soft);margin-bottom:8px}
-.event-venue{font-size:17px;color:var(--text-soft);line-height:1.6}
-
-/* ===== SCHEDULE (DI-CENTER) ===== */
-.schedule-box{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:28px 20px;
-  max-width:560px;
-  margin:0 auto;
-  text-align:center;
-  box-shadow:0 2px 10px rgba(0,0,0,0.03);
-}
-.schedule-list{list-style:none}
-.schedule-item{
-  padding:14px 0;
-  text-align:center;
-  border-bottom:1px solid var(--border);
-}
-.schedule-item:last-child{border-bottom:none}
-.schedule-time{
-  font-weight:700;color:var(--gold);
-  font-size:16px;letter-spacing:1px;margin-bottom:2px;
-}
-.schedule-activity{font-size:18px;font-weight:600;color:var(--text)}
-.schedule-note{font-size:14px;color:var(--text-soft);font-style:italic;margin-top:2px}
-
-/* ===== STORY & CLOSING ===== */
-.story-text{
-  max-width:600px;margin:0 auto;
-  font-size:clamp(17px,3.5vw,19px);
-  font-style:italic;color:var(--text-soft);
-  text-align:center;line-height:2;
-}
-.closing-text{
-  max-width:600px;margin:0 auto;
-  font-style:italic;font-size:clamp(17px,3.5vw,19px);
-  line-height:2;color:var(--text-soft);text-align:center;
-}
-
-/* ===== RSVP ===== */
-.rsvp-form{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:28px 22px;
-  text-align:center;
-  max-width:520px;margin:0 auto;
-  box-shadow:0 2px 10px rgba(0,0,0,0.03);
-}
-.field{margin-bottom:18px;text-align:center}
-.field label{
-  display:block;font-size:13px;letter-spacing:1.5px;
-  text-transform:uppercase;color:var(--text);
-  margin-bottom:6px;font-weight:700;
-}
-.field input,.field select,.field textarea{
-  width:100%;padding:12px 14px;
-  border:1.5px solid var(--border);border-radius:8px;
-  font-family:'Cormorant Garamond',serif;
-  font-size:16px;background:#fff;color:var(--text);
-  text-align:center;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-  outline:none;border-color:var(--gold);
-}
-.field textarea{resize:vertical;min-height:76px}
-.radio-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.radio-row label{
-  flex:1;min-width:120px;
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px;border:1.5px solid var(--border);border-radius:8px;
-  cursor:pointer;font-size:15px;text-transform:none;
-  letter-spacing:0;font-weight:500;color:var(--text);
-  background:#fff;
-}
-.radio-row input{width:auto;accent-color:var(--gold)}
-
-.rsvp-stat{
-  display:flex;justify-content:center;
-  gap:20px;margin:24px 0;flex-wrap:wrap;
-}
-.rsvp-stat-box{
-  text-align:center;background:var(--card);
-  border:1px solid var(--border);border-radius:10px;
-  padding:16px 24px;min-width:120px;
-}
-.rsvp-stat-num{font-size:32px;font-weight:700;color:var(--text);line-height:1}
-.rsvp-stat-lbl{
-  font-size:11px;letter-spacing:2px;text-transform:uppercase;
-  color:var(--gold);margin-top:6px;font-weight:600;
-}
-
-/* ===== BUTTONS ===== */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--text);color:#fff;
-  padding:13px 26px;border-radius:30px;
-  text-decoration:none;font-size:15px;font-weight:600;
-  border:none;cursor:pointer;margin:6px 4px;
-  transition:opacity 0.2s;
-  font-family:'Inter',sans-serif;
-}
-.btn:hover{opacity:0.88}
-.btn.gold{background:var(--gold);color:#fff}
-.btn-row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:14px}
-
-/* ===== WISHES ===== */
-.wish-list{
-  margin-top:20px;display:flex;flex-direction:column;
-  gap:12px;max-height:440px;overflow-y:auto;
-  text-align:center;
-}
-.wish-item{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:8px;padding:16px 18px;text-align:center;
-}
-.wish-text{
-  font-size:17px;font-style:italic;
-  color:var(--text);line-height:1.7;margin-bottom:6px;
-}
-.wish-name{font-weight:700;color:var(--text);font-size:15px}
-.wish-time{font-size:12px;color:var(--gold);margin-top:4px}
-
-/* ===== GALLERY ===== */
-.gallery-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-  gap:12px;
-}
-.gallery-grid img{
-  width:100%;height:180px;object-fit:cover;
-  border-radius:10px;cursor:pointer;transition:transform 0.3s;
-  box-shadow:0 4px 12px rgba(0,0,0,0.08);
-  border:2px solid var(--card);
-}
-.gallery-grid img:hover{transform:scale(1.03)}
-#lightbox{
-  position:fixed;inset:0;z-index:9500;
-  background:rgba(20,18,15,0.95);
-  display:none;justify-content:center;align-items:center;padding:24px;
-}
-#lightbox.show{display:flex}
-#lightbox img{max-width:100%;max-height:88vh;border-radius:8px}
-#lightbox .close{
-  position:absolute;top:20px;right:24px;
-  color:#fff;font-size:40px;cursor:pointer;
-  background:none;border:none;line-height:1;
-}
-
-/* ===== GIFT ===== */
-.gift-box{
-  background:var(--card);
-  border:1px dashed var(--gold);
-  border-radius:12px;
-  padding:28px 20px;
-  text-align:center;
-  max-width:500px;margin:0 auto;
-}
-.qr-wrap{
-  display:inline-block;padding:10px;background:#fff;
-  border-radius:10px;border:1px solid var(--border);margin:14px 0;
-}
-.qr-wrap img{display:block;width:165px;height:165px}
-.bank-info{font-size:17px;margin:6px 0;color:var(--text)}
-.bank-info strong{color:var(--text);font-weight:700}
-
-/* ===== MUSIC ===== */
-#music-player{
-  position:fixed;bottom:74px;right:16px;z-index:8000;
-  width:46px;height:46px;border-radius:50%;
-  background:var(--text);border:none;cursor:pointer;
-  box-shadow:0 6px 16px rgba(0,0,0,0.25);
-  display:flex;justify-content:center;align-items:center;
-}
-#music-player .vinyl{
-  width:28px;height:28px;border-radius:50%;
-  background:repeating-radial-gradient(circle,#f3efe6 0 2px,#b5a48b 2px 4px);
-  display:flex;justify-content:center;align-items:center;
-}
-#music-player .vinyl::after{
-  content:'';width:8px;height:8px;border-radius:50%;background:var(--text);
-}
-#music-player.playing .vinyl{animation:spin 3s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ===== FOOTER ===== */
-footer{
-  background:var(--bg);
-  color:var(--text);
-  text-align:center;
-  padding:44px 24px 96px;
-  position:relative;z-index:2;
-}
-footer .doa{
-  font-family:'Amiri',serif;color:var(--text);
-  font-size:20px;margin-bottom:8px;line-height:2;
-}
-footer .doa-trans{
-  font-style:italic;font-size:16px;color:var(--text-soft);
-  max-width:500px;margin:0 auto 18px;line-height:1.8;
-}
-footer .credit{font-size:13px;color:var(--gold);letter-spacing:1px}
-
-/* ===== FIXED BOTTOM BAR ===== */
-.bottom-bar{
-  position:fixed;bottom:0;left:0;right:0;z-index:8500;
-  background:rgba(110, 102, 92, 0.96);
-  backdrop-filter:blur(8px);
-  display:flex;justify-content:space-around;align-items:center;
-  padding:10px 6px 14px;
-  box-shadow:0 -4px 20px rgba(0,0,0,0.15);
-  transition:transform 0.4s ease;
-}
-.bottom-bar.hidden{transform:translateY(120%)}
-.bottom-item{
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  background:none;border:none;color:#f4efe6;
-  font-family:'Inter',sans-serif;font-size:11px;font-weight:500;
-  cursor:pointer;text-decoration:none;padding:4px 6px;
-}
-.bottom-item svg{
-  width:22px;height:22px;stroke:#f4efe6;fill:none;
-  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
-}
-
-.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease, transform 0.7s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
-.loading{min-height:100vh;display:flex;justify-content:center;align-items:center;color:var(--text);font-size:20px;background:var(--bg)}
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,10,10,.75);backdrop-filter:blur(4px);z-index:1000;display:none;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-editor{background:#fff;border-radius:20px;width:100%;max-width:700px;height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal-header{background:var(--maroon);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.modal-header h2{font-family:'Cormorant Garamond',serif;font-size:24px;margin:0}
+.modal-header-btns{display:flex;gap:8px}
+.modal-close{background:rgba(255,255,255,.15);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;display:flex;justify-content:center;align-items:center}
+.modal-body{flex:1;overflow-y:auto;padding:20px;background:#faf7f2}
+.editor-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(107,31,42,.06);margin-bottom:14px}
+.editor-card h3{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--maroon-dark);margin-bottom:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.section-head h3{margin-bottom:0}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--maroon);margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;padding:9px 11px;border:1.5px solid #e0d0c0;border-radius:9px;font-family:inherit;font-size:13px;background:#fff}
+.field textarea{resize:vertical;min-height:60px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--maroon);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;transition:all .2s}
+.btn:hover{background:var(--maroon-dark)}
+.btn.gold{background:linear-gradient(135deg,#d4af37,#b8901a)}
+.btn.ghost{background:#f5efe5;color:var(--maroon)}
+.btn.small{padding:6px 12px;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.chip{padding:5px 10px;border-radius:16px;background:#fdf6e3;color:var(--maroon);font-size:11px;font-weight:600;border:1px solid #e8d48b;cursor:pointer}
+.event-block{background:#fdf8f0;border-radius:10px;padding:12px;margin-bottom:8px;border-left:3px solid var(--gold);position:relative}
+.event-block .remove-x{position:absolute;top:6px;right:6px;background:#f5efe5;color:#c0392b;width:22px;height:22px;border-radius:50%;font-size:12px;display:flex;justify-content:center;align-items:center}
+.schedule-row{display:grid;grid-template-columns:65px 1fr 1fr 22px;gap:5px;margin-bottom:5px;align-items:center}
+.schedule-row input{padding:6px 8px;font-size:12px;border:1.5px solid #e0d0c0;border-radius:7px;font-family:inherit}
+.schedule-row .remove-x{background:#f5efe5;color:#c0392b;width:22px;height:22px;border-radius:50%;font-size:12px;display:flex;justify-content:center;align-items:center}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--maroon);color:#fff;padding:14px 28px;border-radius:30px;font-size:14px;z-index:2000;transition:transform .4s ease}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.field-row{grid-template-columns:1fr}.theme-picker{grid-template-columns:1fr}.container{padding:20px 16px}.page-title{font-size:28px}}
 </style>
 </head>
-<body class="locked">
-
-<div id="loading" class="loading">Memuatkan kad...</div>
-
-<!-- ===== ENVELOPE ===== -->
-<div id="envelope" style="display:none">
-  <div class="env-frame">
-    <div class="env-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <div class="env-title" id="env-title"></div>
-    <div class="env-sub">Kad Jemputan</div>
-    <div class="env-to" id="guest-name"></div>
-    <button class="seal-btn" id="open-seal"><span id="seal-letter">A</span></button>
-    <div class="env-hint">Klik seal untuk membuka kad</div>
+<body>
+<div class="topbar">
+  <a href="/" class="logo">Kad<span>Kahwin</span>.my</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <div class="user-chip">
+      <div class="user-avatar" id="user-avatar">U</div>
+      <div class="user-name" id="user-name">...</div>
+    </div>
+    <button class="logout-btn" id="logout-btn">Log Keluar</button>
   </div>
 </div>
 
-<div id="petals"></div>
-
-<!-- ===== HERO ===== -->
-<header class="hero" id="home" style="display:none">
-  <div class="hero-type">Walimatul Urus</div>
-  <h1 class="hero-names"><span id="h-groom"></span><span class="hero-amp">&amp;</span><span id="h-bride"></span></h1>
-  <div class="hero-date-block">
-    <span class="line"></span>
-    <span class="date" id="h-date"></span>
-    <span class="line"></span>
+<div class="container">
+  <div class="header-row">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-sub">Urus kad kahwin digital anda.</p>
+    </div>
   </div>
-  <div class="hero-venue" id="h-venue"></div>
-  <div class="scroll-cue">▼ SCROLL ▼</div>
-</header>
 
-<!-- ===== INVITATION ===== -->
-<section class="invitation-section" id="sec-invitation" style="display:none">
-  <h2>Undangan Majlis Perkahwinan</h2>
-  <div class="ornament"><span>❦</span></div>
-  <div class="invitation-text">Assalamualaikum wbt & salam sejahtera</div>
-  <div class="invitation-text" style="margin-top:8px">Dengan penuh kesyukuran, kami menjemput</div>
-  <div class="invitation-guest" id="invitation-guest">Dato' | Datin | Tuan | Puan | Encik | Cik</div>
-  <div class="invitation-text">ke majlis perkahwinan anakanda kami</div>
-  <div class="invitation-couple" id="invitation-couple"></div>
-  <div class="ornament"><span>❦</span></div>
-  <div class="invitation-date" id="invitation-date"></div>
-</section>
-
-<!-- ===== COUNTDOWN ===== -->
-<section class="section" id="sec-countdown" style="display:none">
-  <div class="section-label">Menghitung Hari</div>
-  <h2 class="section-title">Ke Hari Bahagia</h2>
-  <div class="cd-grid">
-    <div class="cd-box"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Hari</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Jam</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Minit</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Saat</div></div>
+  <!-- KAD SAYA (jika sudah ada) -->
+  <div id="saved-section" style="display:none;margin-bottom:32px">
+    <h2 class="section-title">📋 Kad Saya</h2>
+    <div class="saved-card">
+      <div>
+        <h3 id="saved-title">Kad Anda</h3>
+        <p id="saved-date"></p>
+        <span class="slug" id="saved-slug"></span>
+      </div>
+      <div class="saved-actions">
+        <button class="btn gold" id="edit-saved-btn">✏️ Edit Kad</button>
+        <button class="btn" id="open-saved-btn">🔗 Buka Kad</button>
+        <button class="btn ghost" id="copy-saved-btn">📋 Salin Pautan</button>
+      </div>
+    </div>
   </div>
-  <div class="cd-message" id="cd-message"></div>
-</section>
 
-<!-- ===== QUOTE ===== -->
-<section class="section reveal" id="sec-quote" style="display:none">
-  <div class="quote-box">
-    <div class="quote-arabic" id="quote-arabic"></div>
-    <div class="quote-trans" id="quote-trans"></div>
-    <div class="quote-source" id="quote-source"></div>
+  <!-- PILIH TEMA (jika belum ada kad) -->
+  <div id="theme-section">
+    <h2 class="section-title">🎨 Pilih Tema Kad</h2>
+    <p class="page-sub">Klik tema untuk mula isi maklumat kad kahwin anda.</p>
+    <div class="theme-picker">
+      <div class="theme-card" data-theme="maroon">
+        <iframe class="theme-preview-frame" data-theme="maroon" src="about:blank"></iframe>
+        <div class="theme-info">
+          <h4>Maroon & Gold</h4>
+          <p>Mewah, klasik, tradisional.</p>
+          <button class="theme-btn" data-theme="maroon">Guna Tema Ini →</button>
+        </div>
+      </div>
+      <div class="theme-card" data-theme="light">
+        <iframe class="theme-preview-frame" data-theme="light" src="about:blank"></iframe>
+        <div class="theme-info">
+          <h4>Classic Light</h4>
+          <p>Cerah, lembut, minimalis.</p>
+          <button class="theme-btn" data-theme="light">Guna Tema Ini →</button>
+        </div>
+      </div>
+    </div>
   </div>
-</section>
+</div>
 
-<!-- ===== EVENTS ===== -->
-<section class="section reveal" id="sec-events" style="display:none">
-  <div class="section-label">Lokasi & Acara</div>
-  <h2 class="section-title">Butiran Majlis</h2>
-  <div id="events-container"></div>
-</section>
+<!-- MODAL EDITOR -->
+<div class="modal-overlay" id="editor-modal">
+  <div class="modal-editor">
+    <div class="modal-header">
+      <h2 id="editor-title">Isi Maklumat Kad</h2>
+      <div class="modal-header-btns">
+        <button class="btn gold" id="save-btn">💾 Simpan</button>
+        <button class="modal-close" id="close-editor-btn">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="editor-card">
+        <h3>👰🤵 Maklumat Pengantin</h3>
+        <div class="field-row">
+          <div class="field"><label>Nama Lelaki</label><input type="text" id="c-groom" placeholder="Aiman"></div>
+          <div class="field"><label>Nama Perempuan</label><input type="text" id="c-bride" placeholder="Aisyah"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>No. WhatsApp</label><input type="text" id="c-wa" placeholder="60123456789"></div>
+          <div class="field"><label>No. Akaun / DuitNow</label><input type="text" id="c-acc" placeholder="123456789012"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Nama Bank</label><input type="text" id="c-bank" placeholder="Maybank"></div>
+          <div class="field"><label>URL Muzik (optional)</label><input type="text" id="c-music" placeholder="https://.../lagu.mp3"></div>
+        </div>
+      </div>
 
-<!-- ===== SCHEDULE ===== -->
-<section class="section alt reveal" id="sec-schedule" style="display:none">
-  <div class="section-label">Tentatif</div>
-  <h2 class="section-title">Atur Cara Majlis</h2>
-  <div class="schedule-box">
-    <ul class="schedule-list" id="schedule-list"></ul>
+      <div class="editor-card">
+        <h3>📖 Ayat Al-Quran</h3>
+        <div class="field">
+          <label>Pilih Ayat Siap</label>
+          <select id="quote-preset">
+            <option value="">-- Pilih ayat --</option>
+            <option value="0">Ar-Rum Ayat 21 (Kasih & Sayang)</option>
+            <option value="1">An-Nisa Ayat 1 (Asal Kejadian)</option>
+            <option value="2">Al-Furqan Ayat 74 (Pasangan & Zuriat)</option>
+            <option value="3">Ar-Ra'd Ayat 28 (Ketenangan Hati)</option>
+            <option value="4">At-Tahrim Ayat 6 (Jaga Keluarga)</option>
+            <option value="custom">-- Tulis sendiri --</option>
+          </select>
+        </div>
+        <div class="field"><label>Ayat (Arab)</label><textarea id="c-quote-ar"></textarea></div>
+        <div class="field"><label>Terjemahan</label><textarea id="c-quote-tr"></textarea></div>
+        <div class="field"><label>Sumber</label><input type="text" id="c-quote-src" placeholder="Surah Ar-Rum, Ayat 21"></div>
+      </div>
+
+      <div class="editor-card">
+        <h3>💌 Ayat Jemputan</h3>
+        <div class="chips" id="invite-chips">
+          <button type="button" class="chip" data-text="Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.">Standard</button>
+          <button type="button" class="chip" data-text="Dengan izin Allah, kami menjemput anda untuk meraikan hari bahagia kami.">Islamik</button>
+        </div>
+        <div class="field"><textarea id="c-invitation"></textarea></div>
+      </div>
+
+      <div class="editor-card">
+        <div class="section-head">
+          <h3>📅 Acara Majlis</h3>
+          <button class="btn ghost small" id="add-event-btn" type="button">+ Tambah</button>
+        </div>
+        <div class="chips" id="event-presets">
+          <button type="button" class="chip" data-template="akad">Akad Nikah</button>
+          <button type="button" class="chip" data-template="walima">Walimatul Urus</button>
+          <button type="button" class="chip" data-template="both">Akad + Walimatul Urus</button>
+        </div>
+        <div id="events-container"></div>
+      </div>
+
+      <div class="editor-card">
+        <div class="section-head">
+          <h3>🕐 Aturcara Majlis</h3>
+          <button class="btn ghost small" id="add-schedule-btn" type="button">+ Baris</button>
+        </div>
+        <div class="chips" id="schedule-presets">
+          <button type="button" class="chip" data-template="standard">Standard</button>
+          <button type="button" class="chip" data-template="ringkas">Ringkas</button>
+        </div>
+        <div id="schedule-container"></div>
+      </div>
+
+      <div class="editor-card">
+        <h3>📝 Kisah & Penutup</h3>
+        <div class="field"><label>Kisah Cinta (optional)</label><textarea id="c-story"></textarea></div>
+        <div class="field"><label>Ayat Penutup (optional)</label><textarea id="c-closing"></textarea></div>
+      </div>
+
+      <div class="editor-card">
+        <h3>📸 Galeri Foto</h3>
+        <div class="field">
+          <label>URL Gambar (satu per baris)</label>
+          <textarea id="c-gallery" rows="3"></textarea>
+        </div>
+      </div>
+    </div>
   </div>
-</section>
+</div>
 
-<!-- ===== STORY ===== -->
-<section class="section reveal" id="sec-story" style="display:none">
-  <div class="section-label">Kisah Kami</div>
-  <h2 class="section-title">Cerita Cinta</h2>
-  <p class="story-text" id="story-text"></p>
-</section>
-
-<!-- ===== RSVP ===== -->
-<section class="section reveal" id="rsvp" style="display:none">
-  <div class="section-label">Kehadiran</div>
-  <h2 class="section-title">RSVP</h2>
-  <div class="rsvp-stat" id="rsvp-stat" style="display:none">
-    <div class="rsvp-stat-box"><div class="rsvp-stat-num" id="rsvp-hadir">0</div><div class="rsvp-stat-lbl">Hadir</div></div>
-    <div class="rsvp-stat-box"><div class="rsvp-stat-num" id="rsvp-tidak">0</div><div class="rsvp-stat-lbl">Tidak Hadir</div></div>
-  </div>
-  <form class="rsvp-form" id="rsvp-form">
-    <div class="field"><label>Nama Penuh</label><input type="text" id="r-name" required placeholder="Nama anda"></div>
-    <div class="field"><label>Kehadiran</label><div class="radio-row"><label><input type="radio" name="attend" value="Hadir" checked> Hadir</label><label><input type="radio" name="attend" value="Tidak Hadir"> Tidak Hadir</label></div></div>
-    <div class="field"><label>Bilangan Tetamu</label><select id="r-pax"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option><option>5+ orang</option></select></div>
-    <div class="field"><label>Ucapan / Doa</label><textarea id="r-msg" placeholder="Tinggalkan ucapan..."></textarea></div>
-    <div class="center"><button type="submit" class="btn">Hantar RSVP</button></div>
-  </form>
-</section>
-
-<!-- ===== WISHES ===== -->
-<section class="section alt reveal" id="ucapan" style="display:none">
-  <div class="section-label">Ucapan</div>
-  <h2 class="section-title">Ucapan Tetamu</h2>
-  <div class="wish-list" id="wish-list"></div>
-</section>
-
-<!-- ===== GALLERY ===== -->
-<section class="section reveal" id="galeri" style="display:none">
-  <div class="section-label">Kenangan</div>
-  <h2 class="section-title">Galeri</h2>
-  <div class="gallery-grid" id="gallery-grid"></div>
-</section>
-
-<!-- ===== GIFT ===== -->
-<section class="section alt reveal" id="hadiah" style="display:none">
-  <div class="section-label">Tanda Kasih</div>
-  <h2 class="section-title">Hadiah</h2>
-  <div class="gift-box">
-    <div class="qr-wrap"><img id="qr-img" src="" alt="QR"></div>
-    <div class="bank-info"><strong>DuitNow:</strong> <span id="g-acc"></span></div>
-    <div class="bank-info"><strong>Akaun Bank:</strong> <span id="g-bank"></span></div>
-    <div class="btn-row"><button class="btn" id="copy-acc">Salin No. Akaun</button></div>
-  </div>
-</section>
-
-<!-- ===== CLOSING ===== -->
-<section class="section reveal" id="sec-closing" style="display:none">
-  <div class="section-label">Penutup</div>
-  <h2 class="section-title">Terima Kasih</h2>
-  <p class="closing-text" id="closing-text"></p>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer id="footer" style="display:none">
-  <div class="doa">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
-  <div class="doa-trans">"Semoga Allah memberkati kalian berdua, dan menghimpunkan kalian dalam kebaikan."</div>
-  <div class="credit" id="footer-credit"></div>
-</footer>
-
-<button id="music-player" style="display:none" aria-label="Main muzik"><div class="vinyl"></div></button>
-<audio id="bg-music" loop preload="none"></audio>
-
-<!-- ===== BOTTOM NAV BAR ===== -->
-<nav class="bottom-bar hidden" id="bottom-bar">
-  <button class="bottom-item" id="nav-music">
-    <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-    Muzik
-  </button>
-  <button class="bottom-item" id="nav-calendar">
-    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-    Kalendar
-  </button>
-  <button class="bottom-item" id="nav-gift">
-    <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-    Salam Kasih
-  </button>
-  <button class="bottom-item" id="nav-location">
-    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-    Lokasi
-  </button>
-  <button class="bottom-item" id="nav-contact">
-    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    Hubungi
-  </button>
-  <button class="bottom-item" id="nav-rsvp">
-    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
-    RSVP
-  </button>
-</nav>
-
-<div id="lightbox"><button class="close">×</button><img src="" alt=""></div>
+<div id="toast"></div>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
 const SUPABASE_URL = 'https://eduhwqtaipaszrmgypen.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkdWh3cXRhaXBhc3pybWd5cGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Njg0NzgsImV4cCI6MjExNDA0NDQ3OH0.w5zoJXBAwCCFryL1gF1MDZAZj3O5dMJ1Qnnsfm-DcuE';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
 
-const params = new URLSearchParams(location.search);
-const pathParts = location.pathname.split('/').filter(Boolean);
-const slug = pathParts[0] === 'k' ? pathParts[1] : params.get('slug');
-const to = params.get('to');
+const QUOTES = [
+  { arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً', translation: 'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu mendapat ketenangan dan ketenteraman bersamanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.', source: 'Surah Ar-Rum, Ayat 21' },
+  { arabic: 'يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً', translation: 'Wahai manusia, bertakwalah kepada Tuhanmu yang telah menciptakan kamu dari diri yang satu, dan Dia menciptakan daripadanya pasangannya, dan dari keduanya Dia memperkembangbiakkan lelaki dan perempuan yang banyak.', source: 'Surah An-Nisa, Ayat 1' },
+  { arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا', translation: 'Wahai Tuhan kami, kurniakanlah kepada kami pasangan dan zuriat yang menjadi penyejuk mata kami, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.', source: 'Surah Al-Furqan, Ayat 74' },
+  { arabic: 'الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', translation: 'Orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingati Allah. Ketahuilah, hanya dengan mengingati Allah hati menjadi tenteram.', source: 'Surah Ar-Ra\'d, Ayat 28' },
+  { arabic: 'يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا النَّاسُ وَالْحِجَارَةُ', translation: 'Wahai orang-orang yang beriman, peliharalah dirimu dan keluargamu dari api neraka yang bahan bakarnya adalah manusia dan batu.', source: 'Surah At-Tahrim, Ayat 6' }
+];
 
-let card = null;
+const SCHEDULES = {
+  ringkas: [{time:'11:00',activity:'Ketibaan Tetamu',note:''},{time:'12:00',activity:'Makan Beradab',note:''},{time:'14:00',activity:'Majlis Bersurai',note:''}],
+  standard: [{time:'10:00',activity:'Ketibaan Tetamu',note:'Sila ambil tempat duduk'},{time:'10:30',activity:'Upacara Potong Kek',note:''},{time:'11:00',activity:'Makan Beradab',note:'Makanan disediakan'},{time:'13:00',activity:'Cabutan Bertuah',note:''},{time:'14:00',activity:'Majlis Bersurai',note:'Terima kasih atas kehadiran'}]
+};
+const EVENTS_PRESET = {
+  akad: [{name:'Akad Nikah',date:'',time:'10:00 pagi',venue:''}],
+  walima: [{name:'Walimatul Urus',date:'',time:'12:00 tengah hari',venue:''}],
+  both: [{name:'Akad Nikah',date:'',time:'10:00 pagi',venue:''},{name:'Walimatul Urus',date:'',time:'12:00 tengah hari',venue:''}]
+};
+
+let user = null, myCard = null;
 
 async function init(){
-  if(!slug){ showError('Slug tidak dijumpai'); return; }
+  const { data: { session } } = await supabase.auth.getSession();
+  if(!session){ location.href = '/'; return; }
+  user = session.user;
+  const { data: profile } = await supabase.from('profiles').select('name').eq('id', user.id).single();
+  const name = profile?.name || user.email.split('@')[0];
+  document.getElementById('user-name').textContent = name;
+  document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
+  await loadCard();
+  loadThemePreviews();
+}
 
-  const { data, error } = await supabase.from('cards').select('*').eq('slug', slug).eq('is_published', true).maybeSingle();
-  if(error || !data){ showError('Kad tidak dijumpai atau belum diterbitkan.'); return; }
-  card = data;
-
-  if(card.theme === 'light'){
-    document.body.classList.add('theme-light');
-  }
-
-  const guestEl = document.getElementById('guest-name');
-  if(to) guestEl.innerHTML = 'Kepada Ybhg. <strong>' + decodeURIComponent(to.replace(/\+/g,' ')) + '</strong>';
-  else guestEl.innerHTML = 'Kepada Tetamu yang Dihormati';
-
-  document.getElementById('env-title').textContent = card.groom + ' & ' + card.bride;
-  document.getElementById('seal-letter').textContent = card.groom.charAt(0);
-  document.getElementById('h-groom').textContent = card.groom;
-  document.getElementById('h-bride').textContent = card.bride;
-  document.getElementById('footer-credit').textContent = card.groom + ' & ' + card.bride;
-  document.getElementById('invitation-couple').innerHTML = card.groom + ' <span class="amp">&amp;</span> ' + card.bride;
-
-  const events = card.events || [];
-  const firstDate = events[0]?.date || (card.wedding_date ? new Date(card.wedding_date).toISOString().slice(0,10) : '');
-  const d = firstDate ? new Date(firstDate + 'T10:00:00') : new Date(card.wedding_date);
-  const months = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-  const days = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
-  const dateStr = d ? days[d.getDay()] + ' · ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() : '';
-  const shortDate = d ? String(d.getDate()).padStart(2,'0') + ' | ' + String(d.getMonth()+1).padStart(2,'0') + ' | ' + d.getFullYear() : '';
-
-  // Format tarikh seperti gambar: 31 | 12 | 2026
-  document.getElementById('h-date').textContent = shortDate;
-  document.getElementById('invitation-date').textContent = dateStr;
-
-  const firstVenue = events[0]?.venue || card.venue || '';
-  document.getElementById('h-venue').textContent = firstVenue;
-
-  if(card.quote_arabic || card.quote_translation){
-    document.getElementById('sec-quote').style.display = 'block';
-    document.getElementById('quote-arabic').textContent = card.quote_arabic || '';
-    document.getElementById('quote-trans').textContent = card.quote_translation || '';
-    document.getElementById('quote-source').textContent = card.quote_source || '';
-  }
-
-  if(events.length){
-    document.getElementById('sec-events').style.display = 'block';
-    document.getElementById('events-container').innerHTML = events.map(ev => {
-      const evD = ev.date ? new Date(ev.date + 'T10:00:00') : null;
-      const evDateStr = evD ? days[evD.getDay()] + ', ' + evD.getDate() + ' ' + months[evD.getMonth()] + ' ' + evD.getFullYear() : '';
-      return `
-        <div class="event-card">
-          <h3>${esc(ev.name || 'Acara')}</h3>
-          <div class="event-type">Majlis Keraian</div>
-          <div class="event-date">${evDateStr}</div>
-          <div class="event-time">${esc(ev.time || '')}</div>
-          <div class="event-venue">${esc(ev.venue || 'Lokasi akan dimaklumkan')}</div>
-          <div class="btn-row">
-            <a href="https://maps.google.com/?q=${encodeURIComponent(ev.venue || '')}" target="_blank" class="btn">Lihat Lokasi</a>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  const schedule = card.schedule || [];
-  if(schedule.length){
-    document.getElementById('sec-schedule').style.display = 'block';
-    document.getElementById('schedule-list').innerHTML = schedule.map(s => `
-      <li class="schedule-item">
-        <div class="schedule-time">${esc(s.time || '')}</div>
-        <div class="schedule-activity">${esc(s.activity || '')}</div>
-        ${s.note ? `<div class="schedule-note">${esc(s.note)}</div>` : ''}
-      </li>
-    `).join('');
-  }
-
-  if(card.story){
-    document.getElementById('sec-story').style.display = 'block';
-    document.getElementById('story-text').textContent = card.story;
-  }
-
-  if(card.closing_text){
-    document.getElementById('sec-closing').style.display = 'block';
-    document.getElementById('closing-text').textContent = card.closing_text;
-  }
-
-  if(card.account_no){
-    document.getElementById('hadiah').style.display = 'block';
-    document.getElementById('g-acc').textContent = card.account_no;
-    document.getElementById('g-bank').textContent = (card.bank_name || '') + ' ' + (card.account_no || '');
-    document.getElementById('copy-acc').dataset.acc = card.account_no;
-    document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=165x165&data=' + encodeURIComponent('DuitNow ' + card.account_no);
-  }
-
-  if(card.music_url){
-    document.getElementById('bg-music').src = card.music_url;
-  }
-
-  const gallery = card.gallery || [];
-  if(gallery.length){
-    document.getElementById('galeri').style.display = 'block';
-    const galleryGrid = document.getElementById('gallery-grid');
-    gallery.forEach(src=>{
-      const img = document.createElement('img');
-      img.src = src; img.alt = 'Gambar'; img.loading = 'lazy';
-      img.addEventListener('click', ()=>{
-        document.querySelector('#lightbox img').src = src;
-        document.getElementById('lightbox').classList.add('show');
-      });
-      galleryGrid.appendChild(img);
-    });
-  }
-
-  ['envelope','home','sec-invitation','sec-countdown','rsvp','ucapan','footer'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) el.style.display = 'block';
-  });
-  document.getElementById('loading').style.display = 'none';
-
-  loadWishes();
-  loadRsvpStats();
-  startCountdown(d);
-
-  document.getElementById('open-seal').addEventListener('click', ()=>{
-    document.getElementById('envelope').classList.add('hide');
-    document.body.classList.remove('locked');
-    document.getElementById('bottom-bar').classList.remove('hidden');
-    const music = document.getElementById('bg-music');
-    if(music.src){ music.play().then(()=>document.getElementById('music-player').classList.add('playing')).catch(()=>{}); }
-    startPetals();
-  });
-
-  document.getElementById('rsvp-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    const name = document.getElementById('r-name').value.trim();
-    const attend = document.querySelector('input[name="attend"]:checked').value;
-    const pax = document.getElementById('r-pax').value;
-    const msg = document.getElementById('r-msg').value.trim();
-    await supabase.from('rsvps').insert({ card_id: card.id, name, attend, pax });
-    if(msg){ await supabase.from('wishes').insert({ card_id: card.id, name, message: msg }); loadWishes(); }
-    if(card.whatsapp){
-      const text = 'RSVP ' + card.groom + ' & ' + card.bride + '\nNama: ' + name + '\nKehadiran: ' + attend + '\nBilangan: ' + pax + (msg ? '\nUcapan: ' + msg : '');
-      window.open('https://wa.me/' + card.whatsapp + '?text=' + encodeURIComponent(text), '_blank');
-    }
-    toast('Terima kasih! RSVP dihantar.');
-    this.reset();
-    loadRsvpStats();
-  });
-
-  document.getElementById('copy-acc').addEventListener('click', function(){
-    const btn = this; const acc = btn.dataset.acc;
-    navigator.clipboard.writeText(acc).then(()=>{ btn.textContent='Disalin!'; setTimeout(()=>btn.textContent='Salin No. Akaun',2000); });
-  });
-
-  const music = document.getElementById('bg-music');
-  const player = document.getElementById('music-player');
-  player.addEventListener('click', ()=>{
-    if(music.paused){ music.play().then(()=>player.classList.add('playing')).catch(()=>{}); }
-    else { music.pause(); player.classList.remove('playing'); }
-  });
-
-  const lb = document.getElementById('lightbox');
-  lb.addEventListener('click', e=>{ if(e.target===lb || e.target.classList.contains('close')) lb.classList.remove('show'); });
-
-  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); }),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-  // ===== BOTTOM NAV ACTIONS =====
-  document.getElementById('nav-music').addEventListener('click', ()=>{
-    if(music.paused){ music.play().then(()=>player.classList.add('playing')).catch(()=>{}); toast('Muzik dimainkan'); }
-    else { music.pause(); player.classList.remove('playing'); toast('Muzik dihentikan'); }
-  });
-  document.getElementById('nav-calendar').addEventListener('click', ()=>{
-    const dt = new Date(card.wedding_date);
-    const pad = n => String(n).padStart(2,'0');
-    const fmt = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
-    const end = new Date(dt.getTime() + 6*3600000);
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//KadKahwin//MS//EN','BEGIN:VEVENT','UID:'+Date.now()+'@kadkahwin','DTSTAMP:'+fmt(dt),'DTSTART:'+fmt(dt),'DTEND:'+fmt(end),'SUMMARY:Majlis Perkahwinan '+card.groom+' & '+card.bride,'LOCATION:'+(card.venue||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
-    const blob = new Blob([ics],{type:'text/calendar;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'majlis.ics'; a.click();
-    URL.revokeObjectURL(url);
-    toast('Kalendar dimuat turun');
-  });
-  document.getElementById('nav-gift').addEventListener('click', ()=>{
-    document.getElementById('hadiah')?.scrollIntoView({behavior:'smooth'});
-  });
-  document.getElementById('nav-location').addEventListener('click', ()=>{
-    const venue = card.venue || (card.events && card.events[0]?.venue) || '';
-    window.open('https://maps.google.com/?q=' + encodeURIComponent(venue), '_blank');
-  });
-  document.getElementById('nav-contact').addEventListener('click', ()=>{
-    if(card.whatsapp) window.open('https://wa.me/' + card.whatsapp, '_blank');
-    else toast('No. WhatsApp tidak diset');
-  });
-  document.getElementById('nav-rsvp').addEventListener('click', ()=>{
-    document.getElementById('rsvp')?.scrollIntoView({behavior:'smooth'});
+function loadThemePreviews(){
+  // Preview guna card.html dengan slug kosong khas sebagai demo?
+  // Buang demo card sepenuhnya — kita tunjuk preview ringkas guna parameter ?theme=
+  document.querySelectorAll('.theme-preview-frame').forEach(frame => {
+    const theme = frame.dataset.theme;
+    const srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:${theme==='light'?'#f6f4ee':'#f3efe6'};color:#3d352c;font-family:serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center"><div style="font-size:12px;letter-spacing:4px;color:${theme==='light'?'#9a8465':'#8c7252'}">WALIMATUL URUS</div><div style="font-family:cursive;font-size:48px;margin:12px 0;color:#3d352c">Ali<br><span style="font-size:24px;color:${theme==='light'?'#9a8465':'#8c7252'}">&</span><br>Siti</div><div style="letter-spacing:4px;font-size:14px;color:#3d352c">31 | 12 | 2026</div><div style="margin-top:8px;font-size:13px;color:#5c5246">Masjid Al-Falah</div></body></html>`;
+    frame.srcdoc = srcdoc;
   });
 }
 
-async function loadWishes(){
-  const { data } = await supabase.from('wishes').select('*').eq('card_id', card.id).order('created_at',{ascending:false}).limit(30);
-  const wrap = document.getElementById('wish-list');
-  if(!data || !data.length){
-    wrap.innerHTML = '<div class="wish-item"><div class="wish-text">Belum ada ucapan. Jadilah yang pertama!</div></div>';
-    return;
-  }
-  wrap.innerHTML = data.map(w=>`<div class="wish-item"><div class="wish-text">"${esc(w.message)}"</div><div class="wish-name">— ${esc(w.name)}</div><div class="wish-time">${new Date(w.created_at).toLocaleString('ms-MY')}</div></div>`).join('');
-}
+async function loadCard(){
+  const { data, error } = await supabase.from('cards').select('*').eq('user_id', user.id).maybeSingle();
+  if(error){ console.error(error); toast('Gagal muat kad: ' + error.message); return; }
+  myCard = data || null;
 
-async function loadRsvpStats(){
-  const { data } = await supabase.from('rsvps').select('attend').eq('card_id', card.id);
-  if(!data || !data.length) return;
-  const hadir = data.filter(r => r.attend === 'Hadir').length;
-  const tidak = data.filter(r => r.attend === 'Tidak Hadir').length;
-  document.getElementById('rsvp-stat').style.display = 'flex';
-  document.getElementById('rsvp-hadir').textContent = hadir;
-  document.getElementById('rsvp-tidak').textContent = tidak;
-}
-
-function startCountdown(dateObj){
-  const target = dateObj ? dateObj.getTime() : Date.now();
-  function tick(){
-    const diff = target - Date.now();
-    if(diff <= 0){
-      ['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');
-      document.getElementById('cd-message').textContent = 'Alhamdulillah, majlis telah berlangsung.';
-      return;
-    }
-    const d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
-    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
-    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
-    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
-    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
-  }
-  tick(); setInterval(tick, 1000);
-}
-
-function startPetals(){
-  const wrap = document.getElementById('petals');
-  for(let i=0;i<12;i++){
-    const p = document.createElement('div');
-    p.className = 'petal';
-    p.style.left = Math.random()*100 + 'vw';
-    p.style.animationDuration = (7+Math.random()*6) + 's';
-    p.style.animationDelay = (Math.random()*8) + 's';
-    wrap.appendChild(p);
+  if(myCard){
+    document.getElementById('saved-section').style.display = 'block';
+    document.getElementById('saved-title').textContent = (myCard.groom || '???') + ' & ' + (myCard.bride || '???');
+    const date = myCard.wedding_date ? new Date(myCard.wedding_date).toLocaleDateString('ms-MY') : '-';
+    document.getElementById('saved-date').textContent = 'Tarikh majlis: ' + date;
+    document.getElementById('saved-slug').textContent = '/k/' + myCard.slug;
+    document.getElementById('theme-section').style.display = 'none'; // Sembunyi pemilih tema jika sudah ada kad
+  } else {
+    document.getElementById('saved-section').style.display = 'none';
+    document.getElementById('theme-section').style.display = 'block';
   }
 }
 
-function showError(msg){
-  document.getElementById('loading').innerHTML = '<div style="text-align:center;padding:20px"><h2 style="color:#3d352c">😔</h2><p>' + msg + '</p></div>';
+function openModal(){ document.getElementById('editor-modal').classList.add('show'); document.body.classList.add('modal-open'); }
+function closeModal(){ document.getElementById('editor-modal').classList.remove('show'); document.body.classList.remove('modal-open'); }
+
+function selectThemeFromDemo(theme){
+  openNewCardModal(theme);
 }
 
+function openNewCardModal(theme){
+  openModal();
+  document.getElementById('editor-title').textContent = 'Isi Maklumat Kad';
+  ['c-groom','c-bride','c-wa','c-acc','c-bank','c-music','c-quote-ar','c-quote-tr','c-quote-src','c-invitation','c-story','c-gallery','c-closing'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('quote-preset').value = '';
+  renderEvents(EVENTS_PRESET.both.map(e => ({...e})));
+  renderSchedule(SCHEDULES.standard.map(s => ({...s})));
+  document.getElementById('c-invitation').value = 'Dengan penuh rasa syukur, kami menjemput anda ke majlis perkahwinan kami.';
+  document.getElementById('c-closing').value = 'Semoga Allah memberkati kalian berdua, dan menghimpunkan kalian dalam kebaikan.';
+  myCard = { theme };
+}
+
+function openEditor(){
+  if(!myCard) return;
+  openModal();
+  document.getElementById('editor-title').textContent = 'Edit Kad';
+  const card = myCard;
+  document.getElementById('c-groom').value = card.groom || '';
+  document.getElementById('c-bride').value = card.bride || '';
+  document.getElementById('c-wa').value = card.whatsapp || '';
+  document.getElementById('c-acc').value = card.account_no || '';
+  document.getElementById('c-bank').value = card.bank_name || '';
+  document.getElementById('c-music').value = card.music_url || '';
+  document.getElementById('c-quote-ar').value = card.quote_arabic || '';
+  document.getElementById('c-quote-tr').value = card.quote_translation || '';
+  document.getElementById('c-quote-src').value = card.quote_source || '';
+  document.getElementById('c-invitation').value = card.invitation_text || '';
+  document.getElementById('c-story').value = card.story || '';
+  document.getElementById('c-gallery').value = (card.gallery || []).join('\n');
+  document.getElementById('c-closing').value = card.closing_text || '';
+  document.getElementById('quote-preset').value = '';
+  renderEvents(card.events || []);
+  renderSchedule(card.schedule || []);
+}
+
+function renderEvents(events){
+  const container = document.getElementById('events-container');
+  container.innerHTML = events.map((ev, i) => `
+    <div class="event-block" data-index="${i}">
+      <button type="button" class="remove-x" title="Buang">✕</button>
+      <div class="field-row">
+        <div class="field"><label>Nama Acara</label><input type="text" class="ev-name" value="${esc(ev.name || '')}" placeholder="Akad Nikah"></div>
+        <div class="field"><label>Tarikh</label><input type="date" class="ev-date" value="${ev.date || ''}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Masa</label><input type="text" class="ev-time" value="${esc(ev.time || '')}" placeholder="10:00 pagi"></div>
+        <div class="field"><label>Lokasi</label><input type="text" class="ev-venue" value="${esc(ev.venue || '')}" placeholder="Masjid Al-Falah, KL"></div>
+      </div>
+    </div>
+  `).join('');
+}
+function collectEvents(){
+  const events = [];
+  document.querySelectorAll('#events-container .event-block').forEach(block => {
+    events.push({ name: block.querySelector('.ev-name').value.trim(), date: block.querySelector('.ev-date').value, time: block.querySelector('.ev-time').value.trim(), venue: block.querySelector('.ev-venue').value.trim() });
+  });
+  return events;
+}
+
+function renderSchedule(schedule){
+  const container = document.getElementById('schedule-container');
+  if(!schedule.length) schedule = [{ time: '', activity: '', note: '' }];
+  container.innerHTML = schedule.map((s, i) => `
+    <div class="schedule-row" data-index="${i}">
+      <input type="text" class="sc-time" value="${esc(s.time || '')}" placeholder="11:00">
+      <input type="text" class="sc-activity" value="${esc(s.activity || '')}" placeholder="Ketibaan Tetamu">
+      <input type="text" class="sc-note" value="${esc(s.note || '')}" placeholder="Catatan">
+      <button type="button" class="remove-x" title="Buang">✕</button>
+    </div>
+  `).join('');
+}
+function collectSchedule(){
+  const schedule = [];
+  document.querySelectorAll('#schedule-container .schedule-row').forEach(row => {
+    const time = row.querySelector('.sc-time').value.trim(), activity = row.querySelector('.sc-activity').value.trim(), note = row.querySelector('.sc-note').value.trim();
+    if(time || activity) schedule.push({ time, activity, note });
+  });
+  return schedule;
+}
+
+function generateSlug(groom, bride){
+  const base = (groom + '-' + bride).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return base + '-' + Math.random().toString(36).slice(2,6);
+}
+
+function copyLink(){
+  if(!myCard || !myCard.slug){ toast('Tiada URL lagi.'); return; }
+  const url = location.origin + '/k/' + myCard.slug;
+  navigator.clipboard.writeText(url).then(()=>toast('Pautan disalin! 📋'));
+}
+
+async function saveCard(){
+  if(!user){ toast('Sila log masuk semula.'); return; }
+  const groom = document.getElementById('c-groom').value.trim();
+  const bride = document.getElementById('c-bride').value.trim();
+  const events = collectEvents();
+  if(!groom || !bride){ toast('Sila isi nama pengantin.'); return; }
+  const firstEventDate = events.find(e => e.date)?.date || new Date().toISOString().slice(0,10);
+  const data = {
+    groom, bride,
+    wedding_date: new Date(firstEventDate + 'T10:00:00').toISOString(),
+    whatsapp: document.getElementById('c-wa').value.trim(),
+    account_no: document.getElementById('c-acc').value.trim(),
+    bank_name: document.getElementById('c-bank').value.trim(),
+    music_url: document.getElementById('c-music').value.trim(),
+    quote_arabic: document.getElementById('c-quote-ar').value.trim(),
+    quote_translation: document.getElementById('c-quote-tr').value.trim(),
+    quote_source: document.getElementById('c-quote-src').value.trim(),
+    invitation_text: document.getElementById('c-invitation').value.trim(),
+    story: document.getElementById('c-story').value.trim(),
+    gallery: document.getElementById('c-gallery').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    closing_text: document.getElementById('c-closing').value.trim(),
+    events, schedule: collectSchedule(),
+    venue: events[0]?.venue || '',
+    is_published: true,
+    updated_at: new Date().toISOString()
+  };
+  if(myCard && myCard.id){
+    const { error } = await supabase.from('cards').update(data).eq('id', myCard.id);
+    if(error){ toast('Error: ' + error.message); return; }
+    myCard = { ...myCard, ...data };
+    toast('Kad dikemas kini! ✅');
+  } else {
+    const theme = myCard?.theme || 'maroon';
+    const slug = generateSlug(groom, bride);
+    const { data: newCard, error } = await supabase.from('cards').insert({ user_id: user.id, slug, theme, ...data }).select().single();
+    if(error){ toast('Error: ' + error.message); return; }
+    myCard = newCard;
+    toast('Kad dicipta! ✅');
+  }
+  await loadCard();
+  closeModal();
+}
+
+function openCard(){
+  if(!myCard || !myCard.slug){ toast('Tiada kad lagi.'); return; }
+  window.open('/k/' + myCard.slug, '_blank');
+}
+async function logout(){ try{ await supabase.auth.signOut(); }catch(e){} location.href = '/'; }
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 3000); }
 function esc(s){ return String(s || '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-function toast(msg){
-  const t = document.createElement('div');
-  t.textContent = msg;
-  t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#3d352c;color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:Inter,sans-serif;';
-  document.body.appendChild(t);
-  setTimeout(()=>t.remove(), 3000);
-}
+document.getElementById('logout-btn').addEventListener('click', logout);
+document.getElementById('close-editor-btn').addEventListener('click', closeModal);
+document.getElementById('editor-modal').addEventListener('click', e => { if(e.target.id === 'editor-modal') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.getElementById('editor-modal').classList.contains('show')) closeModal(); });
+document.getElementById('save-btn').addEventListener('click', saveCard);
+document.getElementById('edit-saved-btn').addEventListener('click', openEditor);
+document.getElementById('open-saved-btn').addEventListener('click', openCard);
+document.getElementById('copy-saved-btn').addEventListener('click', copyLink);
+document.querySelectorAll('.theme-card').forEach(card => {
+  card.addEventListener('click', e => { selectThemeFromDemo(card.dataset.theme); });
+});
+document.getElementById('quote-preset').addEventListener('change', function(){
+  const val = this.value; if(val === '' || val === 'custom') return;
+  const q = QUOTES[parseInt(val)]; if(!q) return;
+  document.getElementById('c-quote-ar').value = q.arabic;
+  document.getElementById('c-quote-tr').value = q.translation;
+  document.getElementById('c-quote-src').value = q.source;
+});
+document.getElementById('invite-chips').addEventListener('click', e => { if(e.target.classList.contains('chip')) document.getElementById('c-invitation').value = e.target.dataset.text; });
+document.getElementById('event-presets').addEventListener('click', e => { if(e.target.classList.contains('chip')){ const tpl = EVENTS_PRESET[e.target.dataset.template]; if(tpl) renderEvents(tpl.map(x => ({...x}))); } });
+document.getElementById('schedule-presets').addEventListener('click', e => { if(e.target.classList.contains('chip')){ const tpl = SCHEDULES[e.target.dataset.template]; if(tpl) renderSchedule(tpl.map(x => ({...x}))); } });
+document.getElementById('add-event-btn').addEventListener('click', () => { const events = collectEvents(); events.push({ name: '', date: '', time: '', venue: '' }); renderEvents(events); });
+document.getElementById('add-schedule-btn').addEventListener('click', () => { const schedule = collectSchedule(); schedule.push({ time: '', activity: '', note: '' }); renderSchedule(schedule); });
+document.getElementById('events-container').addEventListener('click', e => { if(e.target.classList.contains('remove-x')){ const events = collectEvents(); const idx = parseInt(e.target.closest('.event-block').dataset.index); events.splice(idx, 1); renderEvents(events); } });
+document.getElementById('schedule-container').addEventListener('click', e => { if(e.target.classList.contains('remove-x')){ const schedule = collectSchedule(); const idx = parseInt(e.target.closest('.schedule-row').dataset.index); schedule.splice(idx, 1); renderSchedule(schedule); } });
 
 init();
 </script>
