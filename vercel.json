@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/k/:slug", "destination": "/card.html" },
     { "source": "/dashboard", "destination": "/dashboard.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/demo", "destination": "/demo.html" }
   ]
 }
